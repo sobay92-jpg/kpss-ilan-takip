@@ -1,8 +1,8 @@
+import html
 import json
 import os
 import re
 import sys
-import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
@@ -13,16 +13,18 @@ from bs4 import BeautifulSoup
 STATE_FILE = Path(__file__).parent / "seen_ilanlar.json"
 
 KAMUILAN_URL = "https://kamuilan.sbb.gov.tr/"
-KARİYER_RSS_URL = "https://kariyerkapisi.gov.tr/RSS/RssLinkiAl"
+KARIYER_RSS_URL = "https://kariyerkapisi.gov.tr/RSS/RssLinkiAl"
+MEMURLAR_ILAN_URL = "https://ilan.memurlar.net/"
 
 HEADERS = {
     "User-Agent": (
         "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
         "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
-    )
+    ),
+    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+    "Accept-Language": "tr-TR,tr;q=0.9,en-US;q=0.8,en;q=0.7",
 }
 
-# Akademik, işçi veya tamamen alakasız ilanları eleme anahtar kelimeleri
 EXCLUDE_TITLE_KEYWORDS = [
     "ÖĞRETİM ÜYESİ",
     "ÖĞRETİM ELEMANI",
@@ -42,7 +44,6 @@ EXCLUDE_TITLE_KEYWORDS = [
     "RESTORATÖR",
 ]
 
-# Kriterlere doğrudan uyan güçlü anahtar kelimeler
 HIGH_MATCH_KEYWORDS = [
     "ilköğretim matematik",
     "matematik öğretmenliği",
@@ -57,7 +58,6 @@ HIGH_MATCH_KEYWORDS = [
     "eğitim fakültesi",
 ]
 
-# Lisans mezununun başvurabileceği genel kamu alımı başlıkları
 GENERAL_MATCH_TITLE_KEYWORDS = [
     "MEMUR",
     "SÖZLEŞMELİ PERSONEL",
@@ -70,6 +70,7 @@ GENERAL_MATCH_TITLE_KEYWORDS = [
     "UZMAN YARDIMCISI",
     "ALAN UZMANI",
     "KPSS",
+    "8 PERSONEL ALIMI",
 ]
 
 
@@ -89,7 +90,7 @@ def save_state(state: Dict[str, dict]) -> None:
 
 
 def normalize(text: str) -> str:
-    return re.sub(r"\s+", " ", text or "").strip()
+    return re.sub(r"\s+", " ", html.unescape(text or "")).strip()
 
 
 def is_excluded_title(title: str) -> bool:
@@ -124,7 +125,9 @@ def fetch_kamuilan() -> List[dict]:
             continue
 
         full_url = (
-            href if href.startswith("http") else f"https://kamuilan.sbb.gov.tr/{href.lstrip('/')}"
+            href
+            if href.startswith("http")
+            else f"https://kamuilan.sbb.gov.tr/{href.lstrip('/')}"
         )
         item_id = f"sbb:{full_url}"
         if item_id in seen_ids:
@@ -143,7 +146,48 @@ def fetch_kamuilan() -> List[dict]:
     return items
 
 
-def fetch_kamuilan_detail_text(url: str) -> str:
+def fetch_memurlar_ilan() -> List[dict]:
+    """Fallback & mirror for kamuilan.sbb.gov.tr when SBB blocks cloud IPs."""
+    items: List[dict] = []
+    try:
+        resp = requests.get(MEMURLAR_ILAN_URL, headers=HEADERS, timeout=25)
+        resp.raise_for_status()
+    except Exception as exc:
+        print(f"[WARN] ilan.memurlar.net erişim hatası: {exc}", file=sys.stderr)
+        return items
+
+    soup = BeautifulSoup(resp.text, "html.parser")
+    seen_ids = set()
+
+    for a in soup.find_all("a", href=True):
+        href = a["href"]
+        if "/ilan/" not in href:
+            continue
+        text = normalize(a.get_text(" ", strip=True))
+        if not text or len(text) < 10:
+            continue
+
+        full_url = (
+            href if href.startswith("http") else f"https://ilan.memurlar.net{href}"
+        )
+        item_id = f"mn:{full_url}"
+        if item_id in seen_ids:
+            continue
+        seen_ids.add(item_id)
+
+        items.append(
+            {
+                "id": item_id,
+                "source": "ilan.memurlar.net",
+                "title": text,
+                "url": full_url,
+            }
+        )
+
+    return items
+
+
+def fetch_detail_text(url: str) -> str:
     try:
         resp = requests.get(url, headers=HEADERS, timeout=20)
         resp.raise_for_status()
@@ -156,23 +200,22 @@ def fetch_kamuilan_detail_text(url: str) -> str:
 def fetch_kariyer_kapisi_rss() -> List[dict]:
     items: List[dict] = []
     try:
-        resp = requests.get(KARİYER_RSS_URL, headers=HEADERS, timeout=25)
+        resp = requests.get(KARIYER_RSS_URL, headers=HEADERS, timeout=25)
         resp.raise_for_status()
     except Exception as exc:
         print(f"[WARN] kariyerkapisi.gov.tr RSS erişim hatası: {exc}", file=sys.stderr)
         return items
 
-    try:
-        root = ET.fromstring(resp.content)
-    except ET.ParseError as exc:
-        print(f"[WARN] RSS XML parse hatası: {exc}", file=sys.stderr)
-        return items
+    raw_items = re.findall(r"<item>(.*?)</item>", resp.text, flags=re.DOTALL | re.IGNORECASE)
+    for block in raw_items:
+        title_m = re.search(r"<title>(.*?)</title>", block, flags=re.DOTALL | re.IGNORECASE)
+        link_m = re.search(r"<link>(.*?)</link>", block, flags=re.DOTALL | re.IGNORECASE)
+        cat_m = re.search(r"<category>(.*?)</category>", block, flags=re.DOTALL | re.IGNORECASE)
 
-    for item in root.findall(".//item"):
-        title = normalize(item.findtext("title") or "")
-        link = normalize(item.findtext("link") or "")
-        category = normalize(item.findtext("category") or "")
-        pub_date = normalize(item.findtext("pubDate") or "")
+        title = normalize(re.sub(r"<!\[CDATA\[(.*?)\]\]>", r"\1", title_m.group(1))) if title_m else ""
+        link = normalize(re.sub(r"<!\[CDATA\[(.*?)\]\]>", r"\1", link_m.group(1))) if link_m else ""
+        cat = normalize(re.sub(r"<!\[CDATA\[(.*?)\]\]>", r"\1", cat_m.group(1))) if cat_m else ""
+
         if not title or not link:
             continue
 
@@ -180,9 +223,8 @@ def fetch_kariyer_kapisi_rss() -> List[dict]:
             {
                 "id": f"kk:{link}",
                 "source": "kariyerkapisi.gov.tr",
-                "title": f"[{category}] {title}" if category else title,
+                "title": f"[{cat}] {title}" if cat else title,
                 "url": link,
-                "pub_date": pub_date,
             }
         )
 
@@ -190,9 +232,6 @@ def fetch_kariyer_kapisi_rss() -> List[dict]:
 
 
 def classify_item(item: dict) -> Optional[Tuple[str, str]]:
-    """
-    Returns (badge, reason) if the announcement should be notified, or None to skip.
-    """
     title = item["title"]
     if is_excluded_title(title):
         return None
@@ -202,8 +241,8 @@ def classify_item(item: dict) -> Optional[Tuple[str, str]]:
         if kw in title_lower:
             return ("✅ Yüksek Uyum", f"Başlıkta '{kw}' eşleşmesi")
 
-    if item["source"] == "kamuilan.sbb.gov.tr" and is_general_candidate(title):
-        detail_text = fetch_kamuilan_detail_text(item["url"])
+    if item["source"] in ("kamuilan.sbb.gov.tr", "ilan.memurlar.net") and is_general_candidate(title):
+        detail_text = fetch_detail_text(item["url"])
         if detail_text:
             matched = [kw for kw in HIGH_MATCH_KEYWORDS if kw in detail_text]
             if matched:
@@ -211,8 +250,7 @@ def classify_item(item: dict) -> Optional[Tuple[str, str]]:
                     "✅ Yüksek Uyum",
                     f"İlan detayında eşleşme: {', '.join(matched[:3])}",
                 )
-            # Eğer sadece KPSS P94 (lise) veya P93 (önlisans) ise ve P3 yoksa ele
-            has_p3 = "kpssp3" in detail_text or "p3" in detail_text or "lisans" in detail_text
+            has_p3 = "kpssp3" in detail_text or "p3" in detail_text or "herhangi bir lisans" in detail_text
             if not has_p3:
                 return None
 
@@ -226,8 +264,7 @@ def send_telegram(message: str) -> None:
     token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
     chat_id = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
     if not token or not chat_id:
-        print("[INFO] TELEGRAM_BOT_TOKEN veya TELEGRAM_CHAT_ID tanımlı değil; mesaj konsola yazılıyor.")
-        print(message)
+        print("[INFO] TELEGRAM_BOT_TOKEN veya TELEGRAM_CHAT_ID tanımlı değil.")
         return
 
     url = f"https://api.telegram.org/bot{token}/sendMessage"
@@ -243,12 +280,19 @@ def send_telegram(message: str) -> None:
             },
             timeout=20,
         )
-        resp.raise_for_status()
+        if not resp.ok:
+            print(f"[ERROR] Telegram API hatası {resp.status_code}: {resp.text}", file=sys.stderr)
+            resp.raise_for_status()
 
 
 def main() -> int:
     state = load_state()
-    all_items = fetch_kamuilan() + fetch_kariyer_kapisi_rss()
+    sbb_items = fetch_kamuilan()
+    kk_items = fetch_kariyer_kapisi_rss()
+    mn_items = fetch_memurlar_ilan() if not sbb_items else []
+
+    all_items = sbb_items + kk_items + mn_items
+    print(f"[INFO] Çekilen ilan sayısı -> SBB: {len(sbb_items)}, Kariyer Kapısı: {len(kk_items)}, Memurlar: {len(mn_items)}")
 
     new_notifications: List[Tuple[dict, str, str]] = []
     now_iso = datetime.now(timezone.utc).isoformat()
@@ -279,13 +323,8 @@ def main() -> int:
         "📢 <b>Yeni KPSS / Kamu Personel İlanları</b>",
         "<i>Kriter: İlköğretim Matematik Öğretmenliği (P3) + Bilgisayar Dersi</i>\n",
     ]
-    for item, badge, reason in new_notifications:
-        safe_title = (
-            item["title"]
-            .replace("&", "&amp;")
-            .replace("<", "&lt;")
-            .replace(">", "&gt;")
-        )
+    for item, badge, reason in new_notifications[:15]:
+        safe_title = html.escape(item["title"])
         lines.append(
             f"{badge}\n"
             f"<b>{safe_title}</b>\n"
