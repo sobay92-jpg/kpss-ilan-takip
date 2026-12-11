@@ -662,22 +662,78 @@ function renderJobs() {
   stack.innerHTML = curatedHtml + liveHtml || `<div class="card" style="font-size:0.82rem;color:var(--text-secondary)">Kriterine uygun açık ilan bulunamadı.</div>`;
 }
 
+const DOCS_ITEMS = [
+  { id: "doc-diploma", label: "Lisans / Önlisans Diploma veya e-Devlet Mezuniyet Belgesi" },
+  { id: "doc-bilgisayar", label: "Üniversite Bilgisayar Dersi Transkripti (6225 Muafiyeti için)" },
+  { id: "doc-kpss", label: "KPSS Sonuç Belgesi (P3 / P93 Barkodlu)" },
+  { id: "doc-sgk", label: "Barkodlu SGK Hizmet Dökümü (4B / Sözleşmeli İlanlar için)" },
+  { id: "doc-nufus", label: "e-Devlet Nüfus Kayıt Örneği & İkametgah" }
+];
+
 function renderBotAndCart() {
+  const score = getScore();
   document.getElementById("cart-count").textContent = store.cart.length;
   document.getElementById("cart-list").innerHTML = store.cart.length
     ? store.cart.map((id, i) => {
         const r = PLACEMENTS.find((x) => x.id === id);
         if (!r) return "";
+        const chance = score !== null
+          ? (score >= r.taban ? `<span class="badge badge-green">Yetiyor</span>` : `<span class="badge badge-red">${(score - r.taban).toFixed(2)}</span>`)
+          : "";
         return `
           <div class="ios-list-item">
             <div>
-              <strong>${i + 1}. ${r.il} — ${r.kurum}</strong>
-              <div style="color:var(--text-secondary);font-size:0.75rem;">${r.duzey} • ${r.unvan} • Taban: <strong class="num">${r.taban.toFixed(2)}</strong></div>
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                <strong>${i + 1}. ${r.il} — ${r.kurum}</strong>
+                ${chance}
+              </div>
+              <div style="color:var(--text-secondary);font-size:0.75rem;margin-top:2px;">${r.duzey} • ${r.unvan} • Taban: <strong class="num">${r.taban.toFixed(2)}</strong></div>
             </div>
-            <button class="btn" style="color:var(--red);" onclick="toggleCart('${r.id}')">Kaldır</button>
+            <div style="display:flex;gap:4px;align-items:center;">
+              <button class="btn" style="padding:4px 7px;" onclick="moveCart(${i}, -1)" ${i === 0 ? "disabled" : ""} title="Yukarı">▲</button>
+              <button class="btn" style="padding:4px 7px;" onclick="moveCart(${i}, 1)" ${i === store.cart.length - 1 ? "disabled" : ""} title="Aşağı">▼</button>
+              <button class="btn" style="color:var(--red);padding:4px 8px;" onclick="toggleCart('${r.id}')">✕</button>
+            </div>
           </div>`;
       }).join("")
     : `<div class="ios-list-item" style="color:var(--text-secondary)">Henüz tercih sepetine kadro eklenmedi. Harita sekmesinden "+ Tercih" diyebilirsin.</div>`;
+
+  const docsChecked = store.docs || [];
+  const docsProg = document.getElementById("docs-progress");
+  if (docsProg) docsProg.textContent = `${docsChecked.length}/${DOCS_ITEMS.length}`;
+  const docsEl = document.getElementById("docs-checklist");
+  if (docsEl) {
+    docsEl.innerHTML = DOCS_ITEMS.map((d) => {
+      const ok = docsChecked.includes(d.id);
+      return `
+        <label class="ios-list-item" style="cursor:pointer;">
+          <span style="${ok ? 'text-decoration:line-through;color:var(--text-tertiary);' : ''}">${d.label}</span>
+          <input type="checkbox" ${ok ? "checked" : ""} onchange="toggleDoc('${d.id}')" style="width:18px;height:18px;accent-color:var(--green);" />
+        </label>`;
+    }).join("");
+  }
+
+  updateNotifStatus();
+}
+
+function updateNotifStatus() {
+  const badge = document.getElementById("notif-status-badge");
+  if (!badge) return;
+  if (!("Notification" in window)) {
+    badge.className = "badge badge-gray";
+    badge.textContent = "Tarayıcı Desteklemiyor";
+    return;
+  }
+  if (Notification.permission === "granted") {
+    badge.className = "badge badge-green";
+    badge.textContent = "Bildirimler Açık";
+  } else if (Notification.permission === "denied") {
+    badge.className = "badge badge-red";
+    badge.textContent = "İzin Engelli";
+  } else {
+    badge.className = "badge badge-orange";
+    badge.textContent = "İzin Bekleniyor";
+  }
 }
 
 window.selectCity = (city) => { selectedCity = city; renderMapAndAnalytics(); };
@@ -693,6 +749,23 @@ window.toggleCart = (id) => {
   else store.cart.splice(idx, 1);
   saveStore();
   renderAll();
+};
+window.moveCart = (idx, delta) => {
+  const next = idx + delta;
+  if (next < 0 || next >= store.cart.length) return;
+  const tmp = store.cart[idx];
+  store.cart[idx] = store.cart[next];
+  store.cart[next] = tmp;
+  saveStore();
+  renderBotAndCart();
+};
+window.toggleDoc = (id) => {
+  store.docs = store.docs || [];
+  const idx = store.docs.indexOf(id);
+  if (idx === -1) store.docs.push(id);
+  else store.docs.splice(idx, 1);
+  saveStore();
+  renderBotAndCart();
 };
 window.toggleApplied = (id) => {
   const idx = store.applied.indexOf(id);
@@ -724,8 +797,26 @@ function renderAll() {
   updateScoreSummary();
   if (activeTab === "harita") renderMapAndAnalytics();
   if (activeTab === "yaklasan") renderUpcoming();
-  if (activeTab === "ilanlar") renderJobs();
+  if (activeTab === "ilanlar") {
+    store.seenLiveCount = liveBotItems.length;
+    saveStore();
+    updateUnreadBadge();
+    renderJobs();
+  }
   if (activeTab === "bot") renderBotAndCart();
+}
+
+function updateUnreadBadge() {
+  const badge = document.getElementById("nav-unread-badge");
+  if (!badge) return;
+  const seen = store.seenLiveCount || 0;
+  const diff = Math.max(0, liveBotItems.length - seen);
+  if (diff > 0 && activeTab !== "ilanlar") {
+    badge.textContent = `${diff} yeni`;
+    badge.classList.remove("hidden");
+  } else {
+    badge.classList.add("hidden");
+  }
 }
 
 const citySelectEl = document.getElementById("filter-city");
@@ -771,6 +862,23 @@ document.getElementById("clear-p3").addEventListener("click", () => {
 );
 document.getElementById("filter-search").addEventListener("input", renderMapAndAnalytics);
 
+document.getElementById("smart-sort-cart").addEventListener("click", () => {
+  const score = getScore();
+  store.cart.sort((idA, idB) => {
+    const a = PLACEMENTS.find((x) => x.id === idA);
+    const b = PLACEMENTS.find((x) => x.id === idB);
+    if (!a || !b) return 0;
+    if (score !== null) {
+      const aOk = a.taban <= score ? 0 : 1;
+      const bOk = b.taban <= score ? 0 : 1;
+      if (aOk !== bOk) return aOk - bOk;
+    }
+    return a.taban - b.taban;
+  });
+  saveStore();
+  renderBotAndCart();
+});
+
 document.getElementById("clear-cart").addEventListener("click", () => { store.cart = []; saveStore(); renderBotAndCart(); });
 document.querySelectorAll(".zoom-btn").forEach((btn) => {
   btn.addEventListener("click", () => {
@@ -778,6 +886,48 @@ document.querySelectorAll(".zoom-btn").forEach((btn) => {
     document.querySelectorAll(".zoom-btn").forEach((b) => b.classList.toggle("active", b === btn));
   });
 });
+
+document.getElementById("enable-notifs").addEventListener("click", () => {
+  if (!("Notification" in window)) return;
+  Notification.requestPermission().then((perm) => {
+    updateNotifStatus();
+    if (perm === "granted") {
+      new Notification("KPSS Atama & Takip", {
+        body: "Uygulama içi cihaz bildirimleri aktif! Yeni ilanlar yakalandığında haber alacaksın.",
+        icon: "./icon.svg"
+      });
+    }
+  });
+});
+
+function checkLiveJobs(manual = false) {
+  fetch("./seen_ilanlar.json?t=" + Date.now())
+    .then((r) => (r.ok ? r.json() : {}))
+    .then((data) => {
+      const prevCount = liveBotItems.length;
+      liveBotItems = Object.entries(data)
+        .filter(([, v]) => v && v.title && !v.title.includes("ÖĞRETİM"))
+        .map(([k, v]) => ({
+          title: v.title,
+          source: v.source || "kamu",
+          url: k.replace(/^(mn:|sbb:|kk:)/, "")
+        }))
+        .reverse();
+      updateUnreadBadge();
+      if (activeTab === "ilanlar") renderJobs();
+      if (manual && "Notification" in window && Notification.permission === "granted") {
+        new Notification("KPSS İlan Kontrolü", {
+          body: liveBotItems.length > prevCount
+            ? `${liveBotItems.length - prevCount} yeni ilan bulundu!`
+            : `Toplam ${liveBotItems.length} güncel ilan listeleniyor.`,
+          icon: "./icon.svg"
+        });
+      }
+    })
+    .catch(() => {});
+}
+
+document.getElementById("refresh-live-jobs").addEventListener("click", () => checkLiveJobs(true));
 
 function downloadCsv(rows, filename) {
   const csv = ["Duzey,Il,Kurum,Kadro,Donem,Kontenjan,TabanPuan,Kod"]
@@ -796,6 +946,10 @@ document.getElementById("export-cart-csv").addEventListener("click", () => {
   downloadCsv(rows, "tercih_sepetim.csv");
 });
 
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("./sw.js").catch(() => {});
+}
+
 fetch("./turkey-provinces.json")
   .then((r) => r.json())
   .then((data) => {
@@ -813,19 +967,5 @@ fetch("./turkey-provinces.json")
     renderAll();
   });
 
-fetch("./seen_ilanlar.json")
-  .then((r) => (r.ok ? r.json() : {}))
-  .then((data) => {
-    liveBotItems = Object.entries(data)
-      .filter(([, v]) => v && v.title && !v.title.includes("ÖĞRETİM"))
-      .map(([k, v]) => ({
-        title: v.title,
-        source: v.source || "kamu",
-        url: k.replace(/^(mn:|sbb:|kk:)/, "")
-      }))
-      .reverse();
-    if (activeTab === "ilanlar") renderJobs();
-  })
-  .catch(() => {});
-
+checkLiveJobs(false);
 switchTab("harita");

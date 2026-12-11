@@ -9,8 +9,10 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="KPSS Takip" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23007AFF'/%3E%3Cpath d='M32 14L52 24L32 34L12 24L32 14Z' fill='white'/%3E%3Cpath d='M20 30V42C20 46 25.37 49 32 49C38.63 49 44 46 44 42V30L32 36L20 30Z' fill='white' opacity='0.88'/%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="./styles.css?v=6" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <link rel="stylesheet" href="./styles.css?v=7" />
 </head>
 <body>
   <header class="top-nav">
@@ -31,8 +33,8 @@
       <nav class="segmented desktop-segmented" aria-label="Ana Menü">
         <button data-tab="harita" class="seg-btn active">Harita &amp; Puan</button>
         <button data-tab="yaklasan" class="seg-btn">Yaklaşan Alımlar</button>
-        <button data-tab="ilanlar" class="seg-btn">Açık İlanlar</button>
-        <button data-tab="bot" class="seg-btn">Sepet &amp; Bot</button>
+        <button data-tab="ilanlar" class="seg-btn">Açık İlanlar <span id="nav-unread-badge" class="badge badge-blue hidden" style="padding:1px 6px;font-size:0.65rem;"></span></button>
+        <button data-tab="bot" class="seg-btn">Tercih &amp; Bildirim</button>
       </nav>
     </div>
   </header>
@@ -194,13 +196,14 @@
       <div id="jobs-stack" style="display:flex;flex-direction:column;gap:12px;"></div>
     </section>
 
-    <!-- SEKME 4: SEPET & BOT -->
+    <!-- SEKME 4: TERCİH & BİLDİRİM -->
     <section id="view-bot" class="hidden" style="display:flex;flex-direction:column;gap:14px;">
       <div class="card">
         <div class="section-title">
-          <span>Tercih Sepetim (<span id="cart-count">0</span>/30)</span>
-          <div style="display:flex;gap:8px;">
-            <button id="export-cart-csv" class="btn">Sepeti CSV İndir</button>
+          <span>Akıllı Tercih Sepetim (<span id="cart-count">0</span>/30)</span>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button id="smart-sort-cart" class="btn btn-blue">Puana Göre Akıllı Sırala</button>
+            <button id="export-cart-csv" class="btn">CSV İndir</button>
             <button id="clear-cart" class="btn" style="color:var(--red);">Temizle</button>
           </div>
         </div>
@@ -208,26 +211,41 @@
       </div>
 
       <div class="card" style="display:flex;flex-direction:column;gap:12px;">
-        <h2 style="margin:0;font-size:0.98rem;">7/24 Telegram Bildirim Sistemi (@Atamalik_bot)</h2>
-        <p style="margin:0;font-size:0.82rem;color:var(--text-secondary);">
-          Botunuz GitHub Actions bulut sunucularında her gün Türkiye saatiyle <strong>10:00 ve 17:00</strong>'de otomatik çalışır. Bilgisayarınız kapalı olsa bile telefonunuza yeni uygun ilan açıldığında bildirim gelir.
+        <div class="section-title" style="margin-bottom:0;">
+          <span>Uygulama İçi Bildirimler &amp; Kurulum</span>
+          <span id="notif-status-badge" class="badge badge-gray">Kontrol Ediliyor</span>
+        </div>
+        <p style="margin:0;font-size:0.8rem;color:var(--text-secondary);">
+          Bu uygulama Telegram'a ihtiyaç duymadan kendi başına çalışır. Yeni ilanlar günlük olarak otomatik güncellenir; aşağıdaki butonla cihaz bildirimlerini açabilir veya uygulamayı telefonunun ana ekranına kurabilirsin.
         </p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button id="enable-notifs" class="btn btn-blue">Cihaz Bildirimlerini Aç</button>
+          <button id="refresh-live-jobs" class="btn">İlanları Şimdi Kontrol Et</button>
+        </div>
         <div class="ios-list">
           <div class="ios-list-item">
             <div>
-              <strong>4001 Nitelik Kodu</strong>
-              <div style="color:var(--text-secondary);font-size:0.76rem;margin-top:2px;">İlköğretim Matematik Öğretmenliği dahil tüm lisans mezunlarının KPSS P3 ile başvurabildiği kadrolar.</div>
+              <strong>Telefona Uygulama Olarak Kur (PWA)</strong>
+              <div style="color:var(--text-secondary);font-size:0.75rem;margin-top:2px;">iPhone Safari: <strong>Paylaş → Ana Ekrana Ekle</strong> • Android Chrome: <strong>Menü (⋮) → Uygulamayı Yükle</strong></div>
             </div>
-            <span class="badge badge-blue">Lisans P3</span>
+            <span class="badge badge-green">Çevrimdışı Hazır</span>
           </div>
           <div class="ios-list-item">
             <div>
-              <strong>6225 Nitelik Kodu</strong>
-              <div style="color:var(--text-secondary);font-size:0.76rem;margin-top:2px;">Üniversitede bilgisayar dersi almış olmanız (transkript ile) ÖSYM merkezi atamalarında sertifika yerine geçer.</div>
+              <strong>İsteğe Bağlı Telegram Yedeği (@Atamalik_bot)</strong>
+              <div style="color:var(--text-secondary);font-size:0.75rem;margin-top:2px;">Uygulama kapalıyken de mesaj almak istersen bot 10:00 ve 17:00'de yedek bildirim göndermeye devam eder.</div>
             </div>
-            <span class="badge badge-green">Transkript</span>
+            <span class="badge badge-gray">Opsiyonel</span>
           </div>
         </div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">
+          <span>Başvuru &amp; Evrak Hazırlık Kontrol Listesi</span>
+          <span id="docs-progress" class="badge badge-blue">0/5</span>
+        </div>
+        <div id="docs-checklist" class="ios-list"></div>
       </div>
     </section>
   </div>
@@ -248,10 +266,10 @@
     </button>
     <button data-tab="bot">
       <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" /></svg>
-      <span>Sepet &amp; Bot</span>
+      <span>Tercih</span>
     </button>
   </nav>
 
-  <script src="./app.js?v=6"></script>
+  <script src="./app.js?v=7"></script>
 </body>
 </html>

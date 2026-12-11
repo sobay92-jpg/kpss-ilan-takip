@@ -1,0 +1,20 @@
+{
+  "name": "KPSS Atama & Takip",
+  "short_name": "KPSS Takip",
+  "description": "Lisans (P3) ve Önlisans (P93) için 81 il atama haritası, yaklaşan alım takvimi, akıllı tercih listesi ve bağımsız ilan takibi.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#F2F2F7",
+  "theme_color": "#007AFF",
+  "lang": "tr",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
