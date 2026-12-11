@@ -2,126 +2,130 @@
 <html lang="tr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>KPSS Takip &amp; Türkiye Atama Haritası — İlköğretim Matematik</title>
-  <meta name="description" content="İlköğretim Matematik Öğretmenliği (KPSS P3) ve üniversite bilgisayar dersi kriterlerine özel güncel KPSS ilanları, 4001 Türkiye atama haritası ve Telegram bildirim paneli." />
-  <meta name="theme-color" content="#2563eb" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>KPSS Atama &amp; Takip — İlköğretim Matematik (P3)</title>
+  <meta name="description" content="İlköğretim Matematik Öğretmenliği (KPSS P3) ve üniversite bilgisayar dersi (6225) için Türkiye atama haritası, yaklaşan alım takvimi ve 7/24 Telegram ilan takibi." />
+  <meta name="theme-color" content="#007AFF" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="KPSS Takip" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232563eb'/%3E%3Cpath d='M32 14L52 24L32 34L12 24L32 14Z' fill='white'/%3E%3Cpath d='M20 30V42C20 46 25.37 49 32 49C38.63 49 44 46 44 42V30L32 36L20 30Z' fill='white' opacity='0.88'/%3E%3C/svg%3E" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=3" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23007AFF'/%3E%3Cpath d='M32 14L52 24L32 34L12 24L32 14Z' fill='white'/%3E%3Cpath d='M20 30V42C20 46 25.37 49 32 49C38.63 49 44 46 44 42V30L32 36L20 30Z' fill='white' opacity='0.88'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles.css?v=5" />
 </head>
 <body>
-  <div class="container">
-    <header class="app-header">
+  <header class="top-nav">
+    <div class="top-nav-inner">
       <div class="brand">
-        <div class="brand-icon" aria-hidden="true">
-          <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <div class="app-icon" aria-hidden="true">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
           </svg>
         </div>
         <div>
-          <h1>KPSS Takip &amp; Atama Haritası</h1>
-          <p>İlköğretim Matematik Öğretmenliği (P3) • Bilgisayar Dersi (6225)</p>
+          <h1>KPSS Atama &amp; Takip</h1>
+          <p>İlköğretim Matematik (P3) • Bilgisayar Dersi (6225)</p>
         </div>
       </div>
 
-      <div class="score-widget">
-        <label for="my-p3"><strong>KPSS P3:</strong></label>
-        <input id="my-p3" class="score-input mono" type="number" min="50" max="100" step="0.01" placeholder="92.50" />
-        <input id="my-p3-range" type="range" min="60" max="99" step="0.5" value="78" aria-label="KPSS P3 Puan Sürgüsü" />
-        <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;">
-          <input id="only-eligible" type="checkbox" />
-          <span>Sadece yetenler</span>
-        </label>
-        <button id="clear-p3" class="btn" style="padding:4px 8px;">Temizle</button>
-      </div>
-    </header>
+      <nav class="segmented desktop-segmented" aria-label="Ana Menü">
+        <button data-tab="harita" class="seg-btn active">Harita &amp; Puan</button>
+        <button data-tab="yaklasan" class="seg-btn">Yaklaşan Alımlar</button>
+        <button data-tab="ilanlar" class="seg-btn">Açık İlanlar</button>
+        <button data-tab="bot" class="seg-btn">Sepet &amp; Bot</button>
+      </nav>
+    </div>
+  </header>
 
-    <nav class="desktop-nav" aria-label="Ana Menü">
-      <button data-tab="harita" class="nav-btn active">Türkiye Haritası &amp; Puanlar</button>
-      <button data-tab="ilanlar" class="nav-btn">Güncel İlanlar (Canlı)</button>
-      <button data-tab="telegram" class="nav-btn">Telegram Bot &amp; Rehber</button>
-    </nav>
+  <div class="container">
+    <!-- Ortak KPSS P3 Puan Çubuğu -->
+    <section class="card">
+      <div class="control-bar">
+        <div class="score-pill">
+          <label for="my-p3"><strong>KPSS P3 Puanım</strong></label>
+          <input id="my-p3" class="apple-input score-input num" type="number" min="50" max="100" step="0.01" placeholder="ör. 78.50" />
+          <input id="my-p3-range" type="range" min="60" max="99" step="0.5" value="78" style="width:120px;accent-color:var(--blue);" aria-label="KPSS P3 Puan Sürgüsü" />
+          <label class="ios-switch">
+            <input id="only-eligible" type="checkbox" />
+            <span>Sadece yetenler</span>
+          </label>
+          <button id="clear-p3" class="btn-ghost btn">Sıfırla</button>
+        </div>
+        <div id="score-summary" style="font-size:0.78rem;color:var(--text-secondary);"></div>
+      </div>
+    </section>
 
     <!-- SEKME 1: HARİTA VE PUAN ANALİZİ -->
     <main id="view-harita" style="display:flex;flex-direction:column;gap:14px;">
       <section class="kpi-grid">
-        <div class="kpi-card">
-          <div class="kpi-label">Listelenen Kadro / Kontenjan</div>
-          <div id="kpi-count" class="kpi-value mono">—</div>
+        <div class="kpi-item">
+          <div class="kpi-label">Kadro / Kontenjan</div>
+          <div id="kpi-count" class="kpi-val num">—</div>
         </div>
-        <div class="kpi-card">
-          <div class="kpi-label">En Düşük Taban Puan</div>
-          <div id="kpi-min" class="kpi-value mono" style="color:var(--success)">—</div>
+        <div class="kpi-item">
+          <div class="kpi-label">En Düşük Taban</div>
+          <div id="kpi-min" class="kpi-val num" style="color:var(--green)">—</div>
         </div>
-        <div class="kpi-card">
-          <div class="kpi-label">Ortalama Taban Puan</div>
-          <div id="kpi-avg" class="kpi-value mono">—</div>
+        <div class="kpi-item">
+          <div class="kpi-label">Ortalama Taban</div>
+          <div id="kpi-avg" class="kpi-val num">—</div>
         </div>
-        <div class="kpi-card">
-          <div class="kpi-label">Puanına Uygun / Tercihin</div>
-          <div id="kpi-match" class="kpi-value mono" style="color:var(--primary)">—</div>
+        <div class="kpi-item">
+          <div class="kpi-label">Puanına Uygun</div>
+          <div id="kpi-match" class="kpi-val num" style="color:var(--blue)">—</div>
         </div>
       </section>
 
-      <section class="panel">
-        <div class="filter-bar">
-          <select id="filter-city" class="control" aria-label="İl Filtresi">
+      <section class="card">
+        <div class="filter-row">
+          <select id="filter-city" class="apple-select" aria-label="İl Filtresi">
             <option value="all">Tüm İller (Türkiye)</option>
           </select>
-          <select id="filter-period" class="control" aria-label="Dönem Filtresi">
-            <option value="all">Tüm Dönemler (Merkezi + Kurumsal)</option>
+          <select id="filter-period" class="apple-select" aria-label="Dönem Filtresi">
+            <option value="all">Tüm Dönemler (60–98 Puan)</option>
+            <option value="2026-Kurumsal">2026 Kurumsal / 4B (60–89 Puan)</option>
             <option value="KPSS-2026/1">KPSS 2026/1 (Merkezi 4001)</option>
             <option value="KPSS-2025/2">KPSS 2025/2 (Merkezi 4001)</option>
             <option value="KPSS-2025/1">KPSS 2025/1 (Merkezi 4001)</option>
-            <option value="2026-Kurumsal">2026 Kurumsal / 4B (60–89 Puan)</option>
           </select>
-          <select id="filter-title" class="control" aria-label="Kadro Filtresi">
+          <select id="filter-title" class="apple-select" aria-label="Kadro Filtresi">
             <option value="all">Tüm Kadrolar</option>
+            <option value="Zabıt Katibi">Zabıt Katibi (70+ P3)</option>
             <option value="Memur">Memur</option>
             <option value="Büro Personeli">Büro Personeli</option>
-            <option value="VHKİ">Veri Hazırlama (VHKİ)</option>
-            <option value="Zabıt Katibi">Zabıt Katibi (70+ P3)</option>
+            <option value="VHKİ">VHKİ (6225)</option>
             <option value="Yurt Yönetim">Yurt Yönetim (GSB)</option>
             <option value="Ambar Memuru">Ambar Memuru</option>
             <option value="Zabıta">Zabıta / İtfaiye</option>
-            <option value="Diğer">Şoför / Koruma ve Güvenlik</option>
           </select>
-          <select id="filter-inst" class="control" aria-label="Kurum Filtresi">
+          <select id="filter-inst" class="apple-select" aria-label="Kurum Filtresi">
             <option value="all">Tüm Kurumlar</option>
-            <option value="Adalet/4B">Adalet Bakanlığı / HSK (70+ P3)</option>
-            <option value="YSK">Yüksek Seçim Kurulu (YSK)</option>
-            <option value="GSB">Gençlik ve Spor Bakanlığı (GSB)</option>
-            <option value="ASHB">Aile ve Sosyal Hizmetler (ASHB)</option>
+            <option value="Adalet/4B">Adalet Bakanlığı / HSK</option>
+            <option value="YSK">Yüksek Seçim Kurulu</option>
+            <option value="GSB">Gençlik ve Spor (GSB)</option>
+            <option value="ASHB">Aile ve Sosyal Hiz. (ASHB)</option>
             <option value="Belediye">Belediyeler (60–70+ P3)</option>
             <option value="DHMİ">DHMİ (Merkezi 4001)</option>
             <option value="AFAD">AFAD (Merkezi 4001)</option>
-            <option value="Üniversite">Üniversiteler (Merkezi 4001)</option>
-            <option value="İl Özel İdaresi">İl Özel İdareleri (Merkezi 4001)</option>
+            <option value="Üniversite">Üniversiteler (4001)</option>
+            <option value="İl Özel İdaresi">İl Özel İdareleri</option>
             <option value="ŞUSKİ">ŞUSKİ (VHKİ 6225)</option>
-            <option value="Diğer">Yazma Eserler / AKM</option>
           </select>
-          <input id="filter-search" class="control" type="text" placeholder="İl, kurum veya puan ara..." />
+          <input id="filter-search" class="apple-input" type="text" placeholder="İl, kurum veya puan ara..." />
         </div>
       </section>
 
       <div class="map-layout">
-        <section class="panel">
-          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
-            <div style="display:flex;gap:6px;align-items:center;">
-              <strong style="font-size:0.84rem;">Bölge:</strong>
-              <button data-zoom="all" class="btn btn-primary zoom-btn">Tümü</button>
-              <button data-zoom="west" class="btn zoom-btn">Batı</button>
-              <button data-zoom="mid" class="btn zoom-btn">Orta</button>
-              <button data-zoom="east" class="btn zoom-btn">Doğu</button>
+        <section class="card">
+          <div class="section-title">
+            <div class="segmented" aria-label="Bölge Yakınlaştırma">
+              <button data-zoom="all" class="seg-btn zoom-btn active">Tümü</button>
+              <button data-zoom="west" class="seg-btn zoom-btn">Batı</button>
+              <button data-zoom="mid" class="seg-btn zoom-btn">Orta</button>
+              <button data-zoom="east" class="seg-btn zoom-btn">Doğu</button>
             </div>
-            <div style="font-size:0.74rem;color:var(--text-muted);">
-              Yeşil: &lt;91,5 / Uygun • Turuncu: 91,5–94,5 • Mavi: 94,5+
+            <div style="font-size:0.72rem;color:var(--text-secondary);">
+              Yeşil: &lt;80 / Uygun • Turuncu: 80–91,5 • Mavi: 91,5+
             </div>
           </div>
 
@@ -131,41 +135,29 @@
                 d="M 46 112 L 62 94 L 92 86 L 118 76 L 146 84 L 166 78 L 194 74 L 222 66 L 254 62 L 288 58 L 328 50 L 368 48 L 414 54 L 462 64 L 512 68 L 564 64 L 618 58 L 672 58 L 716 66 L 748 84 L 762 114 L 754 148 L 768 188 L 752 224 L 722 246 L 682 244 L 642 246 L 598 250 L 552 256 L 506 262 L 466 276 L 434 298 L 414 328 L 392 312 L 372 288 L 336 284 L 294 288 L 254 298 L 210 304 L 164 306 L 122 296 L 86 274 L 64 242 L 58 202 L 46 162 L 42 132 Z"
                 fill="var(--surface)" stroke="var(--border)" stroke-width="2" stroke-linejoin="round"
               />
-              <ellipse cx="318" cy="184" rx="10" ry="15" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="1" />
-              <ellipse cx="696" cy="192" rx="18" ry="11" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="1" />
-              <path d="M 104 102 Q 132 94 156 106 Q 136 118 106 112 Z" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="1" />
+              <ellipse cx="318" cy="184" rx="10" ry="15" fill="var(--surface-secondary)" stroke="var(--border)" stroke-width="1" />
+              <ellipse cx="696" cy="192" rx="18" ry="11" fill="var(--surface-secondary)" stroke="var(--border)" stroke-width="1" />
+              <path d="M 104 102 Q 132 94 156 106 Q 136 118 106 112 Z" fill="var(--surface-secondary)" stroke="var(--border)" stroke-width="1" />
               <g id="map-pins"></g>
             </svg>
             <div id="map-tooltip" class="map-tooltip hidden"></div>
           </div>
-
-          <div id="city-pills" class="pill-list"></div>
         </section>
 
-        <aside style="display:flex;flex-direction:column;gap:14px;">
-          <div id="city-detail" class="panel"></div>
-          <div class="panel">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-              <strong style="font-size:0.86rem;">Tercih Sepetim (<span id="cart-count">0</span>/30)</strong>
-              <button id="clear-cart" style="background:none;border:none;color:var(--danger);font-size:0.75rem;cursor:pointer;">Temizle</button>
-            </div>
-            <div id="cart-list" class="cards-stack"></div>
-          </div>
-        </aside>
+        <aside id="city-detail" class="card"></aside>
       </div>
 
-      <section class="panel">
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+      <section class="card">
+        <div class="section-title">
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-            <h2 style="margin:0;font-size:0.92rem;">Detaylı Yerleştirme Listesi</h2>
+            <span>Detaylı Yerleştirme Listesi</span>
             <span id="table-city-badge"></span>
           </div>
           <div style="display:flex;gap:8px;align-items:center;">
-            <select id="sort-by" class="control" style="width:auto;" aria-label="Sıralama">
+            <select id="sort-by" class="apple-select" aria-label="Sıralama">
               <option value="score-asc">Taban Puan (Artan)</option>
               <option value="score-desc">Taban Puan (Azalan)</option>
               <option value="quota-desc">Kontenjan (Çoktan Aza)</option>
-              <option value="period-desc">Dönem (Yeniden Eskiye)</option>
               <option value="city-asc">İl Adı (A–Z)</option>
             </select>
             <button id="export-csv" class="btn">CSV İndir</button>
@@ -175,47 +167,88 @@
       </section>
     </main>
 
-    <!-- SEKME 2: GÜNCEL İLANLAR -->
-    <section id="view-ilanlar" class="hidden">
-      <div id="jobs-stack" class="cards-stack"></div>
+    <!-- SEKME 2: YAKLAŞAN ALIMLAR & TAKVİM -->
+    <section id="view-yaklasan" class="hidden" style="display:flex;flex-direction:column;gap:14px;">
+      <div class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+        <div>
+          <h2 style="margin:0;font-size:1rem;">2026–2027 Yaklaşan KPSS P3 Alım Takvimi</h2>
+          <p style="margin:3px 0 0;font-size:0.78rem;color:var(--text-secondary);">
+            İlköğretim Matematik (4001) ve Bilgisayar Dersi (6225) için beklenen merkezi ve kurumsal alımlar.
+          </p>
+        </div>
+        <div class="segmented" id="upcoming-filter-seg">
+          <button data-ufilter="all" class="seg-btn active">Tümü</button>
+          <button data-ufilter="open" class="seg-btn">Başvurusu Açık</button>
+          <button data-ufilter="soon" class="seg-btn">Çok Yakında</button>
+          <button data-ufilter="watch" class="seg-btn">Takip Ettiklerim</button>
+        </div>
+      </div>
+      <div id="upcoming-grid" class="upcoming-grid"></div>
     </section>
 
-    <!-- SEKME 3: TELEGRAM & REHBER -->
-    <section id="view-telegram" class="hidden">
-      <div class="panel" style="display:flex;flex-direction:column;gap:12px;">
+    <!-- SEKME 3: AÇIK İLANLAR (CANLI) -->
+    <section id="view-ilanlar" class="hidden" style="display:flex;flex-direction:column;gap:14px;">
+      <div id="jobs-stack" style="display:flex;flex-direction:column;gap:12px;"></div>
+    </section>
+
+    <!-- SEKME 4: SEPET & BOT -->
+    <section id="view-bot" class="hidden" style="display:flex;flex-direction:column;gap:14px;">
+      <div class="card">
+        <div class="section-title">
+          <span>Tercih Sepetim (<span id="cart-count">0</span>/30)</span>
+          <div style="display:flex;gap:8px;">
+            <button id="export-cart-csv" class="btn">Sepeti CSV İndir</button>
+            <button id="clear-cart" class="btn" style="color:var(--red);">Temizle</button>
+          </div>
+        </div>
+        <div id="cart-list" class="ios-list"></div>
+      </div>
+
+      <div class="card" style="display:flex;flex-direction:column;gap:12px;">
         <h2 style="margin:0;font-size:0.98rem;">7/24 Telegram Bildirim Sistemi (@Atamalik_bot)</h2>
-        <p style="margin:0;font-size:0.82rem;color:var(--text-muted);">
+        <p style="margin:0;font-size:0.82rem;color:var(--text-secondary);">
           Botunuz GitHub Actions bulut sunucularında her gün Türkiye saatiyle <strong>10:00 ve 17:00</strong>'de otomatik çalışır. Bilgisayarınız kapalı olsa bile telefonunuza yeni uygun ilan açıldığında bildirim gelir.
         </p>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;">
-          <div style="padding:12px;border:1px solid var(--border);border-radius:10px;background:var(--surface-alt);font-size:0.8rem;">
-            <strong>4001 Nitelik Kodu</strong>
-            <p style="margin:4px 0 0;color:var(--text-muted);">İlköğretim Matematik Öğretmenliği dahil herhangi bir lisans mezununun KPSS P3 ile başvurabildiği kadrolardır.</p>
+        <div class="ios-list">
+          <div class="ios-list-item">
+            <div>
+              <strong>4001 Nitelik Kodu</strong>
+              <div style="color:var(--text-secondary);font-size:0.76rem;margin-top:2px;">İlköğretim Matematik Öğretmenliği dahil tüm lisans mezunlarının KPSS P3 ile başvurabildiği kadrolar.</div>
+            </div>
+            <span class="badge badge-blue">Lisans P3</span>
           </div>
-          <div style="padding:12px;border:1px solid var(--border);border-radius:10px;background:var(--surface-alt);font-size:0.8rem;">
-            <strong>6225 Nitelik Kodu</strong>
-            <p style="margin:4px 0 0;color:var(--text-muted);">Üniversitede bilgisayar dersi almış olmanız (transkript ile) ÖSYM merkezi atamalarında 6225 sertifika şartı yerine geçer.</p>
+          <div class="ios-list-item">
+            <div>
+              <strong>6225 Nitelik Kodu</strong>
+              <div style="color:var(--text-secondary);font-size:0.76rem;margin-top:2px;">Üniversitede bilgisayar dersi almış olmanız (transkript ile) ÖSYM merkezi atamalarında sertifika yerine geçer.</div>
+            </div>
+            <span class="badge badge-green">Transkript</span>
           </div>
         </div>
       </div>
     </section>
   </div>
 
-  <nav class="mobile-nav" aria-label="Mobil Menü">
+  <!-- Mobil Alt iOS Sekme Çubuğu -->
+  <nav class="mobile-tabbar" aria-label="Mobil Menü">
     <button data-tab="harita" class="active">
-      <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" /></svg>
+      <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" /></svg>
       <span>Harita</span>
     </button>
+    <button data-tab="yaklasan">
+      <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
+      <span>Yaklaşan</span>
+    </button>
     <button data-tab="ilanlar">
-      <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2" /></svg>
+      <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2" /></svg>
       <span>İlanlar</span>
     </button>
-    <button data-tab="telegram">
-      <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" /></svg>
-      <span>Bot</span>
+    <button data-tab="bot">
+      <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" /></svg>
+      <span>Sepet &amp; Bot</span>
     </button>
   </nav>
 
-  <script src="./app.js?v=4"></script>
+  <script src="./app.js?v=5"></script>
 </body>
 </html>
