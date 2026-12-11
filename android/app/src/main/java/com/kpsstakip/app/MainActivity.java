@@ -14,7 +14,7 @@ import android.webkit.WebViewClient;
 
 public class MainActivity extends Activity {
     private WebView webView;
-    private static final String LIVE_URL = "https://sobay92-jpg.github.io/kpss-ilan-takip/?v=7";
+    private static final String LIVE_URL = "https://sobay92-jpg.github.io/kpss-ilan-takip/";
     private static final String LOCAL_FALLBACK = "file:///android_asset/www/index.html";
 
     @Override

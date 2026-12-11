@@ -255,7 +255,27 @@ const PLACEMENTS = [
 ];
 
 let PROVINCES = [];
-let store = JSON.parse(localStorage.getItem("kpss_pro_v6") || '{"level":"Lisans","p3":"","criteria":"","onlyElig":false,"applied":[],"watched":[],"cart":[]}');
+const LEGACY_STORE = localStorage.getItem("kpss_pro_v6");
+const DEFAULT_ACC = {
+  id: "acc-1",
+  name: "Hesabım",
+  level: "Lisans",
+  p3: "",
+  criteria: "",
+  onlyElig: false,
+  applied: [],
+  watched: [],
+  cart: [],
+  docs: [],
+  seenLiveCount: 0
+};
+let accountsDb = JSON.parse(localStorage.getItem("kpss_accounts_v1") || "null");
+if (!accountsDb || !accountsDb.accounts || !Object.keys(accountsDb.accounts).length) {
+  const migrated = LEGACY_STORE ? { ...DEFAULT_ACC, ...JSON.parse(LEGACY_STORE) } : { ...DEFAULT_ACC };
+  accountsDb = { activeId: "acc-1", accounts: { "acc-1": migrated } };
+  localStorage.setItem("kpss_accounts_v1", JSON.stringify(accountsDb));
+}
+let store = accountsDb.accounts[accountsDb.activeId] || Object.values(accountsDb.accounts)[0];
 let activeTab = "harita";
 let upcomingFilter = "all";
 let selectedCity = "İzmir";
@@ -266,12 +286,23 @@ const p3Range = document.getElementById("my-p3-range");
 const onlyEligBox = document.getElementById("only-eligible");
 const customCriteriaInput = document.getElementById("custom-criteria");
 
-if (store.p3) { p3Input.value = store.p3; p3Range.value = store.p3; }
-if (store.criteria) customCriteriaInput.value = store.criteria;
-onlyEligBox.checked = !!store.onlyElig;
+function syncInputsForAccount() {
+  p3Input.value = store.p3 || "";
+  p3Range.value = store.p3 || 78;
+  customCriteriaInput.value = store.criteria || "";
+  onlyEligBox.checked = !!store.onlyElig;
+  const name = store.name || "Hesabım";
+  const av = document.getElementById("profile-avatar");
+  const lbl = document.getElementById("profile-name-label");
+  if (av) av.textContent = name.trim().slice(0, 2).toUpperCase();
+  if (lbl) lbl.textContent = name;
+}
+
+syncInputsForAccount();
 
 function saveStore() {
-  localStorage.setItem("kpss_pro_v6", JSON.stringify(store));
+  accountsDb.accounts[accountsDb.activeId] = store;
+  localStorage.setItem("kpss_accounts_v1", JSON.stringify(accountsDb));
 }
 
 function getLevel() {
@@ -966,6 +997,97 @@ fetch("./turkey-provinces.json")
   .catch(() => {
     renderAll();
   });
+
+function renderAccountsModal() {
+  const listEl = document.getElementById("accounts-list");
+  if (!listEl) return;
+  const all = Object.values(accountsDb.accounts);
+  listEl.innerHTML = all.map((acc) => {
+    const isAct = acc.id === accountsDb.activeId;
+    return `
+      <div class="ios-list-item">
+        <div>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <strong>${acc.name}</strong>
+            ${isAct ? `<span class="badge badge-green">Aktif</span>` : ""}
+          </div>
+          <div style="font-size:0.74rem;color:var(--text-secondary);margin-top:2px;">
+            ${acc.level || "Lisans"} • Puan: ${acc.p3 || "—"} • ${(acc.cart || []).length} tercih
+          </div>
+        </div>
+        <div style="display:flex;gap:6px;">
+          ${!isAct ? `<button class="btn btn-blue" onclick="switchAccount('${acc.id}')">Seç</button>` : ""}
+          ${all.length > 1 ? `<button class="btn" style="color:var(--red);" onclick="deleteAccount('${acc.id}')">Sil</button>` : ""}
+        </div>
+      </div>`;
+  }).join("");
+}
+
+window.switchAccount = (id) => {
+  if (!accountsDb.accounts[id]) return;
+  accountsDb.activeId = id;
+  store = accountsDb.accounts[id];
+  saveStore();
+  syncInputsForAccount();
+  renderAccountsModal();
+  renderAll();
+};
+
+window.deleteAccount = (id) => {
+  const keys = Object.keys(accountsDb.accounts);
+  if (keys.length <= 1) return;
+  delete accountsDb.accounts[id];
+  if (accountsDb.activeId === id) {
+    accountsDb.activeId = Object.keys(accountsDb.accounts)[0];
+    store = accountsDb.accounts[accountsDb.activeId];
+  }
+  saveStore();
+  syncInputsForAccount();
+  renderAccountsModal();
+  renderAll();
+};
+
+document.getElementById("profile-btn").addEventListener("click", () => {
+  renderAccountsModal();
+  document.getElementById("acc-sync-msg").textContent = "";
+  document.getElementById("profile-modal").classList.remove("hidden");
+});
+document.getElementById("close-profile-modal").addEventListener("click", () => {
+  document.getElementById("profile-modal").classList.add("hidden");
+});
+document.getElementById("profile-modal").addEventListener("click", (e) => {
+  if (e.target.id === "profile-modal") e.target.classList.add("hidden");
+});
+
+document.getElementById("create-acc-btn").addEventListener("click", () => {
+  const nameEl = document.getElementById("new-acc-name");
+  const lvlEl = document.getElementById("new-acc-level");
+  const name = nameEl.value.trim() || `Hesap ${Object.keys(accountsDb.accounts).length + 1}`;
+  const id = "acc-" + Date.now();
+  accountsDb.accounts[id] = { ...DEFAULT_ACC, id, name, level: lvlEl.value };
+  nameEl.value = "";
+  window.switchAccount(id);
+});
+
+document.getElementById("copy-acc-code").addEventListener("click", () => {
+  const code = btoa(unescape(encodeURIComponent(JSON.stringify(store))));
+  navigator.clipboard?.writeText(code).catch(() => {});
+  document.getElementById("acc-sync-msg").textContent = "Hesap kodu kopyalandı! Diğer cihazda 'Kod ile Hesap Yükle' butonuna yapıştırabilirsin.";
+});
+
+document.getElementById("import-acc-code").addEventListener("click", () => {
+  const code = prompt("Diğer cihazdan kopyaladığın hesap kodunu yapıştır:");
+  if (!code) return;
+  try {
+    const parsed = JSON.parse(decodeURIComponent(escape(atob(code.trim()))));
+    const id = "acc-" + Date.now();
+    accountsDb.accounts[id] = { ...DEFAULT_ACC, ...parsed, id };
+    window.switchAccount(id);
+    document.getElementById("acc-sync-msg").textContent = `${parsed.name || "Hesap"} başarıyla yüklendi!`;
+  } catch {
+    alert("Geçersiz hesap kodu.");
+  }
+});
 
 checkLiveJobs(false);
 switchTab("harita");

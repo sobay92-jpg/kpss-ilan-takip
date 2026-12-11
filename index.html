@@ -36,6 +36,11 @@
         <button data-tab="ilanlar" class="seg-btn">Açık İlanlar <span id="nav-unread-badge" class="badge badge-blue hidden" style="padding:1px 6px;font-size:0.65rem;"></span></button>
         <button data-tab="bot" class="seg-btn">Tercih &amp; Bildirim</button>
       </nav>
+
+      <button id="profile-btn" class="btn" style="border-radius:999px;padding:5px 11px;gap:7px;">
+        <span id="profile-avatar" style="width:24px;height:24px;border-radius:50%;background:var(--blue);color:#fff;font-size:0.72rem;font-weight:700;display:inline-flex;align-items:center;justify-content:center;">H</span>
+        <span id="profile-name-label" style="font-size:0.78rem;font-weight:600;">Hesabım</span>
+      </button>
     </div>
   </header>
 
@@ -250,6 +255,42 @@
     </section>
   </div>
 
+  <!-- Hesap / Profil Yönetim Modalı -->
+  <div id="profile-modal" class="hidden" style="position:fixed;inset:0;z-index:80;background:rgba(0,0,0,0.42);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:16px;">
+    <div class="card" style="width:100%;max-width:440px;max-height:88vh;overflow-y:auto;display:flex;flex-direction:column;gap:14px;box-shadow:var(--shadow-elevated);">
+      <div class="section-title" style="margin-bottom:0;">
+        <span>Hesaplar &amp; Profiller</span>
+        <button id="close-profile-modal" class="btn">✕ Kapat</button>
+      </div>
+      <p style="margin:0;font-size:0.78rem;color:var(--text-secondary);">
+        Her hesap kendi KPSS puanını, düzeyini, tercih sepetini ve takip listesini ayrı saklar.
+      </p>
+
+      <div id="accounts-list" class="ios-list"></div>
+
+      <div style="border-top:0.5px solid var(--border);padding-top:12px;display:flex;flex-direction:column;gap:8px;">
+        <strong style="font-size:0.82rem;">Yeni Hesap Oluştur</strong>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <input id="new-acc-name" class="apple-input" type="text" placeholder="Adın (ör. Ahmet)" />
+          <select id="new-acc-level" class="apple-select">
+            <option value="Lisans">Lisans (P3)</option>
+            <option value="Önlisans">Önlisans (P93)</option>
+          </select>
+        </div>
+        <button id="create-acc-btn" class="btn btn-blue">+ Hesap Ekle ve Geçiş Yap</button>
+      </div>
+
+      <div style="border-top:0.5px solid var(--border);padding-top:12px;display:flex;flex-direction:column;gap:8px;">
+        <strong style="font-size:0.82rem;">Cihazlar Arası Hesap Aktarımı</strong>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button id="copy-acc-code" class="btn">Hesap Kodunu Kopyala</button>
+          <button id="import-acc-code" class="btn">Kod ile Hesap Yükle</button>
+        </div>
+        <div id="acc-sync-msg" style="font-size:0.74rem;color:var(--green);"></div>
+      </div>
+    </div>
+  </div>
+
   <!-- Mobil Alt iOS Sekme Çubuğu -->
   <nav class="mobile-tabbar" aria-label="Mobil Menü">
     <button data-tab="harita" class="active">
@@ -270,6 +311,6 @@
     </button>
   </nav>
 
-  <script src="./app.js?v=7"></script>
+  <script src="./app.js?v=8"></script>
 </body>
 </html>
