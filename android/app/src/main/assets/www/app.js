@@ -1,4 +1,4 @@
-const UPCOMING_PLACEMENTS = [
+let UPCOMING_PLACEMENTS = [
   {
     id: "up-hsk-2026",
     duzey: "Lisans",
@@ -206,7 +206,7 @@ const ZOOM_BOXES = {
   east: "500 35 370 280"
 };
 
-const PLACEMENTS = [
+let PLACEMENTS = [
   // LİSANS (KPSS P3)
   { id: "r1", duzey: "Lisans", il: "Malatya", kurum: "Devlet Hava Meydanları İşletmesi (DHMİ)", grup: "DHMİ", unvan: "Memur", donem: "KPSS-2026/1", kontenjan: 1, taban: 97.00, kod: "4001, 7322" },
   { id: "r2", duzey: "Lisans", il: "Rize", kurum: "Devlet Hava Meydanları İşletmesi (DHMİ)", grup: "DHMİ", unvan: "Memur", donem: "KPSS-2026/1", kontenjan: 1, taban: 96.98, kod: "4001, 7322" },
@@ -1261,6 +1261,26 @@ document.getElementById("share-app-btn").addEventListener("click", () => {
     document.getElementById("acc-sync-msg").textContent = "Paylaşım bağlantısı (Web + APK) panoya kopyalandı!";
   }
 });
+
+fetch("./placements.json?t=" + Date.now())
+  .then((r) => (r.ok ? r.json() : null))
+  .then((data) => {
+    if (Array.isArray(data) && data.length) {
+      PLACEMENTS = data;
+      renderAll();
+    }
+  })
+  .catch(() => {});
+
+fetch("./upcoming.json?t=" + Date.now())
+  .then((r) => (r.ok ? r.json() : null))
+  .then((data) => {
+    if (Array.isArray(data) && data.length) {
+      UPCOMING_PLACEMENTS = data;
+      renderAll();
+    }
+  })
+  .catch(() => {});
 
 checkLiveJobs(false);
 switchTab("harita");

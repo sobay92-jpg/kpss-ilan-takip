@@ -260,6 +260,55 @@ def classify_item(item: dict) -> Optional[Tuple[str, str]]:
     return None
 
 
+def refresh_upcoming_json(all_items: List[dict]) -> None:
+    up_path = Path("upcoming.json")
+    if not up_path.exists():
+        return
+    try:
+        upcoming = json.loads(up_path.read_text(encoding="utf-8"))
+    except Exception:
+        return
+
+    today_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    changed = False
+
+    # Süresi geçen aktif ilanların durumunu güncelle
+    for entry in upcoming:
+        hedef = entry.get("hedefTarih", "")
+        if entry.get("durum") == "open" and hedef and hedef < today_str and "Sürekli" not in entry.get("durumLabel", ""):
+            entry["durum"] = "planned"
+            entry["durumLabel"] = "Sonraki Dönem Bekleniyor"
+            changed = True
+
+    # Yeni yakalanan önemli bakanlık / ÖSYM duyurularını upcoming listesine ekle
+    existing_ids = {e.get("id") for e in upcoming}
+    for item in all_items:
+        t_up = item["title"].upper()
+        if any(k in t_up for k in ["KPSS-202", "ADALET BAKANLIĞI", "SAĞLIK BAKANLIĞI", "GENÇLİK VE SPOR", "YÜKSEK SEÇİM"]):
+            uid = "auto-" + str(abs(hash(item["url"])) % 10**8)
+            if uid not in existing_ids:
+                existing_ids.add(uid)
+                upcoming.insert(0, {
+                    "id": uid,
+                    "duzey": "Tümü",
+                    "kurum": item["source"],
+                    "baslik": item["title"],
+                    "durum": "open",
+                    "durumLabel": "Yeni Duyuru",
+                    "tarihLabel": f"Tespit: {today_str}",
+                    "hedefTarih": today_str,
+                    "minPuan": 70,
+                    "puanBandi": "İlan Detayına Bakınız",
+                    "nitelik": "KPSS P3 / P93 / P94",
+                    "aciklama": "Otomatik günlük tarama ile yakalanan güncel alım duyurusu.",
+                    "url": item["url"],
+                })
+                changed = True
+
+    if changed:
+        up_path.write_text(json.dumps(upcoming[:30], ensure_ascii=False, indent=2), encoding="utf-8")
+
+
 def main() -> int:
     state = load_state()
     sbb_items = fetch_kamuilan()
@@ -286,6 +335,7 @@ def main() -> int:
             new_count += 1
 
     save_state(state)
+    refresh_upcoming_json(all_items)
     print(f"[INFO] Güncelleme tamamlandı. Yeni eklenen uygun ilan: {new_count}")
     return 0
 

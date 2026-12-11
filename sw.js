@@ -1,10 +1,12 @@
-const CACHE_NAME = "kpss-takip-v11";
+const CACHE_NAME = "kpss-takip-v12";
 const STATIC_ASSETS = [
   "./",
   "./index.html",
   "./styles.css",
   "./app.js",
   "./turkey-provinces.json",
+  "./placements.json",
+  "./upcoming.json",
   "./manifest.json",
   "./icon.svg"
 ];

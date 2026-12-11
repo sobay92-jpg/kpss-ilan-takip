@@ -31,5 +31,5 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add seen_ilanlar.json
-          git diff --cached --quiet || (git commit -m "chore: update seen_ilanlar" && git push)
+          git add seen_ilanlar.json upcoming.json
+          git diff --cached --quiet || (git commit -m "chore: auto-update ilanlar and upcoming" && git push)
