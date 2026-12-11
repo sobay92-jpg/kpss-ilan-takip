@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>KPSS Atama &amp; Takip — Lisans, Önlisans &amp; Ortaöğretim</title>
-  <meta name="description" content="Lisans (P3), Önlisans (P93) ve Ortaöğretim (P94) için 81 il atama haritası, yaklaşan alım takvimi, akıllı tercih listesi ve bağımsız ilan takibi." />
+  <title>KPSS Atama &amp; Tercih Robotu — Lisans, Önlisans &amp; Ortaöğretim</title>
+  <meta name="description" content="KPSS Lisans (P3), Önlisans (P93) ve Ortaöğretim (P94) için 81 il atama haritası, mülakatsız taban puan robotu, yaklaşan alım takvimi ve 30'luk tercih listesi." />
   <meta name="theme-color" content="#007AFF" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -12,7 +12,7 @@
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link rel="apple-touch-icon" href="./icon.svg" />
-  <link rel="stylesheet" href="./styles.css?v=7" />
+  <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
   <header class="top-nav">
@@ -25,21 +25,21 @@
           </svg>
         </div>
         <div>
-          <h1>KPSS Atama &amp; Takip</h1>
-          <p id="brand-subtitle">Lisans (P3) • Önlisans (P93) • 81 İl Haritası</p>
+          <h1>KPSS Atama &amp; Robot</h1>
+          <p id="brand-subtitle">Lisans (KPSS P3) • 4001 &amp; 6225 • 81 İl</p>
         </div>
       </div>
 
       <nav class="segmented desktop-segmented" aria-label="Ana Menü">
-        <button data-tab="harita" class="seg-btn active">Harita &amp; Puan</button>
+        <button data-tab="harita" class="seg-btn active">Harita &amp; Robot</button>
         <button data-tab="yaklasan" class="seg-btn">Yaklaşan Alımlar</button>
         <button data-tab="ilanlar" class="seg-btn">Açık İlanlar <span id="nav-unread-badge" class="badge badge-blue hidden" style="padding:1px 6px;font-size:0.65rem;"></span></button>
-        <button data-tab="bot" class="seg-btn">Tercih &amp; Bildirim</button>
+        <button data-tab="bot" class="seg-btn">Tercih &amp; Araçlar</button>
       </nav>
 
       <button id="profile-btn" class="btn" style="border-radius:999px;padding:5px 11px;gap:7px;">
-        <span id="profile-avatar" style="width:24px;height:24px;border-radius:50%;background:var(--blue);color:#fff;font-size:0.72rem;font-weight:700;display:inline-flex;align-items:center;justify-content:center;">H</span>
-        <span id="profile-name-label" style="font-size:0.78rem;font-weight:600;">Hesabım</span>
+        <span id="profile-avatar" style="width:24px;height:24px;border-radius:50%;background:var(--blue);color:#fff;font-size:0.72rem;font-weight:700;display:inline-flex;align-items:center;justify-content:center;">P</span>
+        <span id="profile-name-label" style="font-size:0.78rem;font-weight:600;">Profilim</span>
       </button>
     </div>
   </header>
@@ -56,21 +56,21 @@
           </div>
           <label for="my-p3"><strong id="score-label">KPSS P3:</strong></label>
           <input id="my-p3" class="apple-input score-input num" type="number" min="50" max="100" step="0.01" placeholder="ör. 78.50" />
-          <input id="my-p3-range" type="range" min="60" max="99" step="0.5" value="78" style="width:110px;accent-color:var(--blue);" aria-label="KPSS Puan Sürgüsü" />
+          <input id="my-p3-range" type="range" min="60" max="99" step="0.5" value="78" style="width:105px;accent-color:var(--blue);" aria-label="KPSS Puan Sürgüsü" />
           <label class="ios-switch">
             <input id="only-eligible" type="checkbox" />
             <span>Sadece yetenler</span>
           </label>
           <button id="clear-p3" class="btn-ghost btn">Sıfırla</button>
         </div>
-        <div style="display:flex;align-items:center;gap:8px;flex:1;min-width:220px;max-width:340px;">
-          <input id="custom-criteria" class="apple-input" type="text" style="width:100%;" placeholder="Kendi kriterin (ör. 3001, 4001, Bilgisayar, Tıbbi...)" aria-label="Kendi Kriterin" />
+        <div style="display:flex;align-items:center;gap:8px;flex:1;min-width:210px;max-width:340px;">
+          <input id="custom-criteria" class="apple-input" type="text" style="width:100%;" placeholder="Bölüm / nitelik kodu (ör. 4001, 3001, 6225, Tıbbi...)" aria-label="Bölüm veya nitelik kodu" />
         </div>
       </div>
       <div id="score-summary" style="font-size:0.78rem;color:var(--text-secondary);"></div>
     </section>
 
-    <!-- SEKME 1: HARİTA VE PUAN ANALİZİ -->
+    <!-- SEKME 1: HARİTA VE PUAN ROBOTU -->
     <main id="view-harita" style="display:flex;flex-direction:column;gap:14px;">
       <section class="kpi-grid">
         <div class="kpi-item">
@@ -91,13 +91,22 @@
         </div>
       </section>
 
-      <section class="card">
+      <section class="card" style="display:flex;flex-direction:column;gap:10px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+          <div class="segmented" aria-label="Mülakat Filtresi">
+            <button data-mulakat="all" class="seg-btn mulakat-btn active">Tümü</button>
+            <button data-mulakat="no" class="seg-btn mulakat-btn">Mülakatsız (Merkezi)</button>
+            <button data-mulakat="yes" class="seg-btn mulakat-btn">Mülakatlı / Uygulamalı</button>
+          </div>
+          <span id="active-filter-count" style="font-size:0.75rem;color:var(--text-secondary);"></span>
+        </div>
+
         <div class="filter-row">
           <select id="filter-city" class="apple-select" aria-label="İl Filtresi">
             <option value="all">Tüm İller (81 İl)</option>
           </select>
           <select id="filter-period" class="apple-select" aria-label="Dönem Filtresi">
-            <option value="all">Tüm Dönemler (60–98 Puan)</option>
+            <option value="all">Tüm Dönemler</option>
             <option value="2026-Kurumsal">2026 Kurumsal / 4B (60–89 Puan)</option>
             <option value="KPSS-2026/1">KPSS 2026/1 (Merkezi)</option>
             <option value="KPSS-2025/2">KPSS 2025/2 (Merkezi)</option>
@@ -105,13 +114,13 @@
           </select>
           <select id="filter-title" class="apple-select" aria-label="Kadro Filtresi">
             <option value="all">Tüm Kadrolar</option>
-            <option value="Zabıt Katibi">Zabıt Katibi (70+)</option>
             <option value="Memur">Memur</option>
             <option value="Büro Personeli">Büro Personeli</option>
+            <option value="Zabıt Katibi">Zabıt Katibi</option>
             <option value="VHKİ">VHKİ (6225)</option>
-            <option value="Tıbbi Sekreter">Tıbbi Sekreter / Sağlık</option>
-            <option value="Yurt Yönetim">Yurt Yönetim (GSB)</option>
-            <option value="Tekniker">Tekniker / Destek</option>
+            <option value="Tıbbi Sekreter">Sağlık / Tıbbi Sekreter</option>
+            <option value="Yurt Yönetim">Yurt Yönetim / Destek</option>
+            <option value="Tekniker">Tekniker / Şoför</option>
             <option value="Zabıta">Zabıta / İtfaiye</option>
           </select>
           <select id="filter-inst" class="apple-select" aria-label="Kurum Filtresi">
@@ -121,12 +130,12 @@
             <option value="YSK">Yüksek Seçim Kurulu</option>
             <option value="GSB">Gençlik ve Spor (GSB)</option>
             <option value="ASHB">Aile ve Sosyal Hiz. (ASHB)</option>
-            <option value="Belediye">Belediyeler (60–70+)</option>
-            <option value="DHMİ">DHMİ (Merkezi)</option>
-            <option value="AFAD">AFAD (Merkezi)</option>
+            <option value="Belediye">Belediyeler</option>
+            <option value="DHMİ">DHMİ</option>
+            <option value="AFAD">AFAD</option>
             <option value="Üniversite">Üniversiteler</option>
             <option value="İl Özel İdaresi">İl Özel İdareleri</option>
-            <option value="ŞUSKİ">ŞUSKİ (VHKİ 6225)</option>
+            <option value="ŞUSKİ">ŞUSKİ</option>
           </select>
           <input id="filter-search" class="apple-input" type="text" placeholder="İl, kurum veya puan ara..." />
         </div>
@@ -141,9 +150,7 @@
               <button data-zoom="mid" class="seg-btn zoom-btn">Orta</button>
               <button data-zoom="east" class="seg-btn zoom-btn">Doğu</button>
             </div>
-            <div style="font-size:0.72rem;color:var(--text-secondary);">
-              Yeşil: &lt;80 / Uygun • Turuncu: 80–91,5 • Mavi: 91,5+
-            </div>
+            <div id="map-legend" style="font-size:0.72rem;color:var(--text-secondary);"></div>
           </div>
 
           <div class="map-frame">
@@ -174,7 +181,7 @@
             <button id="export-csv" class="btn">CSV İndir</button>
           </div>
         </div>
-        <div id="records-table" class="table-wrap"></div>
+        <div id="records-table"></div>
       </section>
     </main>
 
@@ -182,9 +189,9 @@
     <section id="view-yaklasan" class="hidden" style="display:flex;flex-direction:column;gap:14px;">
       <div class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
         <div>
-          <h2 style="margin:0;font-size:1rem;">2026–2027 Yaklaşan KPSS P3 Alım Takvimi</h2>
+          <h2 id="upcoming-title" style="margin:0;font-size:1rem;">2026–2027 Yaklaşan KPSS Alım Takvimi</h2>
           <p style="margin:3px 0 0;font-size:0.78rem;color:var(--text-secondary);">
-            Lisans (P3), Önlisans (P93) ve Ortaöğretim (P94) için beklenen merkezi ve kurumsal alımlar.
+            Seçili öğrenim düzeyine göre beklenen merkezi ve kurumsal alım dönemleri.
           </p>
         </div>
         <div class="segmented" id="upcoming-filter-seg">
@@ -202,7 +209,7 @@
       <div id="jobs-stack" style="display:flex;flex-direction:column;gap:12px;"></div>
     </section>
 
-    <!-- SEKME 4: TERCİH & BİLDİRİM -->
+    <!-- SEKME 4: TERCİH & ARAÇLAR -->
     <section id="view-bot" class="hidden" style="display:flex;flex-direction:column;gap:14px;">
       <div class="card">
         <div class="section-title">
@@ -216,33 +223,25 @@
         <div id="cart-list" class="ios-list"></div>
       </div>
 
+      <div class="card">
+        <div class="section-title">
+          <span>Nitelik Kodu Rehberi</span>
+          <input id="code-search" class="apple-input" type="text" placeholder="Kod ara (ör. 4001, 6225, 3001...)" style="width:210px;" />
+        </div>
+        <div id="codes-list" class="ios-list"></div>
+      </div>
+
       <div class="card" style="display:flex;flex-direction:column;gap:12px;">
         <div class="section-title" style="margin-bottom:0;">
-          <span>Uygulama İçi Bildirimler &amp; Kurulum</span>
+          <span>Cihaz Bildirimleri &amp; Uygulama Kurulumu</span>
           <span id="notif-status-badge" class="badge badge-gray">Kontrol Ediliyor</span>
         </div>
         <p style="margin:0;font-size:0.8rem;color:var(--text-secondary);">
-          Uygulama tamamen kendi başına çalışır. Yeni ilanlar günlük olarak otomatik güncellenir; aşağıdaki butonla cihaz bildirimlerini açabilir veya uygulamayı telefonunun ana ekranına kurabilirsin.
+          Yeni ilanlar otomatik güncellenir. Cihaz bildirimlerini açabilir veya uygulamayı ana ekranına ekleyebilirsin.
         </p>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <button id="enable-notifs" class="btn btn-blue">Cihaz Bildirimlerini Aç</button>
           <button id="refresh-live-jobs" class="btn">İlanları Şimdi Kontrol Et</button>
-        </div>
-        <div class="ios-list">
-          <div class="ios-list-item">
-            <div>
-              <strong>Telefona Uygulama Olarak Kur (PWA)</strong>
-              <div style="color:var(--text-secondary);font-size:0.75rem;margin-top:2px;">iPhone Safari: <strong>Paylaş → Ana Ekrana Ekle</strong> • Android Chrome: <strong>Menü (⋮) → Uygulamayı Yükle</strong></div>
-            </div>
-            <span class="badge badge-green">Çevrimdışı Hazır</span>
-          </div>
-          <div class="ios-list-item">
-            <div>
-              <strong>Veri Gizliliği &amp; Güvenlik</strong>
-              <div style="color:var(--text-secondary);font-size:0.75rem;margin-top:2px;">Tüm hesap, puan ve tercih listesi verilerin yalnızca kendi cihazında saklanır; dışarıya aktarılmaz.</div>
-            </div>
-            <span class="badge badge-blue">Tamamen Gizli</span>
-          </div>
         </div>
       </div>
 
@@ -256,40 +255,45 @@
     </section>
   </div>
 
-  <!-- Hesap / Profil Yönetim Modalı -->
+  <!-- Temiz Profilim & Paylaşım Sheet'i -->
   <div id="profile-modal" class="hidden" style="position:fixed;inset:0;z-index:80;background:rgba(0,0,0,0.42);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:16px;">
-    <div class="card" style="width:100%;max-width:440px;max-height:88vh;overflow-y:auto;display:flex;flex-direction:column;gap:14px;box-shadow:var(--shadow-elevated);">
+    <div class="card" style="width:100%;max-width:420px;max-height:88vh;overflow-y:auto;display:flex;flex-direction:column;gap:14px;box-shadow:var(--shadow-elevated);">
       <div class="section-title" style="margin-bottom:0;">
-        <span>Hesaplar &amp; Gizlilik</span>
+        <span>Profilim &amp; Ayarlar</span>
         <button id="close-profile-modal" class="btn">✕ Kapat</button>
       </div>
       <p style="margin:0;font-size:0.78rem;color:var(--text-secondary);">
-        Her hesap tamamen gizlidir ve sadece kendi cihazında saklanır; kimse başkasının takip ettiği kadroyu göremez. İstersen 4 haneli PIN kilidi koyabilirsin.
+        Tüm bilgilerin sadece kendi telefonunda/tarayıcında saklanır; kimseyle paylaşılmaz.
       </p>
+
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <label style="font-size:0.76rem;color:var(--text-secondary);font-weight:600;">Adın / Profil Adı</label>
+        <div style="display:flex;gap:8px;">
+          <input id="edit-profile-name" class="apple-input" type="text" style="flex:1;" placeholder="ör. Profilim" />
+          <button id="save-profile-name" class="btn btn-blue">Kaydet</button>
+        </div>
+      </div>
 
       <div id="accounts-list" class="ios-list"></div>
 
-      <div style="border-top:0.5px solid var(--border);padding-top:12px;display:flex;flex-direction:column;gap:8px;">
-        <strong style="font-size:0.82rem;">Yeni Gizli Hesap Oluştur</strong>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-          <input id="new-acc-name" class="apple-input" type="text" placeholder="Adın (ör. Ahmet)" />
-          <select id="new-acc-level" class="apple-select">
-            <option value="Lisans">Lisans (P3)</option>
-            <option value="Önlisans">Önlisans (P93)</option>
-            <option value="Ortaöğretim">Ortaöğretim (P94)</option>
-          </select>
+      <details style="border-top:0.5px solid var(--border);padding-top:10px;">
+        <summary style="font-size:0.8rem;font-weight:600;cursor:pointer;color:var(--blue);">Başka Kullanıcı / Profil Ekle (İsteğe Bağlı)</summary>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-top:10px;">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <input id="new-acc-name" class="apple-input" type="text" placeholder="Profil adı" />
+            <select id="new-acc-level" class="apple-select">
+              <option value="Lisans">Lisans (P3)</option>
+              <option value="Önlisans">Önlisans (P93)</option>
+              <option value="Ortaöğretim">Ortaöğretim (P94)</option>
+            </select>
+          </div>
+          <input id="new-acc-pin" class="apple-input num" type="password" maxlength="6" inputmode="numeric" placeholder="İsteğe bağlı PIN (boş bırakılabilir)" />
+          <button id="create-acc-btn" class="btn btn-blue">+ Profil Oluştur</button>
         </div>
-        <input id="new-acc-pin" class="apple-input num" type="password" maxlength="6" inputmode="numeric" placeholder="İsteğe bağlı PIN kilidi (ör. 1234)" />
-        <button id="create-acc-btn" class="btn btn-blue">+ Hesap Ekle ve Geçiş Yap</button>
-      </div>
+      </details>
 
       <div style="border-top:0.5px solid var(--border);padding-top:12px;display:flex;flex-direction:column;gap:8px;">
-        <strong style="font-size:0.82rem;">Arkadaşlarınla Paylaş &amp; Aktarım</strong>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button id="share-app-btn" class="btn btn-blue">Uygulamayı Arkadaşına Gönder</button>
-          <button id="copy-acc-code" class="btn">Hesap Kodunu Kopyala</button>
-          <button id="import-acc-code" class="btn">Kod ile Yükle</button>
-        </div>
+        <button id="share-app-btn" class="btn btn-blue">Uygulamayı Arkadaşına Gönder</button>
         <div id="acc-sync-msg" style="font-size:0.74rem;color:var(--green);"></div>
       </div>
     </div>
@@ -315,6 +319,6 @@
     </button>
   </nav>
 
-  <script src="./app.js?v=10"></script>
+  <script src="./app.js"></script>
 </body>
 </html>

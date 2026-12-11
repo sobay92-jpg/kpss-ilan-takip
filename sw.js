@@ -1,4 +1,4 @@
-const CACHE_NAME = "kpss-takip-v7";
+const CACHE_NAME = "kpss-takip-v11";
 const STATIC_ASSETS = [
   "./",
   "./index.html",

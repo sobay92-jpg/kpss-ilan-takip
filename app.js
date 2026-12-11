@@ -381,6 +381,21 @@ function daysUntil(dateStr) {
   return Math.ceil((new Date(dateStr) - new Date()) / 86400000);
 }
 
+let mulakatFilter = "all";
+
+function isMulakatli(r) {
+  return r.grup === "Adalet/4B" || r.grup === "YSK" || (r.grup === "Belediye" && (r.unvan.includes("Zabıta") || r.unvan.includes("İtfaiye")));
+}
+
+function chanceBadge(taban, myScore) {
+  if (myScore === null) return "";
+  const diff = myScore - taban;
+  if (diff >= 2) return `<span class="badge badge-green">Yüksek (+${diff.toFixed(2)})</span>`;
+  if (diff >= 0) return `<span class="badge badge-blue">Gelir (+${diff.toFixed(2)})</span>`;
+  if (diff >= -1.5) return `<span class="badge badge-orange">Sınırda (${diff.toFixed(2)})</span>`;
+  return `<span class="badge badge-red">${diff.toFixed(2)}</span>`;
+}
+
 function updateLevelUI() {
   const lvl = getLevel();
   document.querySelectorAll(".level-btn").forEach((b) => b.classList.toggle("active", b.dataset.level === lvl));
@@ -388,10 +403,12 @@ function updateLevelUI() {
   document.getElementById("score-label").textContent = `${code}:`;
   document.getElementById("brand-subtitle").textContent =
     lvl === "Lisans"
-      ? "Lisans (KPSS P3) • 4001 & 6225 • 81 İl Haritası"
+      ? "Lisans (KPSS P3) • 4001 & 6225 • 81 İl"
       : lvl === "Önlisans"
-        ? "Önlisans (KPSS P93) • 3001 & Kendi Kriterin • 81 İl Haritası"
-        : "Ortaöğretim / Lise (KPSS P94) • 2001 & Kendi Kriterin • 81 İl";
+        ? "Önlisans (KPSS P93) • 3001 & 6225 • 81 İl"
+        : "Ortaöğretim / Lise (KPSS P94) • 2001 & 6225 • 81 İl";
+  const upTitle = document.getElementById("upcoming-title");
+  if (upTitle) upTitle.textContent = `2026–2027 Yaklaşan ${lvl} (${code.replace("KPSS ", "")}) Alım Takvimi`;
 }
 
 function updateScoreSummary() {
@@ -430,6 +447,8 @@ function getFilteredPlacements() {
 
   let list = PLACEMENTS.filter((r) => {
     if (r.duzey !== lvl) return false;
+    if (mulakatFilter === "no" && isMulakatli(r)) return false;
+    if (mulakatFilter === "yes" && !isMulakatli(r)) return false;
     if (city !== "all" && r.il !== city) return false;
     if (period !== "all" && r.donem !== period) return false;
     if (inst !== "all" && r.grup !== inst) return false;
@@ -468,6 +487,16 @@ function renderMapAndAnalytics() {
   const list = getFilteredPlacements();
   const score = getScore();
   const totalK = list.reduce((s, x) => s + x.kontenjan, 0);
+
+  const countEl = document.getElementById("active-filter-count");
+  if (countEl) countEl.textContent = `${list.length} kadro listeleniyor`;
+
+  const legendEl = document.getElementById("map-legend");
+  if (legendEl) {
+    legendEl.textContent = score !== null
+      ? "Yeşil: Puanın Yetiyor • Turuncu: Sınırda (+1,5) • Gri: Puan Üstünde"
+      : "Yeşil: 60–79 • Turuncu: 80–91,5 • Mavi: 91,5+";
+  }
 
   document.getElementById("table-city-badge").innerHTML = cityFilter !== "all"
     ? `<span class="badge badge-blue">Sadece: ${cityFilter} <button onclick="filterOnlyCity('all')" style="background:none;border:none;color:inherit;font-weight:700;cursor:pointer;padding:0;margin-left:4px;">✕</button></span>`
@@ -594,35 +623,56 @@ function renderMapAndAnalytics() {
   }
 
   document.getElementById("records-table").innerHTML = list.length ? `
-    <table>
-      <thead>
-        <tr>
-          <th>İl</th><th>Kurum</th><th>Kadro</th><th>Dönem</th><th>Kont.</th><th>Taban</th>
-          ${score !== null ? "<th>Fark</th>" : ""}<th>İşlem</th>
-        </tr>
-      </thead>
-      <tbody>
-        ${list.map((r) => {
-          const inCart = store.cart.includes(r.id);
-          let diffCell = "";
-          if (score !== null) {
-            const diff = (score - r.taban).toFixed(2);
-            diffCell = `<td class="num" style="font-weight:700;color:${diff >= 0 ? 'var(--green)' : 'var(--red)'}">${diff >= 0 ? "+" + diff : diff}</td>`;
-          }
-          return `
-            <tr>
-              <td style="font-weight:600;color:var(--blue);cursor:pointer" onclick="selectCity('${r.il}')">${r.il}</td>
-              <td>${r.kurum}</td>
-              <td>${r.unvan}</td>
-              <td style="color:var(--text-secondary)">${r.donem}</td>
-              <td class="num">${r.kontenjan}</td>
-              <td class="num" style="font-weight:700">${r.taban.toFixed(2)}</td>
-              ${diffCell}
-              <td><button class="btn" onclick="toggleCart('${r.id}')">${inCart ? "✓" : "+ Ekle"}</button></td>
-            </tr>`;
-        }).join("")}
-      </tbody>
-    </table>` : `<p style="font-size:0.82rem;color:var(--text-secondary)">Eşleşen kayıt bulunamadı.</p>`;
+    <div class="desktop-only-table table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>İl</th><th>Kurum</th><th>Kadro</th><th>Dönem</th><th>Kont.</th><th>Taban</th>
+            ${score !== null ? "<th>Olasılık</th>" : ""}<th>İşlem</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${list.map((r) => {
+            const inCart = store.cart.includes(r.id);
+            const mBadge = isMulakatli(r)
+              ? `<span class="badge badge-orange" style="font-size:0.65rem;padding:1px 6px;">Mülakat/Uyg.</span>`
+              : `<span class="badge badge-green" style="font-size:0.65rem;padding:1px 6px;">Mülakatsız</span>`;
+            return `
+              <tr>
+                <td style="font-weight:600;color:var(--blue);cursor:pointer" onclick="selectCity('${r.il}')">${r.il}</td>
+                <td>${r.kurum}</td>
+                <td>${r.unvan} ${mBadge}</td>
+                <td style="color:var(--text-secondary)">${r.donem}</td>
+                <td class="num">${r.kontenjan}</td>
+                <td class="num" style="font-weight:700">${r.taban.toFixed(2)}</td>
+                ${score !== null ? `<td>${chanceBadge(r.taban, score)}</td>` : ""}
+                <td><button class="btn" onclick="toggleCart('${r.id}')">${inCart ? "✓" : "+ Ekle"}</button></td>
+              </tr>`;
+          }).join("")}
+        </tbody>
+      </table>
+    </div>
+    <div class="mobile-only-cards">
+      ${list.map((r) => {
+        const inCart = store.cart.includes(r.id);
+        return `
+          <div class="inspector-row">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+              <strong style="color:var(--blue);cursor:pointer" onclick="selectCity('${r.il}')">${r.il}</strong>
+              <span class="num" style="font-weight:700;font-size:0.88rem;">${r.taban.toFixed(2)}</span>
+            </div>
+            <div style="font-weight:600;margin-top:2px;">${r.kurum}</div>
+            <div style="font-size:0.75rem;color:var(--text-secondary);margin-top:2px;">${r.unvan} • ${r.kontenjan} kişi • ${r.donem}</div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;gap:6px;">
+              <div style="display:flex;gap:4px;flex-wrap:wrap;">
+                ${isMulakatli(r) ? `<span class="badge badge-orange">Mülakat/Uyg.</span>` : `<span class="badge badge-green">Mülakatsız</span>`}
+                ${chanceBadge(r.taban, score)}
+              </div>
+              <button class="btn" onclick="toggleCart('${r.id}')">${inCart ? "✓ Sepette" : "+ Tercih"}</button>
+            </div>
+          </div>`;
+      }).join("")}
+    </div>` : `<p style="font-size:0.82rem;color:var(--text-secondary)">Eşleşen kayıt bulunamadı.</p>`;
 }
 
 function renderUpcoming() {
@@ -752,6 +802,32 @@ const DOCS_ITEMS = [
   { id: "doc-nufus", label: "e-Devlet Nüfus Kayıt Örneği & İkametgah" }
 ];
 
+const QUALIFICATION_CODES = [
+  { kod: "4001", aciklama: "Herhangi bir lisans programından mezun olmak (KPSS P3)" },
+  { kod: "3001", aciklama: "Herhangi bir önlisans programından mezun olmak (KPSS P93)" },
+  { kod: "2001", aciklama: "Ortaöğretim / lise mezunu olmak (KPSS P94)" },
+  { kod: "6225", aciklama: "MEB onaylı bilgisayar işletmeni sertifikası veya üniversitede bilgisayar dersi almış olmak" },
+  { kod: "7322", aciklama: "DHMİ / Ulaştırma kadroları için özel şartlar (YDS / vardiya / sağlık)" },
+  { kod: "6506", aciklama: "En az B sınıfı sürücü belgesine sahip olmak" },
+  { kod: "3047", aciklama: "Tıbbi Dokümantasyon ve Sekreterlik önlisans mezunu olmak" },
+  { kod: "6551", aciklama: "Özel güvenlik görevlisi kimlik kartına sahip olmak" }
+];
+
+function renderCodesList() {
+  const el = document.getElementById("codes-list");
+  if (!el) return;
+  const q = (document.getElementById("code-search")?.value || "").trim().toLowerCase();
+  const filtered = QUALIFICATION_CODES.filter((c) => !q || `${c.kod} ${c.aciklama}`.toLowerCase().includes(q));
+  el.innerHTML = filtered.length ? filtered.map((c) => `
+    <div class="ios-list-item">
+      <div>
+        <strong style="color:var(--blue);">${c.kod}</strong>
+        <div style="color:var(--text-secondary);font-size:0.75rem;margin-top:2px;">${c.aciklama}</div>
+      </div>
+      <button class="btn" onclick="document.getElementById('custom-criteria').value='${c.kod}';store.criteria='${c.kod}';saveStore();switchTab('harita');">Filtrele</button>
+    </div>`).join("") : `<div class="ios-list-item" style="color:var(--text-secondary)">Eşleşen kod bulunamadı.</div>`;
+}
+
 function renderBotAndCart() {
   const score = getScore();
   document.getElementById("cart-count").textContent = store.cart.length;
@@ -759,9 +835,7 @@ function renderBotAndCart() {
     ? store.cart.map((id, i) => {
         const r = PLACEMENTS.find((x) => x.id === id);
         if (!r) return "";
-        const chance = score !== null
-          ? (score >= r.taban ? `<span class="badge badge-green">Yetiyor</span>` : `<span class="badge badge-red">${(score - r.taban).toFixed(2)}</span>`)
-          : "";
+        const chance = chanceBadge(r.taban, score);
         return `
           <div class="ios-list-item">
             <div>
@@ -779,6 +853,8 @@ function renderBotAndCart() {
           </div>`;
       }).join("")
     : `<div class="ios-list-item" style="color:var(--text-secondary)">Henüz tercih sepetine kadro eklenmedi. Harita sekmesinden "+ Tercih" diyebilirsin.</div>`;
+
+  renderCodesList();
 
   const docsChecked = store.docs || [];
   const docsProg = document.getElementById("docs-progress");
@@ -1049,10 +1125,28 @@ fetch("./turkey-provinces.json")
     renderAll();
   });
 
+document.querySelectorAll(".mulakat-btn").forEach((b) => {
+  b.addEventListener("click", () => {
+    mulakatFilter = b.dataset.mulakat;
+    document.querySelectorAll(".mulakat-btn").forEach((x) => x.classList.toggle("active", x === b));
+    renderMapAndAnalytics();
+  });
+});
+
+document.getElementById("code-search")?.addEventListener("input", renderCodesList);
+
 function renderAccountsModal() {
   const listEl = document.getElementById("accounts-list");
   if (!listEl) return;
+  const editName = document.getElementById("edit-profile-name");
+  if (editName) editName.value = store.name || "Profilim";
   const all = Object.values(accountsDb.accounts);
+  if (all.length <= 1) {
+    listEl.innerHTML = "";
+    listEl.classList.add("hidden");
+    return;
+  }
+  listEl.classList.remove("hidden");
   listEl.innerHTML = all.map((acc) => {
     const isAct = acc.id === accountsDb.activeId;
     const locked = !!acc.pin && !isAct;
@@ -1061,16 +1155,16 @@ function renderAccountsModal() {
         <div>
           <div style="display:flex;align-items:center;gap:6px;">
             <strong>${acc.name}</strong>
-            ${acc.pin ? `<span class="badge badge-gray">PIN Korumalı</span>` : ""}
+            ${acc.pin ? `<span class="badge badge-gray">PIN</span>` : ""}
             ${isAct ? `<span class="badge badge-green">Aktif</span>` : ""}
           </div>
           <div style="font-size:0.74rem;color:var(--text-secondary);margin-top:2px;">
-            ${locked ? "Gizli hesap • Puan ve tercihler kilitli" : `${acc.level || "Lisans"} • Puan: ${acc.p3 || "—"} • ${(acc.cart || []).length} tercih`}
+            ${locked ? "Kilitli profil" : `${acc.level || "Lisans"} • Puan: ${acc.p3 || "—"} • ${(acc.cart || []).length} tercih`}
           </div>
         </div>
         <div style="display:flex;gap:6px;">
-          ${!isAct ? `<button class="btn btn-blue" onclick="switchAccount('${acc.id}')">${locked ? "PIN ile Aç" : "Seç"}</button>` : ""}
-          ${all.length > 1 ? `<button class="btn" style="color:var(--red);" onclick="deleteAccount('${acc.id}')">Sil</button>` : ""}
+          ${!isAct ? `<button class="btn btn-blue" onclick="switchAccount('${acc.id}')">${locked ? "Aç" : "Seç"}</button>` : ""}
+          <button class="btn" style="color:var(--red);" onclick="deleteAccount('${acc.id}')">Sil</button>
         </div>
       </div>`;
   }).join("");
@@ -1080,9 +1174,9 @@ window.switchAccount = (id) => {
   const target = accountsDb.accounts[id];
   if (!target) return;
   if (target.pin && id !== accountsDb.activeId) {
-    const entered = prompt(`${target.name} hesabı için PIN kodunu gir:`);
+    const entered = prompt(`${target.name} profili için PIN kodunu gir:`);
     if (entered !== target.pin) {
-      alert("Hatalı PIN! Hesap açılamadı.");
+      alert("Hatalı PIN!");
       return;
     }
   }
@@ -1099,7 +1193,7 @@ window.deleteAccount = (id) => {
   if (keys.length <= 1) return;
   const target = accountsDb.accounts[id];
   if (target && target.pin && id !== accountsDb.activeId) {
-    const entered = prompt(`${target.name} hesabını silmek için PIN kodunu gir:`);
+    const entered = prompt(`${target.name} profilini silmek için PIN kodunu gir:`);
     if (entered !== target.pin) {
       alert("Hatalı PIN!");
       return;
@@ -1128,11 +1222,21 @@ document.getElementById("profile-modal").addEventListener("click", (e) => {
   if (e.target.id === "profile-modal") e.target.classList.add("hidden");
 });
 
+document.getElementById("save-profile-name").addEventListener("click", () => {
+  const val = document.getElementById("edit-profile-name").value.trim();
+  if (!val) return;
+  store.name = val;
+  saveStore();
+  syncInputsForAccount();
+  renderAccountsModal();
+  document.getElementById("acc-sync-msg").textContent = "Profil adı kaydedildi.";
+});
+
 document.getElementById("create-acc-btn").addEventListener("click", () => {
   const nameEl = document.getElementById("new-acc-name");
   const lvlEl = document.getElementById("new-acc-level");
   const pinEl = document.getElementById("new-acc-pin");
-  const name = nameEl.value.trim() || `Hesap ${Object.keys(accountsDb.accounts).length + 1}`;
+  const name = nameEl.value.trim() || `Profil ${Object.keys(accountsDb.accounts).length + 1}`;
   const pin = pinEl.value.trim();
   const id = "acc-" + Date.now();
   accountsDb.accounts[id] = { ...DEFAULT_ACC, id, name, level: lvlEl.value, pin };
@@ -1147,39 +1251,14 @@ document.getElementById("create-acc-btn").addEventListener("click", () => {
 });
 
 document.getElementById("share-app-btn").addEventListener("click", () => {
-  const text = "KPSS Atama & Takip Uygulaması (Lisans P3, Önlisans P93, Ortaöğretim P94 — 81 İl Haritası):";
+  const text = "KPSS Atama & Tercih Robotu (Lisans P3, Önlisans P93, Ortaöğretim P94 — 81 İl Haritası):";
   const url = "https://sobay92-jpg.github.io/kpss-ilan-takip/";
   const apk = "https://github.com/sobay92-jpg/kpss-ilan-takip/raw/main/KPSS-Takip.apk";
   if (navigator.share) {
-    navigator.share({ title: "KPSS Atama & Takip", text: `${text}\nAndroid APK: ${apk}`, url }).catch(() => {});
+    navigator.share({ title: "KPSS Atama & Robot", text: `${text}\nAndroid APK: ${apk}`, url }).catch(() => {});
   } else {
     navigator.clipboard?.writeText(`${text}\nWeb/PWA: ${url}\nAndroid APK: ${apk}`).catch(() => {});
-    document.getElementById("acc-sync-msg").textContent = "Paylaşım bağlantısı (Web + APK) panoya kopyalandı! Arkadaşlarına mesaj olarak gönderebilirsin.";
-  }
-});
-
-document.getElementById("copy-acc-code").addEventListener("click", () => {
-  const code = btoa(unescape(encodeURIComponent(JSON.stringify(store))));
-  navigator.clipboard?.writeText(code).catch(() => {});
-  document.getElementById("acc-sync-msg").textContent = "Hesap kodu kopyalandı! Sadece kendi diğer cihazında 'Kod ile Yükle' butonuna yapıştır.";
-});
-
-document.getElementById("import-acc-code").addEventListener("click", () => {
-  const code = prompt("Diğer cihazdan kopyaladığın hesap kodunu yapıştır:");
-  if (!code) return;
-  try {
-    const parsed = JSON.parse(decodeURIComponent(escape(atob(code.trim()))));
-    const id = "acc-" + Date.now();
-    accountsDb.accounts[id] = { ...DEFAULT_ACC, ...parsed, id };
-    accountsDb.activeId = id;
-    store = accountsDb.accounts[id];
-    saveStore();
-    syncInputsForAccount();
-    renderAccountsModal();
-    renderAll();
-    document.getElementById("acc-sync-msg").textContent = `${parsed.name || "Hesap"} başarıyla yüklendi!`;
-  } catch {
-    alert("Geçersiz hesap kodu.");
+    document.getElementById("acc-sync-msg").textContent = "Paylaşım bağlantısı (Web + APK) panoya kopyalandı!";
   }
 });
 
