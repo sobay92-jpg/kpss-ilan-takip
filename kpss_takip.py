@@ -260,31 +260,6 @@ def classify_item(item: dict) -> Optional[Tuple[str, str]]:
     return None
 
 
-def send_telegram(message: str) -> None:
-    token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
-    chat_id = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
-    if not token or not chat_id:
-        print("[INFO] TELEGRAM_BOT_TOKEN veya TELEGRAM_CHAT_ID tanımlı değil.")
-        return
-
-    url = f"https://api.telegram.org/bot{token}/sendMessage"
-    chunks = [message[i : i + 3900] for i in range(0, len(message), 3900)]
-    for chunk in chunks:
-        resp = requests.post(
-            url,
-            json={
-                "chat_id": chat_id,
-                "text": chunk,
-                "parse_mode": "HTML",
-                "disable_web_page_preview": True,
-            },
-            timeout=20,
-        )
-        if not resp.ok:
-            print(f"[ERROR] Telegram API hatası {resp.status_code}: {resp.text}", file=sys.stderr)
-            resp.raise_for_status()
-
-
 def main() -> int:
     state = load_state()
     sbb_items = fetch_kamuilan()
@@ -294,7 +269,7 @@ def main() -> int:
     all_items = sbb_items + kk_items + mn_items
     print(f"[INFO] Çekilen ilan sayısı -> SBB: {len(sbb_items)}, Kariyer Kapısı: {len(kk_items)}, Memurlar: {len(mn_items)}")
 
-    new_notifications: List[Tuple[dict, str, str]] = []
+    new_count = 0
     now_iso = datetime.now(timezone.utc).isoformat()
 
     for item in all_items:
@@ -307,33 +282,11 @@ def main() -> int:
             "source": item["source"],
             "first_seen": now_iso,
         }
-
-        result = classify_item(item)
-        if result is not None:
-            badge, reason = result
-            new_notifications.append((item, badge, reason))
+        if classify_item(item) is not None:
+            new_count += 1
 
     save_state(state)
-
-    if not new_notifications:
-        print("[INFO] Yeni uygun ilan bulunmadı.")
-        return 0
-
-    lines = [
-        "📢 <b>Yeni KPSS / Kamu Personel İlanları</b>",
-        "<i>Kriter: İlköğretim Matematik Öğretmenliği (P3) + Bilgisayar Dersi</i>\n",
-    ]
-    for item, badge, reason in new_notifications[:15]:
-        safe_title = html.escape(item["title"])
-        lines.append(
-            f"{badge}\n"
-            f"<b>{safe_title}</b>\n"
-            f"Kaynak: {item['source']} ({reason})\n"
-            f"🔗 <a href=\"{item['url']}\">İlanı Aç</a>\n"
-        )
-
-    send_telegram("\n".join(lines))
-    print(f"[INFO] {len(new_notifications)} yeni ilan Telegram'a gönderildi.")
+    print(f"[INFO] Güncelleme tamamlandı. Yeni eklenen uygun ilan: {new_count}")
     return 0
 
 

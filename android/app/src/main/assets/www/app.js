@@ -726,7 +726,7 @@ function renderJobs() {
   const liveHtml = matchingLive.length ? `
     <div class="card">
       <div class="section-title">
-        <span>Telegram Botuyla Yakalanan Canlı İlanlar (${matchingLive.length})</span>
+        <span>Otomatik Yakalanan Güncel İlanlar (${matchingLive.length})</span>
       </div>
       <div class="ios-list">
         ${matchingLive.slice(0, 14).map((item) => `
@@ -1154,7 +1154,7 @@ document.getElementById("share-app-btn").addEventListener("click", () => {
     navigator.share({ title: "KPSS Atama & Takip", text: `${text}\nAndroid APK: ${apk}`, url }).catch(() => {});
   } else {
     navigator.clipboard?.writeText(`${text}\nWeb/PWA: ${url}\nAndroid APK: ${apk}`).catch(() => {});
-    document.getElementById("acc-sync-msg").textContent = "Paylaşım bağlantısı (Web + APK) panoya kopyalandı! WhatsApp veya Telegram'dan gönderebilirsin.";
+    document.getElementById("acc-sync-msg").textContent = "Paylaşım bağlantısı (Web + APK) panoya kopyalandı! Arkadaşlarına mesaj olarak gönderebilirsin.";
   }
 });
 

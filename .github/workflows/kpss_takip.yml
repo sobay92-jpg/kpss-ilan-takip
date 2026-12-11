@@ -24,10 +24,7 @@ jobs:
       - name: Bağımlılıkları yükle
         run: pip install -r requirements.txt
 
-      - name: İlanları kontrol et ve Telegram bildirimi gönder
-        env:
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      - name: İlanları güncelle
         run: python kpss_takip.py
 
       - name: Görülen ilanları kaydet
