@@ -33,7 +33,7 @@
       <div class="score-widget">
         <label for="my-p3"><strong>KPSS P3:</strong></label>
         <input id="my-p3" class="score-input mono" type="number" min="50" max="100" step="0.01" placeholder="92.50" />
-        <input id="my-p3-range" type="range" min="85" max="99" step="0.1" value="92.5" aria-label="KPSS P3 Puan Sürgüsü" />
+        <input id="my-p3-range" type="range" min="60" max="99" step="0.5" value="78" aria-label="KPSS P3 Puan Sürgüsü" />
         <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;">
           <input id="only-eligible" type="checkbox" />
           <span>Sadece yetenler</span>
@@ -71,6 +71,9 @@
 
       <section class="panel">
         <div class="filter-bar">
+          <select id="filter-city" class="control" aria-label="İl Filtresi">
+            <option value="all">Tüm İller (Türkiye)</option>
+          </select>
           <select id="filter-period" class="control" aria-label="Dönem Filtresi">
             <option value="all">Tüm Dönemler (Merkezi + Kurumsal)</option>
             <option value="KPSS-2026/1">KPSS 2026/1 (Merkezi 4001)</option>
@@ -84,7 +87,9 @@
             <option value="Büro Personeli">Büro Personeli</option>
             <option value="VHKİ">Veri Hazırlama (VHKİ)</option>
             <option value="Zabıt Katibi">Zabıt Katibi (70+ P3)</option>
+            <option value="Yurt Yönetim">Yurt Yönetim (GSB)</option>
             <option value="Ambar Memuru">Ambar Memuru</option>
+            <option value="Zabıta">Zabıta / İtfaiye</option>
             <option value="Diğer">Şoför / Koruma ve Güvenlik</option>
           </select>
           <select id="filter-inst" class="control" aria-label="Kurum Filtresi">
@@ -151,7 +156,10 @@
 
       <section class="panel">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
-          <h2 style="margin:0;font-size:0.92rem;">Detaylı Yerleştirme Listesi</h2>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <h2 style="margin:0;font-size:0.92rem;">Detaylı Yerleştirme Listesi</h2>
+            <span id="table-city-badge"></span>
+          </div>
           <div style="display:flex;gap:8px;align-items:center;">
             <select id="sort-by" class="control" style="width:auto;" aria-label="Sıralama">
               <option value="score-asc">Taban Puan (Artan)</option>
@@ -208,6 +216,6 @@
     </button>
   </nav>
 
-  <script src="./app.js?v=3"></script>
+  <script src="./app.js?v=4"></script>
 </body>
 </html>

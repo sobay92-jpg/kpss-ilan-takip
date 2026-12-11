@@ -126,7 +126,11 @@ const PLACEMENTS = [
   { id: "k18", il: "Kocaeli", kurum: "Aile ve Sosyal Hizmetler Bakanlığı (ASHB)", grup: "ASHB", unvan: "Büro Personeli / Memur (4001)", donem: "2026-Kurumsal", kontenjan: 14, taban: 79.50, kod: "4001" },
   { id: "k19", il: "Kayseri", kurum: "Gençlik ve Spor Bakanlığı (GSB)", grup: "GSB", unvan: "Yurt Yönetim Personeli (4/B)", donem: "2026-Kurumsal", kontenjan: 22, taban: 77.90, kod: "4001 / Lisans P3" },
   { id: "k20", il: "Mersin", kurum: "Adalet Bakanlığı (Mersin Adliyesi)", grup: "Adalet/4B", unvan: "Zabıt Katibi (Lisans P3 + Bilgisayar)", donem: "2026-Kurumsal", kontenjan: 48, taban: 74.60, kod: "Lisans P3 (70+)" },
-  { id: "k21", il: "Sakarya", kurum: "Adalet Bakanlığı (Sakarya Adliyesi)", grup: "Adalet/4B", unvan: "Zabıt Katibi (Lisans P3 + Bilgisayar)", donem: "2026-Kurumsal", kontenjan: 30, taban: 73.90, kod: "Lisans P3 (70+)" }
+  { id: "k21", il: "Sakarya", kurum: "Adalet Bakanlığı (Sakarya Adliyesi)", grup: "Adalet/4B", unvan: "Zabıt Katibi (Lisans P3 + Bilgisayar)", donem: "2026-Kurumsal", kontenjan: 30, taban: 73.90, kod: "Lisans P3 (70+)" },
+  { id: "k22", il: "İzmir", kurum: "Gençlik ve Spor Bakanlığı (GSB İzmir)", grup: "GSB", unvan: "Yurt Yönetim / Büro Personeli (4/B)", donem: "2026-Kurumsal", kontenjan: 28, taban: 79.20, kod: "4001 / Lisans P3" },
+  { id: "k23", il: "İzmir", kurum: "Aile ve Sosyal Hizmetler Bakanlığı (ASHB İzmir)", grup: "ASHB", unvan: "Büro Personeli / Memur (4001)", donem: "2026-Kurumsal", kontenjan: 16, taban: 80.50, kod: "4001" },
+  { id: "k24", il: "İzmir", kurum: "İzmir Büyükşehir / İlçe Belediyeleri", grup: "Belediye", unvan: "Zabıta / İtfaiye / Memur (Lisans P3)", donem: "2026-Kurumsal", kontenjan: 35, taban: 65.00, kod: "P3 ≥ 60–65" },
+  { id: "k25", il: "İzmir", kurum: "Dokuz Eylül Üniversitesi (İzmir)", grup: "Üniversite", unvan: "Büro Personeli / Memur (4001)", donem: "KPSS-2025/2", kontenjan: 4, taban: 91.85, kod: "4001" }
 ];
 
 let store = JSON.parse(localStorage.getItem("kpss_pro_v3") || '{"p3":"","onlyElig":false,"applied":[],"checks":{},"cart":[]}');
@@ -162,6 +166,7 @@ function switchTab(tab) {
 }
 
 function getFilteredPlacements() {
+  const city = document.getElementById("filter-city").value;
   const period = document.getElementById("filter-period").value;
   const title = document.getElementById("filter-title").value;
   const inst = document.getElementById("filter-inst").value;
@@ -170,6 +175,7 @@ function getFilteredPlacements() {
   const score = getScore();
 
   let list = PLACEMENTS.filter((r) => {
+    if (city !== "all" && r.il !== city) return false;
     if (period !== "all" && r.donem !== period) return false;
     if (inst !== "all" && r.grup !== inst) return false;
     if (title !== "all") {
@@ -205,15 +211,23 @@ function pinColor(minScore, myScore) {
     if (minScore <= myScore + 1.5) return "var(--warning)";
     return "var(--text-muted)";
   }
-  if (minScore < 91.5) return "var(--success)";
-  if (minScore < 94.5) return "var(--warning)";
+  if (minScore < 80) return "var(--success)";
+  if (minScore < 91.5) return "var(--warning)";
   return "var(--primary)";
 }
 
 function renderMapAndAnalytics() {
+  const cityFilter = document.getElementById("filter-city").value;
   const list = getFilteredPlacements();
   const score = getScore();
   const totalK = list.reduce((s, x) => s + x.kontenjan, 0);
+
+  const tableCityBadge = document.getElementById("table-city-badge");
+  if (tableCityBadge) {
+    tableCityBadge.innerHTML = cityFilter !== "all"
+      ? `<span class="badge badge-neutral" style="display:inline-flex;align-items:center;gap:6px;">Sadece: <strong>${cityFilter}</strong> <button onclick="filterOnlyCity('all')" style="background:none;border:none;color:var(--danger);font-weight:700;cursor:pointer;padding:0;" title="Tüm illeri göster">✕</button></span>`
+      : "";
+  }
 
   document.getElementById("kpi-count").textContent = `${list.length} kadro / ${totalK} kişi`;
   if (list.length) {
@@ -269,10 +283,17 @@ function renderMapAndAnalytics() {
     const cK = cityRecs.reduce((s, x) => s + x.kontenjan, 0);
     const minS = Math.min(...cityRecs.map((x) => x.taban)).toFixed(2);
     const maxS = Math.max(...cityRecs.map((x) => x.taban)).toFixed(2);
+    const isLocked = cityFilter === selectedCity;
     detailEl.innerHTML = `
-      <div style="display:flex;justify-content:space-between;align-items:center;">
-        <strong style="font-size:1rem;">${selectedCity}</strong>
-        <span class="badge badge-neutral">${cK} Kontenjan</span>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+        <div style="display:flex;align-items:center;gap:6px;">
+          <strong style="font-size:1rem;">${selectedCity}</strong>
+          <span class="badge badge-neutral">${cK} Kontenjan</span>
+        </div>
+        ${isLocked
+          ? `<button class="btn" style="padding:4px 8px;font-size:0.74rem;" onclick="filterOnlyCity('all')">✕ Tüm İllere Dön</button>`
+          : `<button class="btn btn-primary" style="padding:4px 8px;font-size:0.74rem;" onclick="filterOnlyCity('${selectedCity}')">Sadece ${selectedCity}'i Göster</button>`
+        }
       </div>
       <div style="font-size:0.78rem;color:var(--text-muted);margin:6px 0 10px;">
         Taban Aralığı: <strong class="mono" style="color:var(--text)">${minS} – ${maxS}</strong>
@@ -411,6 +432,12 @@ function renderJobs() {
 }
 
 window.selectCity = (city) => { selectedCity = city; renderMapAndAnalytics(); };
+window.filterOnlyCity = (city) => {
+  const sel = document.getElementById("filter-city");
+  sel.value = city;
+  if (city !== "all") selectedCity = city;
+  renderMapAndAnalytics();
+};
 window.toggleCart = (id) => {
   const idx = store.cart.indexOf(id);
   if (idx === -1) { if (store.cart.length < 30) store.cart.push(id); }
@@ -439,8 +466,23 @@ function renderAll() {
   if (activeTab === "ilanlar") renderJobs();
 }
 
+const citySelectEl = document.getElementById("filter-city");
+if (citySelectEl) {
+  const allCities = [...new Set(PLACEMENTS.map((r) => r.il))].sort((a, b) => a.localeCompare(b, "tr"));
+  allCities.forEach((c) => {
+    const opt = document.createElement("option");
+    opt.value = c;
+    opt.textContent = c;
+    citySelectEl.appendChild(opt);
+  });
+  citySelectEl.addEventListener("change", () => {
+    if (citySelectEl.value !== "all") selectedCity = citySelectEl.value;
+    renderMapAndAnalytics();
+  });
+}
+
 document.querySelectorAll("[data-tab]").forEach((b) => b.addEventListener("click", () => switchTab(b.dataset.tab)));
-p3Input.addEventListener("input", () => { store.p3 = p3Input.value; p3Range.value = p3Input.value || 92.5; saveStore(); renderAll(); });
+p3Input.addEventListener("input", () => { store.p3 = p3Input.value; p3Range.value = p3Input.value || 78; saveStore(); renderAll(); });
 p3Range.addEventListener("input", () => { p3Input.value = p3Range.value; store.p3 = p3Range.value; saveStore(); renderAll(); });
 onlyEligBox.addEventListener("change", () => { store.onlyElig = onlyEligBox.checked; saveStore(); renderAll(); });
 document.getElementById("clear-p3").addEventListener("click", () => { p3Input.value = ""; store.p3 = ""; store.onlyElig = false; onlyEligBox.checked = false; saveStore(); renderAll(); });
