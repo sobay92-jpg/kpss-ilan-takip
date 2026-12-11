@@ -45,10 +45,10 @@ EXCLUDE_TITLE_KEYWORDS = [
 ]
 
 HIGH_MATCH_KEYWORDS = [
-    "ilköğretim matematik",
-    "matematik öğretmenliği",
     "herhangi bir lisans",
     "4001",
+    "3001",
+    "2001",
     "veri hazırlama",
     "vhki",
     "bilgisayar işletmeni",
