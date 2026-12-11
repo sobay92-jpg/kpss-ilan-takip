@@ -49,13 +49,15 @@ const CURATED_JOBS = [
 ];
 
 const COORDS = {
-  "Çanakkale": [72, 128], "İstanbul": [146, 86], "Muğla": [132, 252],
-  "Bolu": [242, 102], "Kastamonu": [332, 74], "Ankara": [288, 140],
-  "Amasya": [406, 98], "Hatay": [426, 286], "Malatya": [504, 196],
-  "Şanlıurfa": [534, 252], "Rize": [584, 82], "Erzincan": [556, 146],
-  "Erzurum": [612, 130], "Mardin": [602, 244], "Siirt": [648, 222],
-  "Şırnak": [674, 236], "Kars": [678, 102], "Ağrı": [696, 142],
-  "Iğdır": [724, 124], "Van": [714, 186], "Hakkari": [726, 236]
+  "Çanakkale": [72, 128], "İstanbul": [146, 86], "Bursa": [155, 118],
+  "İzmir": [84, 188], "Kütahya": [172, 152], "Muğla": [132, 252],
+  "Antalya": [232, 268], "Konya": [298, 214], "Bolu": [242, 102],
+  "Kastamonu": [332, 74], "Ankara": [288, 140], "Amasya": [406, 98],
+  "Hatay": [426, 286], "Malatya": [504, 196], "Şanlıurfa": [534, 252],
+  "Rize": [584, 82], "Erzincan": [556, 146], "Erzurum": [612, 130],
+  "Mardin": [602, 244], "Siirt": [648, 222], "Şırnak": [674, 236],
+  "Kars": [678, 102], "Ağrı": [696, 142], "Iğdır": [724, 124],
+  "Van": [714, 186], "Hakkari": [726, 236]
 };
 
 const ZOOM_BOXES = {
@@ -96,7 +98,19 @@ const PLACEMENTS = [
   { id: "r28", il: "Kastamonu", kurum: "Kastamonu İl Özel İdaresi", grup: "İl Özel İdaresi", unvan: "VHKİ", donem: "KPSS-2025/1", kontenjan: 5, taban: 91.57, kod: "4001, 6225" },
   { id: "r29", il: "Ankara", kurum: "Atatürk Kültür Merkezi Başkanlığı", grup: "Diğer", unvan: "Şoför", donem: "KPSS-2025/1", kontenjan: 1, taban: 91.20, kod: "4001, 6506" },
   { id: "r30", il: "Ağrı", kurum: "Ağrı İl Özel İdaresi", grup: "İl Özel İdaresi", unvan: "Memur", donem: "KPSS-2025/1", kontenjan: 5, taban: 91.16, kod: "4001" },
-  { id: "r31", il: "Malatya", kurum: "İnönü Üniversitesi", grup: "Üniversite", unvan: "Büro Personeli", donem: "KPSS-2025/1", kontenjan: 6, taban: 90.85, kod: "4001" }
+  { id: "r31", il: "Malatya", kurum: "İnönü Üniversitesi", grup: "Üniversite", unvan: "Büro Personeli", donem: "KPSS-2025/1", kontenjan: 6, taban: 90.85, kod: "4001" },
+
+  // Kurumsal 4/B & Adalet Bakanlığı (70-89 P3 Bandı — Mülakat / Klavye / Uygulama)
+  { id: "k1", il: "Ankara", kurum: "Adalet Bakanlığı (Ankara Adliyesi)", grup: "Adalet/4B", unvan: "Zabıt Katibi (Lisans P3 + Bilgisayar)", donem: "2026-Kurumsal", kontenjan: 120, taban: 74.50, kod: "Lisans P3 (70+)" },
+  { id: "k2", il: "İstanbul", kurum: "Adalet Bakanlığı (İstanbul Adliyeleri)", grup: "Adalet/4B", unvan: "Zabıt Katibi (Lisans P3 + Bilgisayar)", donem: "2026-Kurumsal", kontenjan: 450, taban: 70.02, kod: "Lisans P3 (70+)" },
+  { id: "k3", il: "Antalya", kurum: "Adalet Bakanlığı (Antalya BAM)", grup: "Adalet/4B", unvan: "Zabıt Katibi (Lisans P3 + Bilgisayar)", donem: "2026-Kurumsal", kontenjan: 45, taban: 76.00, kod: "Lisans P3 (70+)" },
+  { id: "k4", il: "İzmir", kurum: "Adalet Bakanlığı (İzmir Adliyesi)", grup: "Adalet/4B", unvan: "Zabıt Katibi (Lisans P3 + Bilgisayar)", donem: "2026-Kurumsal", kontenjan: 110, taban: 73.80, kod: "Lisans P3 (70+)" },
+  { id: "k5", il: "Kütahya", kurum: "Adalet Bakanlığı (Kütahya Adliyesi)", grup: "Adalet/4B", unvan: "Zabıt Katibi / Mübaşir (Lisans P3)", donem: "2026-Kurumsal", kontenjan: 18, taban: 75.20, kod: "Lisans P3 (70+)" },
+  { id: "k6", il: "Bursa", kurum: "Adalet Bakanlığı (Bursa Adliyesi)", grup: "Adalet/4B", unvan: "Zabıt Katibi (Lisans P3 + Bilgisayar)", donem: "2026-Kurumsal", kontenjan: 85, taban: 74.10, kod: "Lisans P3 (70+)" },
+  { id: "k7", il: "Konya", kurum: "Adalet Bakanlığı (Konya Adliyesi)", grup: "Adalet/4B", unvan: "Zabıt Katibi (Lisans P3 + Bilgisayar)", donem: "2026-Kurumsal", kontenjan: 60, taban: 77.40, kod: "Lisans P3 (70+)" },
+  { id: "k8", il: "Ankara", kurum: "Hakimler ve Savcılar Kurulu (HSK)", grup: "Adalet/4B", unvan: "VHKİ (7 Kadro — Açık Başvuru)", donem: "2026-Kurumsal", kontenjan: 7, taban: 70.00, kod: "P3 ≥ 70 + Klavye" },
+  { id: "k9", il: "Şanlıurfa", kurum: "Eyyübiye Belediyesi", grup: "Belediye", unvan: "Zabıta Memuru (Tüm Lisanslar)", donem: "2026-Kurumsal", kontenjan: 9, taban: 60.00, kod: "P3 ≥ 60" },
+  { id: "k10", il: "Ağrı", kurum: "Eleşkirt Belediyesi", grup: "Belediye", unvan: "İtfaiye Eri (Tüm Lisanslar)", donem: "2026-Kurumsal", kontenjan: 1, taban: 70.00, kod: "P3 ≥ 70" }
 ];
 
 let store = JSON.parse(localStorage.getItem("kpss_pro_v3") || '{"p3":"","onlyElig":false,"applied":[],"checks":{},"cart":[]}');
