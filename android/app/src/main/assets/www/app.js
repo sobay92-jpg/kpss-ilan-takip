@@ -384,7 +384,7 @@ function daysUntil(dateStr) {
 let mulakatFilter = "all";
 
 function isMulakatli(r) {
-  return r.grup === "Adalet/4B" || r.grup === "YSK" || (r.grup === "Belediye" && (r.unvan.includes("Zabıta") || r.unvan.includes("İtfaiye")));
+  return r.grup === "Adalet/4B" || r.grup === "YSK" || r.grup === "İçişleri" || (r.grup === "Belediye" && (r.unvan.includes("Zabıta") || r.unvan.includes("İtfaiye")));
 }
 
 function chanceBadge(taban, myScore) {
@@ -689,6 +689,7 @@ function renderUpcoming() {
 
   grid.innerHTML = filtered.length ? filtered.map((item) => {
     const watched = store.watched.includes(item.id);
+    const applied = store.applied.includes(item.id);
     const d = daysUntil(item.hedefTarih);
     const countdown = d > 0 ? `${d} gün kaldı` : "Aktif dönem";
     const statusBadge = item.durum === "open"
@@ -716,20 +717,118 @@ function renderUpcoming() {
           <h3 style="margin:0;font-size:0.95rem;font-weight:700;">${item.kurum}</h3>
           <div style="font-size:0.82rem;color:var(--blue);font-weight:600;margin-top:2px;">${item.baslik}</div>
         </div>
-        <div style="font-size:0.78rem;color:var(--text-secondary);display:flex;flex-direction:column;gap:4px;">
+        <div style="font-size:0.77rem;color:var(--text-secondary);display:flex;flex-direction:column;gap:4px;">
           <div><strong>Takvim:</strong> ${item.tarihLabel}</div>
-          <div><strong>Puan Bandı:</strong> ${item.puanBandi}</div>
+          <div><strong>Kontenjan:</strong> ${item.tahminiKontenjan || "Belirlenecek"} • <strong>Süreç:</strong> ${item.mulakat || "—"}</div>
+          <div><strong>Puan Bandı:</strong> ${item.puanBandi} • <strong>Yer:</strong> ${item.basvuruYeri || "Kariyer Kapısı / ÖSYM"}</div>
           <div><strong>Nitelik:</strong> ${item.nitelik}</div>
+          ${item.gerekliEvraklar ? `<div><strong>Evraklar:</strong> ${item.gerekliEvraklar}</div>` : ""}
           <p style="margin:4px 0 0;line-height:1.45;">${item.aciklama}</p>
         </div>
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:6px;">
-          <button class="btn ${watched ? 'btn-blue' : ''}" onclick="toggleWatch('${item.id}')">
-            ${watched ? "✓ Takipte" : "Takip Et"}
-          </button>
-          <a class="btn" href="${item.url}" target="_blank" rel="noopener noreferrer">Kurum Sayfası →</a>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:6px;">
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="btn ${watched ? 'btn-blue' : ''}" onclick="toggleWatch('${item.id}')">
+              ${watched ? "✓ Takipte" : "Takip Et"}
+            </button>
+            <button class="btn ${applied ? 'btn-blue' : ''}" onclick="toggleApplied('${item.id}');renderUpcoming();">
+              ${applied ? "✓ Tercih Yaptım" : "Tercih Yapmadım"}
+            </button>
+          </div>
+          <a class="btn" href="${item.url}" target="_blank" rel="noopener noreferrer">Başvuru →</a>
         </div>
       </article>`;
   }).join("") : `<div class="card" style="font-size:0.82rem;color:var(--text-secondary)">Bu filtrede yaklaşan alım yok.</div>`;
+}
+
+function checkSmartAlerts() {
+  const banner = document.getElementById("smart-alerts-banner");
+  if (!banner) return;
+  const lvl = getLevel();
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const todayKey = today.toISOString().slice(0, 10);
+  const alerts = [];
+
+  UPCOMING_PLACEMENTS.forEach((item) => {
+    if (item.duzey !== "Tümü" && item.duzey !== lvl) return;
+    const startStr = item.baslangicTarih || "";
+    const endStr = item.bitisTarih || item.hedefTarih || "";
+    const dStart = startStr ? Math.ceil((new Date(startStr + "T00:00:00") - today) / 86400000) : null;
+    const dEnd = endStr ? Math.ceil((new Date(endStr + "T00:00:00") - today) / 86400000) : null;
+    const watched = store.watched.includes(item.id);
+    const applied = store.applied.includes(item.id);
+
+    // 1. Takip edilende son gün & tercih yapılmamış
+    if (watched && !applied && dEnd !== null && dEnd >= 0 && dEnd <= 1) {
+      alerts.push({
+        key: `last-${item.id}-${todayKey}`,
+        type: "red",
+        badge: dEnd === 0 ? "SON GÜN!" : "SON 1 GÜN!",
+        text: `Takip ettiğin <strong>${item.kurum}</strong> için tercih/başvuru bitiyor, henüz "Tercih Yaptım" olarak işaretlemedin.`,
+        id: item.id
+      });
+      return;
+    }
+
+    // 2. Başlamasına 3 gün veya daha az kalan
+    if (dStart !== null && dStart > 0 && dStart <= 3) {
+      alerts.push({
+        key: `soon3-${item.id}-${todayKey}`,
+        type: "orange",
+        badge: `${dStart} Gün Kaldı`,
+        text: `<strong>${item.kurum}</strong> (${item.baslik}) başvurularının başlamasına ${dStart} gün kaldı.`,
+        id: item.id
+      });
+      return;
+    }
+
+    // 3. Başvurusu başlamış / açık olan
+    if ((dStart !== null && dStart <= 0 && dEnd !== null && dEnd >= 0) || item.durum === "open") {
+      if (!applied) {
+        alerts.push({
+          key: `open-${item.id}-${todayKey}`,
+          type: "green",
+          badge: "Başvurusu Açık",
+          text: `<strong>${item.kurum}</strong> (${item.baslik}) başvuruları başladı / devam ediyor.`,
+          id: item.id
+        });
+      }
+    }
+  });
+
+  if (!alerts.length) {
+    banner.classList.add("hidden");
+    banner.innerHTML = "";
+    return;
+  }
+
+  banner.classList.remove("hidden");
+  banner.innerHTML = alerts.slice(0, 3).map((a) => `
+    <div class="card" style="padding:10px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+      <div style="display:flex;align-items:center;gap:8px;font-size:0.8rem;">
+        <span class="badge badge-${a.type}">${a.badge}</span>
+        <span>${a.text}</span>
+      </div>
+      <button class="btn" onclick="switchTab('yaklasan')">Takvime Git →</button>
+    </div>
+  `).join("");
+
+  // Cihaz bildirimi izni varsa günde bir kez gönder
+  if ("Notification" in window && Notification.permission === "granted") {
+    const sent = JSON.parse(localStorage.getItem("kpss_sent_alerts") || "{}");
+    let changed = false;
+    alerts.forEach((a) => {
+      if (!sent[a.key]) {
+        sent[a.key] = true;
+        changed = true;
+        new Notification(`KPSS Uyarı: ${a.badge}`, {
+          body: a.text.replace(/<[^>]+>/g, ""),
+          icon: "./icon.svg"
+        });
+      }
+    });
+    if (changed) localStorage.setItem("kpss_sent_alerts", JSON.stringify(sent));
+  }
 }
 
 function renderJobs() {
@@ -930,6 +1029,7 @@ window.toggleApplied = (id) => {
   if (idx === -1) store.applied.push(id);
   else store.applied.splice(idx, 1);
   saveStore();
+  checkSmartAlerts();
   renderJobs();
 };
 window.toggleWatch = (id) => {
@@ -937,6 +1037,7 @@ window.toggleWatch = (id) => {
   if (idx === -1) store.watched.push(id);
   else store.watched.splice(idx, 1);
   saveStore();
+  checkSmartAlerts();
   renderUpcoming();
 };
 window.showTip = (evt, city, k, minS) => {
@@ -953,6 +1054,7 @@ window.hideTip = () => document.getElementById("map-tooltip").classList.add("hid
 function renderAll() {
   updateLevelUI();
   updateScoreSummary();
+  checkSmartAlerts();
   if (activeTab === "harita") renderMapAndAnalytics();
   if (activeTab === "yaklasan") renderUpcoming();
   if (activeTab === "ilanlar") {
