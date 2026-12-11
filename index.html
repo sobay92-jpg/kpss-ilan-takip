@@ -52,6 +52,7 @@
           <div class="segmented" aria-label="Öğrenim Düzeyi">
             <button data-level="Lisans" class="seg-btn level-btn active">Lisans (P3)</button>
             <button data-level="Önlisans" class="seg-btn level-btn">Önlisans (P93)</button>
+            <button data-level="Ortaöğretim" class="seg-btn level-btn">Ortaöğretim (P94)</button>
           </div>
           <label for="my-p3"><strong id="score-label">KPSS P3:</strong></label>
           <input id="my-p3" class="apple-input score-input num" type="number" min="50" max="100" step="0.01" placeholder="ör. 78.50" />
@@ -259,32 +260,35 @@
   <div id="profile-modal" class="hidden" style="position:fixed;inset:0;z-index:80;background:rgba(0,0,0,0.42);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:16px;">
     <div class="card" style="width:100%;max-width:440px;max-height:88vh;overflow-y:auto;display:flex;flex-direction:column;gap:14px;box-shadow:var(--shadow-elevated);">
       <div class="section-title" style="margin-bottom:0;">
-        <span>Hesaplar &amp; Profiller</span>
+        <span>Hesaplar &amp; Gizlilik</span>
         <button id="close-profile-modal" class="btn">✕ Kapat</button>
       </div>
       <p style="margin:0;font-size:0.78rem;color:var(--text-secondary);">
-        Her hesap kendi KPSS puanını, düzeyini, tercih sepetini ve takip listesini ayrı saklar.
+        Her hesap tamamen gizlidir ve sadece kendi cihazında saklanır; kimse başkasının takip ettiği kadroyu göremez. İstersen 4 haneli PIN kilidi koyabilirsin.
       </p>
 
       <div id="accounts-list" class="ios-list"></div>
 
       <div style="border-top:0.5px solid var(--border);padding-top:12px;display:flex;flex-direction:column;gap:8px;">
-        <strong style="font-size:0.82rem;">Yeni Hesap Oluştur</strong>
+        <strong style="font-size:0.82rem;">Yeni Gizli Hesap Oluştur</strong>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
           <input id="new-acc-name" class="apple-input" type="text" placeholder="Adın (ör. Ahmet)" />
           <select id="new-acc-level" class="apple-select">
             <option value="Lisans">Lisans (P3)</option>
             <option value="Önlisans">Önlisans (P93)</option>
+            <option value="Ortaöğretim">Ortaöğretim (P94)</option>
           </select>
         </div>
+        <input id="new-acc-pin" class="apple-input num" type="password" maxlength="6" inputmode="numeric" placeholder="İsteğe bağlı PIN kilidi (ör. 1234)" />
         <button id="create-acc-btn" class="btn btn-blue">+ Hesap Ekle ve Geçiş Yap</button>
       </div>
 
       <div style="border-top:0.5px solid var(--border);padding-top:12px;display:flex;flex-direction:column;gap:8px;">
-        <strong style="font-size:0.82rem;">Cihazlar Arası Hesap Aktarımı</strong>
+        <strong style="font-size:0.82rem;">Arkadaşlarınla Paylaş &amp; Aktarım</strong>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button id="share-app-btn" class="btn btn-blue">Uygulamayı Arkadaşına Gönder</button>
           <button id="copy-acc-code" class="btn">Hesap Kodunu Kopyala</button>
-          <button id="import-acc-code" class="btn">Kod ile Hesap Yükle</button>
+          <button id="import-acc-code" class="btn">Kod ile Yükle</button>
         </div>
         <div id="acc-sync-msg" style="font-size:0.74rem;color:var(--green);"></div>
       </div>
@@ -311,6 +315,6 @@
     </button>
   </nav>
 
-  <script src="./app.js?v=8"></script>
+  <script src="./app.js?v=9"></script>
 </body>
 </html>

@@ -129,10 +129,40 @@ const UPCOMING_PLACEMENTS = [
     tarihLabel: "Haftalık Yeni İlanlar (SBB / Memurlar)",
     hedefTarih: "2026-12-31",
     minPuan: 60,
-    puanBandi: "60 – 75 (P3 & P93)",
-    nitelik: "4001 Lisans / 3001 Önlisans + (Bazılarında B Ehliyet / 6225)",
-    aciklama: "Telegram botunuz (@Atamalik_bot) SBB ve Memurlar.net üzerinden yeni belediye ilanlarını açıldığı gün bildirir.",
+    puanBandi: "60 – 75 (P3, P93 & P94)",
+    nitelik: "4001 Lisans / 3001 Önlisans / 2001 Ortaöğretim",
+    aciklama: "Belediyelerin zabıta, itfaiye ve düz memur alımları haftalık olarak yayınlanır.",
     url: "https://kamuilan.sbb.gov.tr/"
+  },
+  {
+    id: "up-osym-ortaogretim-2026-2",
+    duzey: "Ortaöğretim",
+    kurum: "ÖSYM Merkezi Yerleştirme (KPSS-2026/2 Lise)",
+    baslik: "Tüm Türkiye 2001 & 6225 Ortaöğretim Kadroları",
+    durum: "soon",
+    durumLabel: "Çok Yakında",
+    tarihLabel: "Beklenen: Aralık 2026 Sonu – Ocak 2027",
+    hedefTarih: "2026-12-28",
+    minPuan: 80,
+    puanBandi: "80 – 93 P94 (Mülakatsız)",
+    nitelik: "2001 (Herhangi bir lise/ortaöğretim) & 6225 (Bilgisayar) & Şoför",
+    aciklama: "Bakanlıklar, Üniversiteler, DHMİ ve İl Özel İdarelerine KPSS P94 puan üstünlüğüyle mülakatsız yerleştirme.",
+    url: "https://ais.osym.gov.tr/"
+  },
+  {
+    id: "up-adalet-ortaogretim-2027",
+    duzey: "Ortaöğretim",
+    kurum: "Adalet Bakanlığı & CTE (4/B Lise / P94)",
+    baslik: "Zabıt Katibi, Mübaşir & İnfaz Koruma Memuru",
+    durum: "soon",
+    durumLabel: "Çok Yakında",
+    tarihLabel: "Beklenen: 2027 1. Çeyrek",
+    hedefTarih: "2027-02-15",
+    minPuan: 70,
+    puanBandi: "70 – 78 P94 (81 İl)",
+    nitelik: "Lise / Ortaöğretim Mezunu (P94 ≥ 70) + Bilgisayar / Klavye",
+    aciklama: "En az lise mezunu adayların KPSS P94 ≥ 70 puan ile başvurabildiği en yüksek kontenjanlı 4/B alımıdır.",
+    url: "https://pgm.adalet.gov.tr/"
   }
 ];
 
@@ -251,7 +281,25 @@ const PLACEMENTS = [
   { id: "o17", duzey: "Önlisans", il: "Eskişehir", kurum: "Anadolu Üniversitesi", grup: "Üniversite", unvan: "Büro Personeli (3001)", donem: "KPSS-2025/2", kontenjan: 6, taban: 86.80, kod: "3001" },
   { id: "o18", duzey: "Önlisans", il: "Kocaeli", kurum: "Kocaeli Büyükşehir Belediyesi", grup: "Belediye", unvan: "Zabıta / Memur (Önlisans P93)", donem: "2026-Kurumsal", kontenjan: 25, taban: 68.40, kod: "3001, P93 ≥ 65" },
   { id: "o19", duzey: "Önlisans", il: "Mersin", kurum: "Devlet Hava Meydanları İşletmesi (DHMİ)", grup: "DHMİ", unvan: "Tekniker / Memur (3001)", donem: "KPSS-2026/1", kontenjan: 3, taban: 91.20, kod: "3001, 3290" },
-  { id: "o20", duzey: "Önlisans", il: "Diyarbakır", kurum: "AFAD İl Müdürlüğü", grup: "AFAD", unvan: "Arama Kurtarma Teknikeri (3001)", donem: "KPSS-2025/2", kontenjan: 10, taban: 81.40, kod: "3001, P93" }
+  { id: "o20", duzey: "Önlisans", il: "Diyarbakır", kurum: "AFAD İl Müdürlüğü", grup: "AFAD", unvan: "Arama Kurtarma Teknikeri (3001)", donem: "KPSS-2025/2", kontenjan: 10, taban: 81.40, kod: "3001, P93" },
+
+  // ORTAÖĞRETİM / LİSE (KPSS P94)
+  { id: "l1", duzey: "Ortaöğretim", il: "İzmir", kurum: "Adalet Bakanlığı (İzmir Adliyesi)", grup: "Adalet/4B", unvan: "Zabıt Katibi / Mübaşir (Lise P94)", donem: "2026-Kurumsal", kontenjan: 75, taban: 71.50, kod: "2001 / P94 ≥ 70" },
+  { id: "l2", duzey: "Ortaöğretim", il: "İzmir", kurum: "İzmir Büyükşehir / İlçe Belediyeleri", grup: "Belediye", unvan: "Zabıta / İtfaiye Eri (Lise P94)", donem: "2026-Kurumsal", kontenjan: 30, taban: 63.80, kod: "2001, P94 ≥ 60" },
+  { id: "l3", duzey: "Ortaöğretim", il: "İzmir", kurum: "Gençlik ve Spor Bakanlığı (GSB İzmir)", grup: "GSB", unvan: "Destek Personeli / Temizlik (P94)", donem: "2026-Kurumsal", kontenjan: 42, taban: 73.20, kod: "2001, P94" },
+  { id: "l4", duzey: "Ortaöğretim", il: "İzmir", kurum: "Sağlık Bakanlığı (İzmir Hastaneleri)", grup: "Sağlık", unvan: "Klinik Destek / Veri Giriş (P94)", donem: "KPSS-2026/1", kontenjan: 55, taban: 74.90, kod: "2001, 6225" },
+  { id: "l5", duzey: "Ortaöğretim", il: "Ankara", kurum: "Adalet Bakanlığı (Ankara Adliyesi)", grup: "Adalet/4B", unvan: "Zabıt Katibi / İKM (Lise P94)", donem: "2026-Kurumsal", kontenjan: 110, taban: 72.10, kod: "2001 / P94 ≥ 70" },
+  { id: "l6", duzey: "Ortaöğretim", il: "İstanbul", kurum: "Adalet Bakanlığı (İstanbul Adliyeleri)", grup: "Adalet/4B", unvan: "Zabıt Katibi / İKM (Lise P94)", donem: "2026-Kurumsal", kontenjan: 380, taban: 70.01, kod: "2001 / P94 ≥ 70" },
+  { id: "l7", duzey: "Ortaöğretim", il: "Bursa", kurum: "Aile ve Sosyal Hizmetler Bakanlığı (ASHB)", grup: "ASHB", unvan: "Destek Personeli / Bakım (P94)", donem: "2026-Kurumsal", kontenjan: 25, taban: 75.40, kod: "2001, P94" },
+  { id: "l8", duzey: "Ortaöğretim", il: "Antalya", kurum: "Gençlik ve Spor Bakanlığı (GSB)", grup: "GSB", unvan: "Destek Personeli / Güvenlik (P94)", donem: "2026-Kurumsal", kontenjan: 32, taban: 74.60, kod: "2001, P94" },
+  { id: "l9", duzey: "Ortaöğretim", il: "Konya", kurum: "Konya Büyükşehir Belediyesi", grup: "Belediye", unvan: "İtfaiye Eri / Şoför (Lise P94)", donem: "2026-Kurumsal", kontenjan: 22, taban: 65.20, kod: "2001, P94 ≥ 60" },
+  { id: "l10", duzey: "Ortaöğretim", il: "Adana", kurum: "Sağlık Bakanlığı (Adana)", grup: "Sağlık", unvan: "Temizlik / Klinik Destek (P94)", donem: "KPSS-2026/1", kontenjan: 48, taban: 72.80, kod: "2001, P94" },
+  { id: "l11", duzey: "Ortaöğretim", il: "Samsun", kurum: "Ondokuz Mayıs Üniversitesi", grup: "Üniversite", unvan: "Hizmetli / Destek Personeli (2001)", donem: "KPSS-2025/2", kontenjan: 14, taban: 82.30, kod: "2001" },
+  { id: "l12", duzey: "Ortaöğretim", il: "Trabzon", kurum: "Karadeniz Teknik Üniversitesi", grup: "Üniversite", unvan: "Şoför / Teknisyen (2001)", donem: "KPSS-2025/2", kontenjan: 8, taban: 83.10, kod: "2001, 6506" },
+  { id: "l13", duzey: "Ortaöğretim", il: "Gaziantep", kurum: "Adalet Bakanlığı (Gaziantep Adliyesi)", grup: "Adalet/4B", unvan: "İnfaz ve Koruma Memuru (Lise P94)", donem: "2026-Kurumsal", kontenjan: 60, taban: 71.90, kod: "2001 / P94 ≥ 70" },
+  { id: "l14", duzey: "Ortaöğretim", il: "Kütahya", kurum: "Kütahya İl Özel İdaresi", grup: "İl Özel İdaresi", unvan: "Şoför / Destek (2001)", donem: "KPSS-2025/2", kontenjan: 4, taban: 81.90, kod: "2001" },
+  { id: "l15", duzey: "Ortaöğretim", il: "Eskişehir", kurum: "Devlet Hava Meydanları İşletmesi (DHMİ)", grup: "DHMİ", unvan: "ARFF / İtfaiye / Şoför (2001)", donem: "KPSS-2026/1", kontenjan: 3, taban: 89.40, kod: "2001, 7322" },
+  { id: "l16", duzey: "Ortaöğretim", il: "Kocaeli", kurum: "Kocaeli Büyükşehir Belediyesi", grup: "Belediye", unvan: "İtfaiye Eri / Zabıta (Lise P94)", donem: "2026-Kurumsal", kontenjan: 28, taban: 67.50, kod: "2001, P94 ≥ 65" }
 ];
 
 let PROVINCES = [];
@@ -336,11 +384,14 @@ function daysUntil(dateStr) {
 function updateLevelUI() {
   const lvl = getLevel();
   document.querySelectorAll(".level-btn").forEach((b) => b.classList.toggle("active", b.dataset.level === lvl));
-  document.getElementById("score-label").textContent = lvl === "Lisans" ? "KPSS P3:" : "KPSS P93:";
+  const code = lvl === "Lisans" ? "KPSS P3" : lvl === "Önlisans" ? "KPSS P93" : "KPSS P94";
+  document.getElementById("score-label").textContent = `${code}:`;
   document.getElementById("brand-subtitle").textContent =
     lvl === "Lisans"
       ? "Lisans (KPSS P3) • 4001 & 6225 • 81 İl Haritası"
-      : "Önlisans (KPSS P93) • 3001 & Kendi Kriterin • 81 İl Haritası";
+      : lvl === "Önlisans"
+        ? "Önlisans (KPSS P93) • 3001 & Kendi Kriterin • 81 İl Haritası"
+        : "Ortaöğretim / Lise (KPSS P94) • 2001 & Kendi Kriterin • 81 İl";
 }
 
 function updateScoreSummary() {
@@ -1004,19 +1055,21 @@ function renderAccountsModal() {
   const all = Object.values(accountsDb.accounts);
   listEl.innerHTML = all.map((acc) => {
     const isAct = acc.id === accountsDb.activeId;
+    const locked = !!acc.pin && !isAct;
     return `
       <div class="ios-list-item">
         <div>
           <div style="display:flex;align-items:center;gap:6px;">
             <strong>${acc.name}</strong>
+            ${acc.pin ? `<span class="badge badge-gray">PIN Korumalı</span>` : ""}
             ${isAct ? `<span class="badge badge-green">Aktif</span>` : ""}
           </div>
           <div style="font-size:0.74rem;color:var(--text-secondary);margin-top:2px;">
-            ${acc.level || "Lisans"} • Puan: ${acc.p3 || "—"} • ${(acc.cart || []).length} tercih
+            ${locked ? "Gizli hesap • Puan ve tercihler kilitli" : `${acc.level || "Lisans"} • Puan: ${acc.p3 || "—"} • ${(acc.cart || []).length} tercih`}
           </div>
         </div>
         <div style="display:flex;gap:6px;">
-          ${!isAct ? `<button class="btn btn-blue" onclick="switchAccount('${acc.id}')">Seç</button>` : ""}
+          ${!isAct ? `<button class="btn btn-blue" onclick="switchAccount('${acc.id}')">${locked ? "PIN ile Aç" : "Seç"}</button>` : ""}
           ${all.length > 1 ? `<button class="btn" style="color:var(--red);" onclick="deleteAccount('${acc.id}')">Sil</button>` : ""}
         </div>
       </div>`;
@@ -1024,9 +1077,17 @@ function renderAccountsModal() {
 }
 
 window.switchAccount = (id) => {
-  if (!accountsDb.accounts[id]) return;
+  const target = accountsDb.accounts[id];
+  if (!target) return;
+  if (target.pin && id !== accountsDb.activeId) {
+    const entered = prompt(`${target.name} hesabı için PIN kodunu gir:`);
+    if (entered !== target.pin) {
+      alert("Hatalı PIN! Hesap açılamadı.");
+      return;
+    }
+  }
   accountsDb.activeId = id;
-  store = accountsDb.accounts[id];
+  store = target;
   saveStore();
   syncInputsForAccount();
   renderAccountsModal();
@@ -1036,6 +1097,14 @@ window.switchAccount = (id) => {
 window.deleteAccount = (id) => {
   const keys = Object.keys(accountsDb.accounts);
   if (keys.length <= 1) return;
+  const target = accountsDb.accounts[id];
+  if (target && target.pin && id !== accountsDb.activeId) {
+    const entered = prompt(`${target.name} hesabını silmek için PIN kodunu gir:`);
+    if (entered !== target.pin) {
+      alert("Hatalı PIN!");
+      return;
+    }
+  }
   delete accountsDb.accounts[id];
   if (accountsDb.activeId === id) {
     accountsDb.activeId = Object.keys(accountsDb.accounts)[0];
@@ -1062,17 +1131,37 @@ document.getElementById("profile-modal").addEventListener("click", (e) => {
 document.getElementById("create-acc-btn").addEventListener("click", () => {
   const nameEl = document.getElementById("new-acc-name");
   const lvlEl = document.getElementById("new-acc-level");
+  const pinEl = document.getElementById("new-acc-pin");
   const name = nameEl.value.trim() || `Hesap ${Object.keys(accountsDb.accounts).length + 1}`;
+  const pin = pinEl.value.trim();
   const id = "acc-" + Date.now();
-  accountsDb.accounts[id] = { ...DEFAULT_ACC, id, name, level: lvlEl.value };
+  accountsDb.accounts[id] = { ...DEFAULT_ACC, id, name, level: lvlEl.value, pin };
   nameEl.value = "";
-  window.switchAccount(id);
+  pinEl.value = "";
+  accountsDb.activeId = id;
+  store = accountsDb.accounts[id];
+  saveStore();
+  syncInputsForAccount();
+  renderAccountsModal();
+  renderAll();
+});
+
+document.getElementById("share-app-btn").addEventListener("click", () => {
+  const text = "KPSS Atama & Takip Uygulaması (Lisans P3, Önlisans P93, Ortaöğretim P94 — 81 İl Haritası):";
+  const url = "https://sobay92-jpg.github.io/kpss-ilan-takip/";
+  const apk = "https://github.com/sobay92-jpg/kpss-ilan-takip/raw/main/KPSS-Takip.apk";
+  if (navigator.share) {
+    navigator.share({ title: "KPSS Atama & Takip", text: `${text}\nAndroid APK: ${apk}`, url }).catch(() => {});
+  } else {
+    navigator.clipboard?.writeText(`${text}\nWeb/PWA: ${url}\nAndroid APK: ${apk}`).catch(() => {});
+    document.getElementById("acc-sync-msg").textContent = "Paylaşım bağlantısı (Web + APK) panoya kopyalandı! WhatsApp veya Telegram'dan gönderebilirsin.";
+  }
 });
 
 document.getElementById("copy-acc-code").addEventListener("click", () => {
   const code = btoa(unescape(encodeURIComponent(JSON.stringify(store))));
   navigator.clipboard?.writeText(code).catch(() => {});
-  document.getElementById("acc-sync-msg").textContent = "Hesap kodu kopyalandı! Diğer cihazda 'Kod ile Hesap Yükle' butonuna yapıştırabilirsin.";
+  document.getElementById("acc-sync-msg").textContent = "Hesap kodu kopyalandı! Sadece kendi diğer cihazında 'Kod ile Yükle' butonuna yapıştır.";
 });
 
 document.getElementById("import-acc-code").addEventListener("click", () => {
@@ -1082,7 +1171,12 @@ document.getElementById("import-acc-code").addEventListener("click", () => {
     const parsed = JSON.parse(decodeURIComponent(escape(atob(code.trim()))));
     const id = "acc-" + Date.now();
     accountsDb.accounts[id] = { ...DEFAULT_ACC, ...parsed, id };
-    window.switchAccount(id);
+    accountsDb.activeId = id;
+    store = accountsDb.accounts[id];
+    saveStore();
+    syncInputsForAccount();
+    renderAccountsModal();
+    renderAll();
     document.getElementById("acc-sync-msg").textContent = `${parsed.name || "Hesap"} başarıyla yüklendi!`;
   } catch {
     alert("Geçersiz hesap kodu.");
