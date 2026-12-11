@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KPSS 4001 Tüm Türkiye Harita &amp; Puan Analizi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root { --background:#f8fafc; --card:#ffffff; --card-border:#e2e8f0; --border:#cbd5e1; --foreground:#0f172a; --muted-foreground:#64748b; --placeholder:#94a3b8; --primary:#2563eb; --primary-foreground:#ffffff; --secondary:#e2e8f0; --secondary-foreground:#1e293b; --success:#16a34a; --warning:#d97706; --error:#dc2626; --link:#2563eb; }
+    @media (prefers-color-scheme: dark) { :root { --background:#0b1120; --card:#111827; --card-border:#1f2937; --border:#374151; --foreground:#f8fafc; --muted-foreground:#9ca3af; --placeholder:#6b7280; --primary:#3b82f6; --primary-foreground:#ffffff; --secondary:#1f2937; --secondary-foreground:#e5e7eb; --success:#22c55e; --warning:#f59e0b; --error:#ef4444; --link:#60a5fa; } }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen m-0 p-0">
+  <div class="max-w-6xl mx-auto px-3.5 sm:px-5 py-4 space-y-4">
+
+    <!-- Üst Başlık ve KPSS Puanı Kontrolü -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3.5">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div>
+          <h1 class="text-base sm:text-lg font-bold tracking-tight">
+            KPSS 4001 Tüm Türkiye Atama Haritası &amp; Puan Filtresi
+          </h1>
+          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">
+            KPSS 2025/1, 2025/2 ve 2026/1 • İlköğretim Matematik Öğretmenliği (P3) + Bilgisayar Dersi (6225)
+          </p>
+        </div>
+
+        <!-- Puan Giriş Kutusu -->
+        <div class="flex flex-wrap items-center gap-2.5 bg-[var(--background)] border border-[var(--border)] rounded-xl px-3 py-2">
+          <label for="my-p3" class="text-xs font-medium text-[var(--muted-foreground)]">KPSS P3 Puanım:</label>
+          <input
+            id="my-p3"
+            type="number"
+            min="50"
+            max="100"
+            step="0.01"
+            placeholder="ör. 92.50"
+            class="w-20 px-2 py-1 text-xs font-bold rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] tabular-nums focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
+          />
+          <input id="my-p3-range" type="range" min="85" max="99" step="0.1" value="92.5" class="w-24 sm:w-28 accent-[var(--primary)]" />
+          <label class="inline-flex items-center gap-1.5 text-xs cursor-pointer select-none">
+            <input id="only-eligible" type="checkbox" class="accent-[var(--primary)]" />
+            <span>Sadece yetenler</span>
+          </label>
+          <button id="clear-p3" class="text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] underline">Temizle</button>
+        </div>
+      </div>
+
+      <!-- Özet KPI Kartları -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+        <div class="p-3 rounded-xl border border-[var(--card-border)] bg-[var(--background)]">
+          <div class="text-xs text-[var(--muted-foreground)]">Listelenen Kadro / Kontenjan</div>
+          <div id="kpi-count" class="text-base sm:text-lg font-bold tabular-nums mt-0.5">—</div>
+        </div>
+        <div class="p-3 rounded-xl border border-[var(--card-border)] bg-[var(--background)]">
+          <div class="text-xs text-[var(--muted-foreground)]">En Düşük Taban Puan</div>
+          <div id="kpi-min" class="text-base sm:text-lg font-bold tabular-nums text-[var(--success)] mt-0.5">—</div>
+        </div>
+        <div class="p-3 rounded-xl border border-[var(--card-border)] bg-[var(--background)]">
+          <div class="text-xs text-[var(--muted-foreground)]">Ortalama Taban Puan</div>
+          <div id="kpi-avg" class="text-base sm:text-lg font-bold tabular-nums mt-0.5">—</div>
+        </div>
+        <div class="p-3 rounded-xl border border-[var(--card-border)] bg-[var(--background)]">
+          <div class="text-xs text-[var(--muted-foreground)]">Puanının Yettiği / Tercihim</div>
+          <div id="kpi-match" class="text-base sm:text-lg font-bold tabular-nums text-[var(--primary)] mt-0.5">—</div>
+        </div>
+      </div>
+
+      <!-- Filtre Satırı -->
+      <div class="grid grid-cols-1 sm:grid-cols-4 gap-2">
+        <select id="filter-period" class="px-3 py-1.5 text-xs rounded-xl border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]">
+          <option value="all">Tüm Dönemler (2025/1 – 2026/1)</option>
+          <option value="KPSS-2026/1">KPSS 2026/1</option>
+          <option value="KPSS-2025/2">KPSS 2025/2</option>
+          <option value="KPSS-2025/1">KPSS 2025/1</option>
+        </select>
+        <select id="filter-title" class="px-3 py-1.5 text-xs rounded-xl border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]">
+          <option value="all">Tüm Kadrolar</option>
+          <option value="Memur">Memur</option>
+          <option value="Büro Personeli">Büro Personeli</option>
+          <option value="VHKİ">Veri Hazırlama (VHKİ)</option>
+          <option value="Ambar Memuru">Ambar Memuru</option>
+          <option value="Diğer">Şoför / Koruma ve Güvenlik</option>
+        </select>
+        <select id="filter-inst" class="px-3 py-1.5 text-xs rounded-xl border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]">
+          <option value="all">Tüm Kurumlar</option>
+          <option value="DHMİ">DHMİ</option>
+          <option value="AFAD">AFAD</option>
+          <option value="Üniversite">Üniversiteler</option>
+          <option value="İl Özel İdaresi">İl Özel İdareleri</option>
+          <option value="ŞUSKİ">ŞUSKİ (VHKİ 6225)</option>
+          <option value="Diğer">Yazma Eserler / AKM</option>
+        </select>
+        <input
+          id="filter-search"
+          type="text"
+          placeholder="İl, kurum veya puan ara..."
+          class="px-3 py-1.5 text-xs rounded-xl border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] placeholder-[var(--placeholder)]"
+        />
+      </div>
+    </header>
+
+    <!-- Harita + İl Detay Paneli -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+      <section class="lg:col-span-2 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div class="flex items-center gap-1.5">
+            <span class="font-semibold mr-1">Bölge:</span>
+            <button data-zoom="all" class="zoom-btn px-2 py-1 rounded-lg border border-[var(--border)] bg-[var(--primary)] text-[var(--primary-foreground)]">Tümü</button>
+            <button data-zoom="west" class="zoom-btn px-2 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)]">Batı</button>
+            <button data-zoom="mid" class="zoom-btn px-2 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)]">Orta</button>
+            <button data-zoom="east" class="zoom-btn px-2 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)]">Doğu</button>
+          </div>
+          <div id="map-legend" class="flex items-center gap-3 text-[var(--muted-foreground)]"></div>
+        </div>
+
+        <div class="relative w-full overflow-hidden rounded-xl border border-[var(--card-border)] bg-[var(--background)] p-1">
+          <svg id="turkey-map" viewBox="0 0 800 380" class="w-full h-auto select-none transition-all duration-300">
+            <!-- Türkiye Detaylı Dış Sınır + Marmara/Van Gölü/Tuz Gölü -->
+            <path
+              d="M 46 112 L 62 94 L 92 86 L 118 76 L 146 84 L 166 78 L 194 74 L 222 66 L 254 62 L 288 58 L 328 50 L 368 48 L 414 54 L 462 64 L 512 68 L 564 64 L 618 58 L 672 58 L 716 66 L 748 84 L 762 114 L 754 148 L 768 188 L 752 224 L 722 246 L 682 244 L 642 246 L 598 250 L 552 256 L 506 262 L 466 276 L 434 298 L 414 328 L 392 312 L 372 288 L 336 284 L 294 288 L 254 298 L 210 304 L 164 306 L 122 296 L 86 274 L 64 242 L 58 202 L 46 162 L 42 132 Z"
+              fill="var(--card)"
+              stroke="var(--border)"
+              stroke-width="2"
+              stroke-linejoin="round"
+            />
+            <!-- Tuz Gölü & Van Gölü -->
+            <ellipse cx="318" cy="184" rx="10" ry="15" fill="var(--background)" stroke="var(--border)" stroke-width="1" />
+            <ellipse cx="696" cy="192" rx="18" ry="11" fill="var(--background)" stroke="var(--border)" stroke-width="1" />
+            <!-- Marmara Denizi -->
+            <path d="M 104 102 Q 132 94 156 106 Q 136 118 106 112 Z" fill="var(--background)" stroke="var(--border)" stroke-width="1" />
+
+            <text x="380" y="32" text-anchor="middle" fill="var(--muted-foreground)" font-size="11">KARADENİZ</text>
+            <text x="230" y="340" text-anchor="middle" fill="var(--muted-foreground)" font-size="11">AKDENİZ</text>
+            <text x="26" y="210" text-anchor="middle" fill="var(--muted-foreground)" font-size="11" transform="rotate(-90 26 210)">EGE</text>
+            <g id="map-pins"></g>
+          </svg>
+
+          <!-- Hover Tooltip -->
+          <div id="map-tooltip" class="hidden pointer-events-none absolute z-20 px-2.5 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] shadow-md text-xs"></div>
+        </div>
+
+        <!-- Hızlı İl Seçici -->
+        <div id="city-pills" class="flex flex-wrap gap-1.5 pt-1"></div>
+      </section>
+
+      <!-- Sağ Panel: Seçili İl Detayı + Tercih Listem -->
+      <aside class="space-y-4">
+        <div id="city-detail" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3"></div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-semibold">Tercih Sepetim (<span id="cart-count">0</span>/30)</h3>
+            <button id="clear-cart" class="text-xs text-[var(--error)] hover:underline">Temizle</button>
+          </div>
+          <div id="cart-list" class="space-y-1.5 max-h-44 overflow-y-auto text-xs text-[var(--muted-foreground)]"></div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Kurum Bazlı Dağılım -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-2.5">
+      <div class="flex items-center justify-between">
+        <h2 class="text-sm font-semibold">Kurum Bazlı 4001 Kontenjan Dağılımı</h2>
+        <span class="text-xs text-[var(--muted-foreground)]">Tıklayarak kuruma göre filtreleyebilirsiniz</span>
+      </div>
+      <div id="inst-bars" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 text-xs"></div>
+    </section>
+
+    <!-- Sıralanabilir Detay Tablosu -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-2.5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-sm font-semibold">Detaylı Yerleştirme Listesi</h2>
+        <div class="flex items-center gap-2">
+          <select id="sort-by" class="px-2.5 py-1 text-xs rounded-lg border border-[var(--border)] bg-[var(--background)]">
+            <option value="score-asc">Taban Puan (Düşükten Yükseğe)</option>
+            <option value="score-desc">Taban Puan (Yüksekten Düşüğe)</option>
+            <option value="quota-desc">Kontenjan (Çoktan Aza)</option>
+            <option value="period-desc">Dönem (Yeniden Eskiye)</option>
+            <option value="city-asc">İl Adı (A–Z)</option>
+          </select>
+          <button id="export-csv" class="px-3 py-1 rounded-lg text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-90">
+            CSV İndir
+          </button>
+        </div>
+      </div>
+      <div id="records-table" class="overflow-x-auto text-xs"></div>
+    </section>
+  </div>
+
+  <script>
+    const COORDS = {
+      "Çanakkale": [72, 128],
+      "İstanbul": [146, 86],
+      "Muğla": [132, 252],
+      "Bolu": [242, 102],
+      "Kastamonu": [332, 74],
+      "Ankara": [288, 140],
+      "Amasya": [406, 98],
+      "Hatay": [426, 286],
+      "Malatya": [504, 196],
+      "Şanlıurfa": [534, 252],
+      "Rize": [584, 82],
+      "Erzincan": [556, 146],
+      "Erzurum": [612, 130],
+      "Mardin": [602, 244],
+      "Siirt": [648, 222],
+      "Şırnak": [674, 236],
+      "Kars": [678, 102],
+      "Ağrı": [696, 142],
+      "Iğdır": [724, 124],
+      "Van": [714, 186],
+      "Hakkari": [726, 236]
+    };
+
+    const ZOOM_BOXES = {
+      all: "0 0 800 380",
+      west: "25 45 330 280",
+      mid: "240 35 340 280",
+      east: "460 45 330 260"
+    };
+
+    const RECORDS = [
+      { id: "r1", il: "Malatya", kurum: "Devlet Hava Meydanları İşletmesi (DHMİ)", grup: "DHMİ", unvan: "Memur", donem: "KPSS-2026/1", kontenjan: 1, taban: 97.00, kod: "4001, 7322" },
+      { id: "r2", il: "Rize", kurum: "Devlet Hava Meydanları İşletmesi (DHMİ)", grup: "DHMİ", unvan: "Memur", donem: "KPSS-2026/1", kontenjan: 1, taban: 96.98, kod: "4001, 7322" },
+      { id: "r3", il: "Çanakkale", kurum: "Devlet Hava Meydanları İşletmesi (DHMİ)", grup: "DHMİ", unvan: "Memur", donem: "KPSS-2026/1", kontenjan: 1, taban: 95.84, kod: "4001, 7322" },
+      { id: "r4", il: "İstanbul", kurum: "Türkiye Yazma Eserler Kurumu Bşk.", grup: "Diğer", unvan: "Memur", donem: "KPSS-2026/1", kontenjan: 1, taban: 92.77, kod: "4001" },
+      { id: "r5", il: "Siirt", kurum: "Afet ve Acil Durum Yönetimi Bşk. (AFAD)", grup: "AFAD", unvan: "Ambar Memuru", donem: "KPSS-2026/1", kontenjan: 1, taban: 92.63, kod: "4001" },
+      { id: "r6", il: "Bolu", kurum: "Bolu Abant İzzet Baysal Üniversitesi", grup: "Üniversite", unvan: "Büro Personeli", donem: "KPSS-2026/1", kontenjan: 1, taban: 91.48, kod: "4001" },
+
+      { id: "r7", il: "Amasya", kurum: "Devlet Hava Meydanları İşletmesi (DHMİ)", grup: "DHMİ", unvan: "Memur", donem: "KPSS-2025/2", kontenjan: 1, taban: 97.86, kod: "4001, 7322" },
+      { id: "r8", il: "Mardin", kurum: "Devlet Hava Meydanları İşletmesi (DHMİ)", grup: "DHMİ", unvan: "Memur", donem: "KPSS-2025/2", kontenjan: 1, taban: 97.08, kod: "4001, 7322" },
+      { id: "r9", il: "Malatya", kurum: "Devlet Hava Meydanları İşletmesi (DHMİ)", grup: "DHMİ", unvan: "Memur", donem: "KPSS-2025/2", kontenjan: 1, taban: 96.50, kod: "4001, 7322" },
+      { id: "r10", il: "Rize", kurum: "Devlet Hava Meydanları İşletmesi (DHMİ)", grup: "DHMİ", unvan: "Memur", donem: "KPSS-2025/2", kontenjan: 1, taban: 95.86, kod: "4001, 7322" },
+      { id: "r11", il: "Van", kurum: "Devlet Hava Meydanları İşletmesi (DHMİ)", grup: "DHMİ", unvan: "Memur", donem: "KPSS-2025/2", kontenjan: 1, taban: 95.57, kod: "4001, 7322" },
+      { id: "r12", il: "Erzincan", kurum: "Devlet Hava Meydanları İşletmesi (DHMİ)", grup: "DHMİ", unvan: "Memur", donem: "KPSS-2025/2", kontenjan: 1, taban: 95.46, kod: "4001, 7322" },
+      { id: "r13", il: "Şırnak", kurum: "Devlet Hava Meydanları İşletmesi (DHMİ)", grup: "DHMİ", unvan: "Memur", donem: "KPSS-2025/2", kontenjan: 1, taban: 95.25, kod: "4001, 7322" },
+      { id: "r14", il: "Erzurum", kurum: "Devlet Hava Meydanları İşletmesi (DHMİ)", grup: "DHMİ", unvan: "Memur", donem: "KPSS-2025/2", kontenjan: 1, taban: 95.03, kod: "4001, 7322" },
+      { id: "r15", il: "Kars", kurum: "Devlet Hava Meydanları İşletmesi (DHMİ)", grup: "DHMİ", unvan: "Memur", donem: "KPSS-2025/2", kontenjan: 1, taban: 94.48, kod: "4001, 7322" },
+      { id: "r16", il: "Iğdır", kurum: "Devlet Hava Meydanları İşletmesi (DHMİ)", grup: "DHMİ", unvan: "Memur", donem: "KPSS-2025/2", kontenjan: 1, taban: 94.44, kod: "4001, 7322" },
+      { id: "r17", il: "Hakkari", kurum: "Devlet Hava Meydanları İşletmesi (DHMİ)", grup: "DHMİ", unvan: "Memur", donem: "KPSS-2025/2", kontenjan: 1, taban: 94.30, kod: "4001, 7322" },
+      { id: "r18", il: "İstanbul", kurum: "Mimar Sinan Güzel Sanatlar Üniversitesi", grup: "Üniversite", unvan: "Büro Personeli", donem: "KPSS-2025/2", kontenjan: 1, taban: 91.49, kod: "4001" },
+      { id: "r19", il: "Şanlıurfa", kurum: "Şanlıurfa Su ve Kanalizasyon İdaresi (ŞUSKİ)", grup: "ŞUSKİ", unvan: "VHKİ (6225 Bilgisayar)", donem: "KPSS-2025/2", kontenjan: 6, taban: 90.86, kod: "4001, 6225" },
+      { id: "r20", il: "Muğla", kurum: "Muğla Sıtkı Koçman Üniversitesi", grup: "Üniversite", unvan: "Koruma ve Güvenlik", donem: "KPSS-2025/2", kontenjan: 1, taban: 89.08, kod: "4001, 6551" },
+
+      { id: "r21", il: "Amasya", kurum: "Devlet Hava Meydanları İşletmesi (DHMİ)", grup: "DHMİ", unvan: "Memur", donem: "KPSS-2025/1", kontenjan: 1, taban: 97.86, kod: "4001, 7322" },
+      { id: "r22", il: "Malatya", kurum: "Devlet Hava Meydanları İşletmesi (DHMİ)", grup: "DHMİ", unvan: "Memur", donem: "KPSS-2025/1", kontenjan: 1, taban: 96.11, kod: "4001, 7322" },
+      { id: "r23", il: "Ağrı", kurum: "Devlet Hava Meydanları İşletmesi (DHMİ)", grup: "DHMİ", unvan: "Memur", donem: "KPSS-2025/1", kontenjan: 1, taban: 95.68, kod: "4001, 7322" },
+      { id: "r24", il: "Hakkari", kurum: "Devlet Hava Meydanları İşletmesi (DHMİ)", grup: "DHMİ", unvan: "Memur", donem: "KPSS-2025/1", kontenjan: 1, taban: 94.80, kod: "4001, 7322" },
+      { id: "r25", il: "Hatay", kurum: "Afet ve Acil Durum Yönetimi Bşk. (AFAD)", grup: "AFAD", unvan: "Ambar Memuru", donem: "KPSS-2025/1", kontenjan: 1, taban: 92.57, kod: "4001" },
+      { id: "r26", il: "Kars", kurum: "Afet ve Acil Durum Yönetimi Bşk. (AFAD)", grup: "AFAD", unvan: "VHKİ", donem: "KPSS-2025/1", kontenjan: 1, taban: 91.76, kod: "4001" },
+      { id: "r27", il: "Siirt", kurum: "Afet ve Acil Durum Yönetimi Bşk. (AFAD)", grup: "AFAD", unvan: "Ambar Memuru", donem: "KPSS-2025/1", kontenjan: 1, taban: 91.59, kod: "4001" },
+      { id: "r28", il: "Kastamonu", kurum: "Kastamonu İl Özel İdaresi", grup: "İl Özel İdaresi", unvan: "VHKİ", donem: "KPSS-2025/1", kontenjan: 5, taban: 91.57, kod: "4001, 6225" },
+      { id: "r29", il: "Ankara", kurum: "Atatürk Kültür Merkezi Başkanlığı", grup: "Diğer", unvan: "Şoför", donem: "KPSS-2025/1", kontenjan: 1, taban: 91.20, kod: "4001, 6506" },
+      { id: "r30", il: "Ağrı", kurum: "Ağrı İl Özel İdaresi", grup: "İl Özel İdaresi", unvan: "Memur", donem: "KPSS-2025/1", kontenjan: 5, taban: 91.16, kod: "4001" },
+      { id: "r31", il: "Malatya", kurum: "İnönü Üniversitesi", grup: "Üniversite", unvan: "Büro Personeli", donem: "KPSS-2025/1", kontenjan: 6, taban: 90.85, kod: "4001" }
+    ];
+
+    let selectedCity = "Malatya";
+    let cart = JSON.parse(localStorage.getItem("kpss_map_cart_v1") || "[]");
+    let savedP3 = localStorage.getItem("kpss_map_p3_v1") || "";
+
+    const p3Input = document.getElementById("my-p3");
+    const p3Range = document.getElementById("my-p3-range");
+    if (savedP3) {
+      p3Input.value = savedP3;
+      p3Range.value = savedP3;
+    }
+
+    function getMyScore() {
+      const v = parseFloat(p3Input.value);
+      return isNaN(v) ? null : v;
+    }
+
+    function getFiltered() {
+      const period = document.getElementById("filter-period").value;
+      const title = document.getElementById("filter-title").value;
+      const inst = document.getElementById("filter-inst").value;
+      const q = document.getElementById("filter-search").value.trim().toLowerCase();
+      const onlyElig = document.getElementById("only-eligible").checked;
+      const myScore = getMyScore();
+
+      let list = RECORDS.filter((r) => {
+        if (period !== "all" && r.donem !== period) return false;
+        if (inst !== "all" && r.grup !== inst) return false;
+        if (title !== "all") {
+          if (title === "Diğer") {
+            if (!r.unvan.includes("Şoför") && !r.unvan.includes("Koruma")) return false;
+          } else if (!r.unvan.toLowerCase().includes(title.toLowerCase())) {
+            return false;
+          }
+        }
+        if (onlyElig && myScore !== null && r.taban > myScore) return false;
+        if (q) {
+          const hay = `${r.il} ${r.kurum} ${r.unvan} ${r.donem} ${r.kod} ${r.taban}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const sortBy = document.getElementById("sort-by").value;
+      list.sort((a, b) => {
+        if (sortBy === "score-asc") return a.taban - b.taban;
+        if (sortBy === "score-desc") return b.taban - a.taban;
+        if (sortBy === "quota-desc") return b.kontenjan - a.kontenjan;
+        if (sortBy === "period-desc") return b.donem.localeCompare(a.donem);
+        if (sortBy === "city-asc") return a.il.localeCompare(b.il, "tr");
+        return 0;
+      });
+
+      return list;
+    }
+
+    function colorForCity(minScore, myScore) {
+      if (myScore !== null) {
+        if (minScore <= myScore) return "var(--success)";
+        if (minScore <= myScore + 1.5) return "var(--warning)";
+        return "var(--muted-foreground)";
+      }
+      if (minScore < 91.5) return "var(--success)";
+      if (minScore < 94.5) return "var(--warning)";
+      return "var(--primary)";
+    }
+
+    function renderKPIs(filtered) {
+      const myScore = getMyScore();
+      const totalK = filtered.reduce((s, x) => s + x.kontenjan, 0);
+      document.getElementById("kpi-count").textContent = `${filtered.length} kadro / ${totalK} kişi`;
+
+      if (!filtered.length) {
+        document.getElementById("kpi-min").textContent = "—";
+        document.getElementById("kpi-avg").textContent = "—";
+        document.getElementById("kpi-match").textContent = `0 / ${cart.length} tercih`;
+        return;
+      }
+
+      const minRec = filtered.reduce((m, x) => (x.taban < m.taban ? x : m), filtered[0]);
+      const avg = (filtered.reduce((s, x) => s + x.taban, 0) / filtered.length).toFixed(2);
+      const eligCount = myScore !== null ? filtered.filter((x) => x.taban <= myScore).length : filtered.length;
+
+      document.getElementById("kpi-min").textContent = `${minRec.taban.toFixed(2)} (${minRec.il})`;
+      document.getElementById("kpi-avg").textContent = avg;
+      document.getElementById("kpi-match").textContent =
+        myScore !== null ? `${eligCount} kadro uygun` : `${cart.length} / 30 tercih`;
+    }
+
+    function renderLegend(myScore) {
+      const el = document.getElementById("map-legend");
+      if (myScore !== null) {
+        el.innerHTML = `
+          <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[var(--success)]"></span> Puanın Yetiyor</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[var(--warning)]"></span> Sınırda (+1,5)</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[var(--muted-foreground)]"></span> Üstünde</span>
+        `;
+      } else {
+        el.innerHTML = `
+          <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[var(--success)]"></span> &lt; 91,5</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[var(--warning)]"></span> 91,5–94,5</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[var(--primary)]"></span> 94,5+</span>
+        `;
+      }
+    }
+
+    function renderMap(filtered) {
+      const pinsEl = document.getElementById("map-pins");
+      const pillsEl = document.getElementById("city-pills");
+      const myScore = getMyScore();
+
+      const byCity = {};
+      filtered.forEach((r) => {
+        if (!byCity[r.il]) byCity[r.il] = [];
+        byCity[r.il].push(r);
+      });
+
+      const cities = Object.keys(byCity).sort((a, b) => a.localeCompare(b, "tr"));
+      if (!byCity[selectedCity] && cities.length > 0) {
+        selectedCity = cities[0];
+      }
+
+      pinsEl.innerHTML = cities.map((city) => {
+        const list = byCity[city];
+        const pt = COORDS[city];
+        if (!pt) return "";
+        const totalK = list.reduce((s, x) => s + x.kontenjan, 0);
+        const minScore = Math.min(...list.map((x) => x.taban));
+        const r = Math.min(18, Math.max(7, 6 + totalK * 1.15));
+        const isSel = city === selectedCity;
+        const fill = colorForCity(minScore, myScore);
+
+        return `
+          <g class="cursor-pointer"
+             onclick="selectCity('${city}')"
+             onmouseenter="showTip(event, '${city}', ${totalK}, ${minScore.toFixed(2)})"
+             onmouseleave="hideTip()">
+            ${isSel ? `<circle cx="${pt[0]}" cy="${pt[1]}" r="${r + 5}" fill="none" stroke="var(--foreground)" stroke-width="2" stroke-dasharray="3 2" />` : ""}
+            <circle cx="${pt[0]}" cy="${pt[1]}" r="${r}" fill="${fill}" opacity="0.92" stroke="#ffffff" stroke-width="1.5" />
+            <text x="${pt[0]}" y="${pt[1] + 3}" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="bold">${totalK}</text>
+            <text x="${pt[0]}" y="${pt[1] + r + 10}" text-anchor="middle" fill="var(--foreground)" font-size="9.5" font-weight="${isSel ? '700' : '500'}">${city}</text>
+          </g>
+        `;
+      }).join("");
+
+      pillsEl.innerHTML = cities.map((city) => {
+        const active = city === selectedCity;
+        return `<button onclick="selectCity('${city}')" class="px-2 py-0.5 rounded-lg text-xs border border-[var(--border)] ${active ? 'bg-[var(--primary)] text-[var(--primary-foreground)] font-medium' : 'bg-[var(--background)] text-[var(--muted-foreground)]'}">${city}</button>`;
+      }).join("");
+    }
+
+    function showTip(evt, city, totalK, minS) {
+      const tip = document.getElementById("map-tooltip");
+      tip.innerHTML = `<strong>${city}</strong> • ${totalK} kontenjan • En düşük: <strong>${minS}</strong>`;
+      tip.style.left = (evt.offsetX + 12) + "px";
+      tip.style.top = Math.max(8, evt.offsetY - 28) + "px";
+      tip.classList.remove("hidden");
+    }
+
+    function hideTip() {
+      document.getElementById("map-tooltip").classList.add("hidden");
+    }
+
+    function toggleCart(id) {
+      const idx = cart.indexOf(id);
+      if (idx === -1) {
+        if (cart.length >= 30) return alert("En fazla 30 tercih ekleyebilirsiniz.");
+        cart.push(id);
+      } else {
+        cart.splice(idx, 1);
+      }
+      localStorage.setItem("kpss_map_cart_v1", JSON.stringify(cart));
+      update();
+    }
+
+    function renderDetail(filtered) {
+      const detailEl = document.getElementById("city-detail");
+      const list = filtered.filter((r) => r.il === selectedCity);
+      const myScore = getMyScore();
+
+      if (!list.length) {
+        detailEl.innerHTML = `<div class="text-xs text-[var(--muted-foreground)]">Seçili filtreye uygun il bulunamadı.</div>`;
+        return;
+      }
+
+      const totalK = list.reduce((s, x) => s + x.kontenjan, 0);
+      const minS = Math.min(...list.map((x) => x.taban)).toFixed(2);
+      const maxS = Math.max(...list.map((x) => x.taban)).toFixed(2);
+
+      detailEl.innerHTML = `
+        <div class="flex items-center justify-between">
+          <h3 class="text-base font-bold">${selectedCity}</h3>
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)]">
+            ${totalK} Kontenjan
+          </span>
+        </div>
+        <div class="text-xs text-[var(--muted-foreground)]">
+          Taban Aralığı: <strong class="text-[var(--foreground)]">${minS} – ${maxS}</strong>
+        </div>
+        <div class="space-y-2 max-h-64 overflow-y-auto pr-1">
+          ${list.map((item) => {
+            const inCart = cart.includes(item.id);
+            let diffHtml = "";
+            if (myScore !== null) {
+              const diff = (myScore - item.taban).toFixed(2);
+              diffHtml = diff >= 0
+                ? `<span class="text-[var(--success)] font-semibold">+${diff} puan</span>`
+                : `<span class="text-[var(--error)] font-semibold">${diff} puan</span>`;
+            }
+            return `
+              <div class="p-2.5 rounded-xl border border-[var(--card-border)] bg-[var(--background)] space-y-1 text-xs">
+                <div class="font-semibold text-[var(--foreground)]">${item.kurum}</div>
+                <div class="text-[var(--primary)] font-medium">${item.unvan} • ${item.kontenjan} Kişi</div>
+                <div class="flex items-center justify-between text-[var(--muted-foreground)]">
+                  <span>${item.donem} • Taban: <strong class="text-[var(--foreground)]">${item.taban.toFixed(2)}</strong></span>
+                  ${diffHtml}
+                </div>
+                <div class="flex items-center justify-between pt-1">
+                  <span class="text-[var(--muted-foreground)]">Kod: ${item.kod}</span>
+                  <button onclick="toggleCart('${item.id}')" class="px-2 py-0.5 rounded-lg border border-[var(--border)] ${inCart ? 'bg-[var(--success)]/15 text-[var(--success)] font-medium' : 'bg-[var(--card)]'}">
+                    ${inCart ? '✓ Tercihte' : '+ Tercihe Ekle'}
+                  </button>
+                </div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `;
+    }
+
+    function renderCart() {
+      document.getElementById("cart-count").textContent = cart.length;
+      const el = document.getElementById("cart-list");
+      if (!cart.length) {
+        el.innerHTML = `<div>Henüz tercih eklemediniz.</div>`;
+        return;
+      }
+      el.innerHTML = cart.map((id, i) => {
+        const r = RECORDS.find((x) => x.id === id);
+        if (!r) return "";
+        return `
+          <div class="flex items-center justify-between gap-2 p-1.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)]">
+            <span class="truncate text-[var(--foreground)]">${i + 1}. ${r.il} – ${r.unvan} (${r.taban.toFixed(2)})</span>
+            <button onclick="toggleCart('${r.id}')" class="text-[var(--error)] shrink-0">✕</button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderInstBars(filtered) {
+      const el = document.getElementById("inst-bars");
+      const counts = {};
+      filtered.forEach((r) => {
+        counts[r.grup] = (counts[r.grup] || 0) + r.kontenjan;
+      });
+      const max = Math.max(1, ...Object.values(counts));
+      el.innerHTML = Object.entries(counts).sort((a, b) => b[1] - a[1]).map(([g, c]) => {
+        const pct = Math.round((c / max) * 100);
+        return `
+          <button onclick="filterByInst('${g}')" class="text-left p-2.5 rounded-xl border border-[var(--card-border)] bg-[var(--background)] hover:border-[var(--primary)] space-y-1">
+            <div class="flex justify-between font-medium">
+              <span>${g}</span>
+              <span class="tabular-nums">${c} kişi</span>
+            </div>
+            <div class="w-full h-1.5 rounded-full bg-[var(--secondary)] overflow-hidden">
+              <div class="h-full bg-[var(--primary)]" style="width:${pct}%"></div>
+            </div>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function filterByInst(g) {
+      const sel = document.getElementById("filter-inst");
+      sel.value = sel.value === g ? "all" : g;
+      update();
+    }
+
+    function renderTable(filtered) {
+      const tableEl = document.getElementById("records-table");
+      const myScore = getMyScore();
+
+      if (!filtered.length) {
+        tableEl.innerHTML = `<div class="text-[var(--muted-foreground)] py-3">Eşleşen kayıt yok.</div>`;
+        return;
+      }
+
+      tableEl.innerHTML = `
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+              <th class="py-2 pr-3">İl</th>
+              <th class="py-2 pr-3">Kurum</th>
+              <th class="py-2 pr-3">Kadro</th>
+              <th class="py-2 pr-3">Dönem</th>
+              <th class="py-2 pr-3">Kont.</th>
+              <th class="py-2 pr-3">Taban P3</th>
+              ${myScore !== null ? '<th class="py-2 pr-3">Fark</th>' : ''}
+              <th class="py-2">İşlem</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${filtered.map((r) => {
+              const inCart = cart.includes(r.id);
+              let diffCell = "";
+              if (myScore !== null) {
+                const diff = (myScore - r.taban).toFixed(2);
+                diffCell = `<td class="py-2 pr-3 font-mono font-semibold ${diff >= 0 ? 'text-[var(--success)]' : 'text-[var(--error)]'}">${diff >= 0 ? '+' + diff : diff}</td>`;
+              }
+              return `
+                <tr class="border-b border-[var(--card-border)] hover:bg-[var(--background)]">
+                  <td onclick="selectCity('${r.il}')" class="py-2 pr-3 font-medium cursor-pointer text-[var(--link)]">${r.il}</td>
+                  <td class="py-2 pr-3">${r.kurum}</td>
+                  <td class="py-2 pr-3">${r.unvan}</td>
+                  <td class="py-2 pr-3">${r.donem}</td>
+                  <td class="py-2 pr-3 font-mono">${r.kontenjan}</td>
+                  <td class="py-2 pr-3 font-mono font-semibold">${r.taban.toFixed(2)}</td>
+                  ${diffCell}
+                  <td class="py-2">
+                    <button onclick="toggleCart('${r.id}')" class="px-2 py-0.5 rounded border border-[var(--border)] ${inCart ? 'bg-[var(--success)]/15 text-[var(--success)]' : ''}">
+                      ${inCart ? '✓ Eklendi' : '+ Ekle'}
+                    </button>
+                  </td>
+                </tr>
+              `;
+            }).join("")}
+          </tbody>
+        </table>
+      `;
+    }
+
+    function selectCity(city) {
+      selectedCity = city;
+      update();
+    }
+
+    function update() {
+      const filtered = getFiltered();
+      const myScore = getMyScore();
+      renderKPIs(filtered);
+      renderLegend(myScore);
+      renderMap(filtered);
+      renderDetail(filtered);
+      renderCart();
+      renderInstBars(filtered);
+      renderTable(filtered);
+    }
+
+    p3Input.addEventListener("input", () => {
+      p3Range.value = p3Input.value || 92.5;
+      localStorage.setItem("kpss_map_p3_v1", p3Input.value);
+      update();
+    });
+    p3Range.addEventListener("input", () => {
+      p3Input.value = p3Range.value;
+      localStorage.setItem("kpss_map_p3_v1", p3Input.value);
+      update();
+    });
+    document.getElementById("clear-p3").addEventListener("click", () => {
+      p3Input.value = "";
+      localStorage.removeItem("kpss_map_p3_v1");
+      document.getElementById("only-eligible").checked = false;
+      update();
+    });
+
+    document.getElementById("only-eligible").addEventListener("change", update);
+    document.getElementById("filter-period").addEventListener("change", update);
+    document.getElementById("filter-title").addEventListener("change", update);
+    document.getElementById("filter-inst").addEventListener("change", update);
+    document.getElementById("filter-search").addEventListener("input", update);
+    document.getElementById("sort-by").addEventListener("change", update);
+
+    document.getElementById("clear-cart").addEventListener("click", () => {
+      cart = [];
+      localStorage.setItem("kpss_map_cart_v1", "[]");
+      update();
+    });
+
+    document.querySelectorAll(".zoom-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const z = btn.dataset.zoom;
+        document.getElementById("turkey-map").setAttribute("viewBox", ZOOM_BOXES[z]);
+        document.querySelectorAll(".zoom-btn").forEach((b) => {
+          b.className = b === btn
+            ? "zoom-btn px-2 py-1 rounded-lg border border-[var(--border)] bg-[var(--primary)] text-[var(--primary-foreground)]"
+            : "zoom-btn px-2 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)]";
+        });
+      });
+    });
+
+    document.getElementById("export-csv").addEventListener("click", () => {
+      const rows = getFiltered();
+      const csv = ["Il,Kurum,Kadro,Donem,Kontenjan,TabanP3,Kod"]
+        .concat(rows.map((r) => `"${r.il}","${r.kurum}","${r.unvan}","${r.donem}",${r.kontenjan},${r.taban},"${r.kod}"`))
+        .join("\n");
+      const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "kpss_4001_atamalar.csv";
+      a.click();
+    });
+
+    update();
+  </script>
+</body>
+</html>
