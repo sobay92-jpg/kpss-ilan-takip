@@ -49,15 +49,17 @@ const CURATED_JOBS = [
 ];
 
 const COORDS = {
-  "Çanakkale": [72, 128], "İstanbul": [146, 86], "Bursa": [155, 118],
-  "İzmir": [84, 188], "Kütahya": [172, 152], "Muğla": [132, 252],
-  "Antalya": [232, 268], "Konya": [298, 214], "Bolu": [242, 102],
-  "Kastamonu": [332, 74], "Ankara": [288, 140], "Amasya": [406, 98],
-  "Hatay": [426, 286], "Malatya": [504, 196], "Şanlıurfa": [534, 252],
-  "Rize": [584, 82], "Erzincan": [556, 146], "Erzurum": [612, 130],
+  "Çanakkale": [72, 128], "İstanbul": [146, 86], "Kocaeli": [182, 98], "Sakarya": [206, 98],
+  "Bursa": [155, 118], "İzmir": [84, 188], "Eskişehir": [214, 144], "Kütahya": [172, 152],
+  "Muğla": [132, 252], "Antalya": [232, 268], "Konya": [298, 214], "Bolu": [242, 102],
+  "Kastamonu": [332, 74], "Ankara": [288, 140], "Kayseri": [396, 188], "Samsun": [422, 68],
+  "Amasya": [406, 98], "Adana": [392, 262], "Mersin": [348, 272], "Hatay": [426, 286],
+  "Gaziantep": [468, 262], "Kahramanmaraş": [460, 226], "Sivas": [468, 144],
+  "Malatya": [504, 196], "Şanlıurfa": [534, 252], "Diyarbakır": [584, 218],
+  "Trabzon": [548, 88], "Rize": [584, 82], "Erzincan": [556, 146], "Erzurum": [612, 130],
   "Mardin": [602, 244], "Siirt": [648, 222], "Şırnak": [674, 236],
   "Kars": [678, 102], "Ağrı": [696, 142], "Iğdır": [724, 124],
-  "Van": [714, 186], "Hakkari": [726, 236]
+  "Van": [714, 186], "Hakkari": [726, 236], "Sinop": [380, 62]
 };
 
 const ZOOM_BOXES = {
@@ -99,8 +101,11 @@ const PLACEMENTS = [
   { id: "r29", il: "Ankara", kurum: "Atatürk Kültür Merkezi Başkanlığı", grup: "Diğer", unvan: "Şoför", donem: "KPSS-2025/1", kontenjan: 1, taban: 91.20, kod: "4001, 6506" },
   { id: "r30", il: "Ağrı", kurum: "Ağrı İl Özel İdaresi", grup: "İl Özel İdaresi", unvan: "Memur", donem: "KPSS-2025/1", kontenjan: 5, taban: 91.16, kod: "4001" },
   { id: "r31", il: "Malatya", kurum: "İnönü Üniversitesi", grup: "Üniversite", unvan: "Büro Personeli", donem: "KPSS-2025/1", kontenjan: 6, taban: 90.85, kod: "4001" },
+  { id: "r32", il: "Sivas", kurum: "Sivas İl Özel İdaresi", grup: "İl Özel İdaresi", unvan: "Memur / VHKİ", donem: "KPSS-2025/1", kontenjan: 9, taban: 90.90, kod: "4001, 6225" },
+  { id: "r33", il: "Kahramanmaraş", kurum: "Kahramanmaraş İstiklal Üniversitesi", grup: "Üniversite", unvan: "Büro Personeli / Memur", donem: "KPSS-2025/1", kontenjan: 4, taban: 91.05, kod: "4001" },
+  { id: "r34", il: "Sinop", kurum: "Sinop Üniversitesi", grup: "Üniversite", unvan: "Memur", donem: "KPSS-2025/1", kontenjan: 2, taban: 91.25, kod: "4001" },
 
-  // Kurumsal 4/B & Adalet Bakanlığı (70-89 P3 Bandı — Mülakat / Klavye / Uygulama)
+  // Adalet Bakanlığı, YSK, HSK, GSB, ASHB, Belediyeler (60-89 P3 Bandı)
   { id: "k1", il: "Ankara", kurum: "Adalet Bakanlığı (Ankara Adliyesi)", grup: "Adalet/4B", unvan: "Zabıt Katibi (Lisans P3 + Bilgisayar)", donem: "2026-Kurumsal", kontenjan: 120, taban: 74.50, kod: "Lisans P3 (70+)" },
   { id: "k2", il: "İstanbul", kurum: "Adalet Bakanlığı (İstanbul Adliyeleri)", grup: "Adalet/4B", unvan: "Zabıt Katibi (Lisans P3 + Bilgisayar)", donem: "2026-Kurumsal", kontenjan: 450, taban: 70.02, kod: "Lisans P3 (70+)" },
   { id: "k3", il: "Antalya", kurum: "Adalet Bakanlığı (Antalya BAM)", grup: "Adalet/4B", unvan: "Zabıt Katibi (Lisans P3 + Bilgisayar)", donem: "2026-Kurumsal", kontenjan: 45, taban: 76.00, kod: "Lisans P3 (70+)" },
@@ -110,7 +115,18 @@ const PLACEMENTS = [
   { id: "k7", il: "Konya", kurum: "Adalet Bakanlığı (Konya Adliyesi)", grup: "Adalet/4B", unvan: "Zabıt Katibi (Lisans P3 + Bilgisayar)", donem: "2026-Kurumsal", kontenjan: 60, taban: 77.40, kod: "Lisans P3 (70+)" },
   { id: "k8", il: "Ankara", kurum: "Hakimler ve Savcılar Kurulu (HSK)", grup: "Adalet/4B", unvan: "VHKİ (7 Kadro — Açık Başvuru)", donem: "2026-Kurumsal", kontenjan: 7, taban: 70.00, kod: "P3 ≥ 70 + Klavye" },
   { id: "k9", il: "Şanlıurfa", kurum: "Eyyübiye Belediyesi", grup: "Belediye", unvan: "Zabıta Memuru (Tüm Lisanslar)", donem: "2026-Kurumsal", kontenjan: 9, taban: 60.00, kod: "P3 ≥ 60" },
-  { id: "k10", il: "Ağrı", kurum: "Eleşkirt Belediyesi", grup: "Belediye", unvan: "İtfaiye Eri (Tüm Lisanslar)", donem: "2026-Kurumsal", kontenjan: 1, taban: 70.00, kod: "P3 ≥ 70" }
+  { id: "k10", il: "Ağrı", kurum: "Eleşkirt Belediyesi", grup: "Belediye", unvan: "İtfaiye Eri (Tüm Lisanslar)", donem: "2026-Kurumsal", kontenjan: 1, taban: 70.00, kod: "P3 ≥ 70" },
+  { id: "k11", il: "Ankara", kurum: "Yüksek Seçim Kurulu (YSK)", grup: "YSK", unvan: "Zabıt Katibi (135 Alım — P3 + Bilgisayar)", donem: "2026-Kurumsal", kontenjan: 40, taban: 73.50, kod: "P3 ≥ 70" },
+  { id: "k12", il: "Samsun", kurum: "Gençlik ve Spor Bakanlığı (GSB)", grup: "GSB", unvan: "Yurt Yönetim / Büro Personeli (4/B)", donem: "2026-Kurumsal", kontenjan: 25, taban: 78.40, kod: "4001 / Lisans P3" },
+  { id: "k13", il: "Trabzon", kurum: "Gençlik ve Spor Bakanlığı (GSB)", grup: "GSB", unvan: "Yurt Yönetim / Büro Personeli (4/B)", donem: "2026-Kurumsal", kontenjan: 18, taban: 80.10, kod: "4001 / Lisans P3" },
+  { id: "k14", il: "Eskişehir", kurum: "Adalet Bakanlığı (Eskişehir Adliyesi)", grup: "Adalet/4B", unvan: "Zabıt Katibi (Lisans P3 + Bilgisayar)", donem: "2026-Kurumsal", kontenjan: 32, taban: 75.80, kod: "Lisans P3 (70+)" },
+  { id: "k15", il: "Adana", kurum: "Adalet Bakanlığı (Adana Adliyesi)", grup: "Adalet/4B", unvan: "Zabıt Katibi / Mübaşir", donem: "2026-Kurumsal", kontenjan: 75, taban: 74.90, kod: "Lisans P3 (70+)" },
+  { id: "k16", il: "Gaziantep", kurum: "Adalet Bakanlığı (Gaziantep Adliyesi)", grup: "Adalet/4B", unvan: "Zabıt Katibi / Mübaşir", donem: "2026-Kurumsal", kontenjan: 64, taban: 73.20, kod: "Lisans P3 (70+)" },
+  { id: "k17", il: "Diyarbakır", kurum: "Adalet Bakanlığı (Diyarbakır Adliyesi)", grup: "Adalet/4B", unvan: "Zabıt Katibi (Lisans P3 + Bilgisayar)", donem: "2026-Kurumsal", kontenjan: 55, taban: 71.80, kod: "Lisans P3 (70+)" },
+  { id: "k18", il: "Kocaeli", kurum: "Aile ve Sosyal Hizmetler Bakanlığı (ASHB)", grup: "ASHB", unvan: "Büro Personeli / Memur (4001)", donem: "2026-Kurumsal", kontenjan: 14, taban: 79.50, kod: "4001" },
+  { id: "k19", il: "Kayseri", kurum: "Gençlik ve Spor Bakanlığı (GSB)", grup: "GSB", unvan: "Yurt Yönetim Personeli (4/B)", donem: "2026-Kurumsal", kontenjan: 22, taban: 77.90, kod: "4001 / Lisans P3" },
+  { id: "k20", il: "Mersin", kurum: "Adalet Bakanlığı (Mersin Adliyesi)", grup: "Adalet/4B", unvan: "Zabıt Katibi (Lisans P3 + Bilgisayar)", donem: "2026-Kurumsal", kontenjan: 48, taban: 74.60, kod: "Lisans P3 (70+)" },
+  { id: "k21", il: "Sakarya", kurum: "Adalet Bakanlığı (Sakarya Adliyesi)", grup: "Adalet/4B", unvan: "Zabıt Katibi (Lisans P3 + Bilgisayar)", donem: "2026-Kurumsal", kontenjan: 30, taban: 73.90, kod: "Lisans P3 (70+)" }
 ];
 
 let store = JSON.parse(localStorage.getItem("kpss_pro_v3") || '{"p3":"","onlyElig":false,"applied":[],"checks":{},"cart":[]}');
