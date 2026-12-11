@@ -3,553 +3,204 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>KPSS Takip &amp; Türkiye Atama Haritası — İlköğretim Matematik</title>
+  <meta name="description" content="İlköğretim Matematik Öğretmenliği (KPSS P3) ve üniversite bilgisayar dersi kriterlerine özel güncel KPSS ilanları, 4001 Türkiye atama haritası ve Telegram bildirim paneli." />
   <meta name="theme-color" content="#2563eb" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="KPSS Takip" />
-  <title>KPSS Takip — İlköğretim Matematik</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232563eb'/%3E%3Cpath d='M32 14L52 24L32 34L12 24L32 14Z' fill='white'/%3E%3Cpath d='M20 30V42C20 46 25.37 49 32 49C38.63 49 44 46 44 42V30L32 36L20 30Z' fill='white' opacity='0.88'/%3E%3C/svg%3E" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <style>
-    :root {
-      --background: #f8fafc;
-      --card: #ffffff;
-      --card-border: #e2e8f0;
-      --border: #cbd5e1;
-      --foreground: #0f172a;
-      --muted-foreground: #64748b;
-      --placeholder: #94a3b8;
-      --primary: #2563eb;
-      --primary-foreground: #ffffff;
-      --secondary: #e2e8f0;
-      --secondary-foreground: #1e293b;
-      --success: #16a34a;
-      --warning: #d97706;
-      --error: #dc2626;
-      --link: #2563eb;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --background: #0b1120;
-        --card: #111827;
-        --card-border: #1f2937;
-        --border: #374151;
-        --foreground: #f8fafc;
-        --muted-foreground: #9ca3af;
-        --placeholder: #6b7280;
-        --primary: #3b82f6;
-        --primary-foreground: #ffffff;
-        --secondary: #1f2937;
-        --secondary-foreground: #e5e7eb;
-        --success: #22c55e;
-        --warning: #f59e0b;
-        --error: #ef4444;
-        --link: #60a5fa;
-      }
-    }
-  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
 </head>
-<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen m-0 p-0 pb-20 sm:pb-6">
-  <div class="max-w-3xl mx-auto px-3.5 sm:px-5 py-4 space-y-4">
-
-    <header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3.5 shadow-sm">
-      <div class="flex items-center justify-between gap-3">
-        <div class="flex items-center gap-3 min-w-0">
-          <div class="w-11 h-11 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center shrink-0 shadow-sm">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
-            </svg>
-          </div>
-          <div class="min-w-0">
-            <h1 class="text-base sm:text-lg font-bold tracking-tight truncate">KPSS İlan Takip</h1>
-            <p class="text-xs text-[var(--muted-foreground)] truncate">
-              İlköğretim Mat. Öğr. • P3 + Bilgisayar Dersi
-            </p>
-          </div>
+<body>
+  <div class="container">
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+          </svg>
         </div>
-
-        <div class="flex items-center gap-1.5 bg-[var(--background)] border border-[var(--border)] rounded-xl px-2.5 py-1.5 shrink-0">
-          <span class="text-xs text-[var(--muted-foreground)]">P3:</span>
-          <input
-            id="kpss-score-input"
-            type="number"
-            min="0"
-            max="100"
-            step="0.1"
-            placeholder="75"
-            class="w-12 bg-transparent text-xs font-bold text-center text-[var(--foreground)] focus:outline-none tabular-nums"
-          />
+        <div>
+          <h1>KPSS Takip &amp; Atama Haritası</h1>
+          <p>İlköğretim Matematik Öğretmenliği (P3) • Bilgisayar Dersi (6225)</p>
         </div>
       </div>
 
-      <div class="grid grid-cols-3 gap-2">
-        <div class="rounded-xl border border-[var(--card-border)] bg-[var(--background)] p-2.5 flex items-center gap-2">
-          <div class="w-8 h-8 rounded-lg bg-[var(--primary)]/15 text-[var(--primary)] flex items-center justify-center shrink-0">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-            </svg>
-          </div>
-          <div>
-            <div class="text-xs text-[var(--muted-foreground)]">Açık İlan</div>
-            <div id="stat-open" class="text-sm font-bold tabular-nums">4</div>
-          </div>
-        </div>
-
-        <div class="rounded-xl border border-[var(--card-border)] bg-[var(--background)] p-2.5 flex items-center gap-2">
-          <div class="w-8 h-8 rounded-lg bg-[var(--warning)]/15 text-[var(--warning)] flex items-center justify-center shrink-0">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-            </svg>
-          </div>
-          <div>
-            <div class="text-xs text-[var(--muted-foreground)]">Acil</div>
-            <div id="stat-urgent" class="text-sm font-bold tabular-nums text-[var(--warning)]">2</div>
-          </div>
-        </div>
-
-        <div class="rounded-xl border border-[var(--card-border)] bg-[var(--background)] p-2.5 flex items-center gap-2">
-          <div class="w-8 h-8 rounded-lg bg-[var(--success)]/15 text-[var(--success)] flex items-center justify-center shrink-0">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-            </svg>
-          </div>
-          <div>
-            <div class="text-xs text-[var(--muted-foreground)]">Başvurdum</div>
-            <div id="stat-applied" class="text-sm font-bold tabular-nums text-[var(--success)]">0</div>
-          </div>
-        </div>
+      <div class="score-widget">
+        <label for="my-p3"><strong>KPSS P3:</strong></label>
+        <input id="my-p3" class="score-input mono" type="number" min="50" max="100" step="0.01" placeholder="92.50" />
+        <input id="my-p3-range" type="range" min="85" max="99" step="0.1" value="92.5" aria-label="KPSS P3 Puan Sürgüsü" />
+        <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;">
+          <input id="only-eligible" type="checkbox" />
+          <span>Sadece yetenler</span>
+        </label>
+        <button id="clear-p3" class="btn" style="padding:4px 8px;">Temizle</button>
       </div>
     </header>
 
-    <div class="hidden sm:flex items-center justify-between gap-3">
-      <div class="flex items-center gap-1.5">
-        <button data-tab="ilanlar" class="nav-btn px-3 py-1.5 rounded-xl text-xs font-medium border border-[var(--border)] bg-[var(--primary)] text-[var(--primary-foreground)]">İlanlar</button>
-        <button data-tab="takip" class="nav-btn px-3 py-1.5 rounded-xl text-xs font-medium border border-[var(--border)] bg-[var(--card)]">Başvurularım</button>
-        <button data-tab="telegram" class="nav-btn px-3 py-1.5 rounded-xl text-xs font-medium border border-[var(--border)] bg-[var(--card)]">Telefon Bildirimi</button>
-        <button data-tab="rehber" class="nav-btn px-3 py-1.5 rounded-xl text-xs font-medium border border-[var(--border)] bg-[var(--card)]">4001 &amp; Rehber</button>
-      </div>
-    </div>
+    <nav class="desktop-nav" aria-label="Ana Menü">
+      <button data-tab="harita" class="nav-btn active">Türkiye Haritası &amp; Puanlar</button>
+      <button data-tab="ilanlar" class="nav-btn">Güncel İlanlar (Canlı)</button>
+      <button data-tab="telegram" class="nav-btn">Telegram Bot &amp; Rehber</button>
+    </nav>
 
-    <div id="search-bar" class="relative">
-      <svg class="w-4 h-4 text-[var(--muted-foreground)] absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-      </svg>
-      <input
-        id="search-input"
-        type="text"
-        placeholder="Kurum, il veya kadro ara (ör. HSK, Zabıta, VHKİ)..."
-        class="w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] placeholder-[var(--placeholder)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
-      />
-    </div>
+    <!-- SEKME 1: HARİTA VE PUAN ANALİZİ -->
+    <main id="view-harita" style="display:flex;flex-direction:column;gap:14px;">
+      <section class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Listelenen Kadro / Kontenjan</div>
+          <div id="kpi-count" class="kpi-value mono">—</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">En Düşük Taban Puan</div>
+          <div id="kpi-min" class="kpi-value mono" style="color:var(--success)">—</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Ortalama Taban Puan</div>
+          <div id="kpi-avg" class="kpi-value mono">—</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Puanına Uygun / Tercihin</div>
+          <div id="kpi-match" class="kpi-value mono" style="color:var(--primary)">—</div>
+        </div>
+      </section>
 
-    <main id="ilan-list" class="space-y-3"></main>
+      <section class="panel">
+        <div class="filter-bar">
+          <select id="filter-period" class="control" aria-label="Dönem Filtresi">
+            <option value="all">Tüm Dönemler (2025/1 – 2026/1)</option>
+            <option value="KPSS-2026/1">KPSS 2026/1</option>
+            <option value="KPSS-2025/2">KPSS 2025/2</option>
+            <option value="KPSS-2025/1">KPSS 2025/1</option>
+          </select>
+          <select id="filter-title" class="control" aria-label="Kadro Filtresi">
+            <option value="all">Tüm Kadrolar</option>
+            <option value="Memur">Memur</option>
+            <option value="Büro Personeli">Büro Personeli</option>
+            <option value="VHKİ">Veri Hazırlama (VHKİ)</option>
+            <option value="Ambar Memuru">Ambar Memuru</option>
+            <option value="Diğer">Şoför / Koruma ve Güvenlik</option>
+          </select>
+          <select id="filter-inst" class="control" aria-label="Kurum Filtresi">
+            <option value="all">Tüm Kurumlar</option>
+            <option value="DHMİ">DHMİ</option>
+            <option value="AFAD">AFAD</option>
+            <option value="Üniversite">Üniversiteler</option>
+            <option value="İl Özel İdaresi">İl Özel İdareleri</option>
+            <option value="ŞUSKİ">ŞUSKİ (VHKİ 6225)</option>
+            <option value="Diğer">Yazma Eserler / AKM</option>
+          </select>
+          <input id="filter-search" class="control" type="text" placeholder="İl, kurum veya puan ara..." />
+        </div>
+      </section>
 
-    <section id="telegram-panel" class="hidden space-y-3">
-      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3">
-        <div class="flex items-center gap-2.5">
-          <div class="w-9 h-9 rounded-xl bg-[var(--primary)]/15 text-[var(--primary)] flex items-center justify-center shrink-0">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+      <div class="map-layout">
+        <section class="panel">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+            <div style="display:flex;gap:6px;align-items:center;">
+              <strong style="font-size:0.84rem;">Bölge:</strong>
+              <button data-zoom="all" class="btn btn-primary zoom-btn">Tümü</button>
+              <button data-zoom="west" class="btn zoom-btn">Batı</button>
+              <button data-zoom="mid" class="btn zoom-btn">Orta</button>
+              <button data-zoom="east" class="btn zoom-btn">Doğu</button>
+            </div>
+            <div style="font-size:0.74rem;color:var(--text-muted);">
+              Yeşil: &lt;91,5 / Uygun • Turuncu: 91,5–94,5 • Mavi: 94,5+
+            </div>
+          </div>
+
+          <div class="map-frame">
+            <svg id="turkey-map" viewBox="0 0 800 380" style="width:100%;height:auto;display:block;">
+              <path
+                d="M 46 112 L 62 94 L 92 86 L 118 76 L 146 84 L 166 78 L 194 74 L 222 66 L 254 62 L 288 58 L 328 50 L 368 48 L 414 54 L 462 64 L 512 68 L 564 64 L 618 58 L 672 58 L 716 66 L 748 84 L 762 114 L 754 148 L 768 188 L 752 224 L 722 246 L 682 244 L 642 246 L 598 250 L 552 256 L 506 262 L 466 276 L 434 298 L 414 328 L 392 312 L 372 288 L 336 284 L 294 288 L 254 298 L 210 304 L 164 306 L 122 296 L 86 274 L 64 242 L 58 202 L 46 162 L 42 132 Z"
+                fill="var(--surface)" stroke="var(--border)" stroke-width="2" stroke-linejoin="round"
+              />
+              <ellipse cx="318" cy="184" rx="10" ry="15" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="1" />
+              <ellipse cx="696" cy="192" rx="18" ry="11" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="1" />
+              <path d="M 104 102 Q 132 94 156 106 Q 136 118 106 112 Z" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="1" />
+              <g id="map-pins"></g>
             </svg>
+            <div id="map-tooltip" class="map-tooltip hidden"></div>
           </div>
-          <div>
-            <h2 class="text-sm font-semibold">Telegram Telefon Bildirimi</h2>
-            <p class="text-xs text-[var(--muted-foreground)]">Yeni ilan açıldığında telefonunuza anında mesaj gelir</p>
-          </div>
-        </div>
 
-        <div class="space-y-2.5 text-xs">
-          <div>
-            <label class="block text-[var(--muted-foreground)] mb-1">Telegram Bot Token</label>
-            <input id="tg-token" type="password" placeholder="123456789:AAH..." class="w-full px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+          <div id="city-pills" class="pill-list"></div>
+        </section>
+
+        <aside style="display:flex;flex-direction:column;gap:14px;">
+          <div id="city-detail" class="panel"></div>
+          <div class="panel">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <strong style="font-size:0.86rem;">Tercih Sepetim (<span id="cart-count">0</span>/30)</strong>
+              <button id="clear-cart" style="background:none;border:none;color:var(--danger);font-size:0.75rem;cursor:pointer;">Temizle</button>
+            </div>
+            <div id="cart-list" class="cards-stack"></div>
           </div>
-          <div>
-            <label class="block text-[var(--muted-foreground)] mb-1">Telegram Chat ID</label>
-            <input id="tg-chat" type="text" placeholder="987654321" class="w-full px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
-          </div>
-          <div class="flex flex-wrap gap-2 pt-1">
-            <button id="tg-save-btn" class="px-3.5 py-2 rounded-xl bg-[var(--secondary)] text-[var(--secondary-foreground)] font-medium">
-              Bilgileri Kaydet
-            </button>
-            <button id="tg-test-btn" class="px-3.5 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] font-medium">
-              Telefona Özet Gönder
-            </button>
-          </div>
-          <p id="tg-status" class="text-xs text-[var(--muted-foreground)] hidden"></p>
-        </div>
+        </aside>
       </div>
 
-      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-2 text-xs">
-        <h3 class="font-semibold text-[var(--foreground)]">7/24 Otomatik Takip Nasıl Aktif Edilir?</h3>
-        <ol class="list-decimal list-inside space-y-1 text-[var(--muted-foreground)]">
-          <li>Telegram'da <strong>@BotFather</strong>'dan <code class="px-1 rounded bg-[var(--secondary)]">/newbot</code> ile token alın ve bota <strong>Start</strong> deyin.</li>
-          <li><strong>@userinfobot</strong>'tan Chat ID numaranızı alın.</li>
-          <li>GitHub reponuzda <strong>Settings → Secrets and variables → Actions</strong> kısmına <code class="px-1 rounded bg-[var(--secondary)]">TELEGRAM_BOT_TOKEN</code> ve <code class="px-1 rounded bg-[var(--secondary)]">TELEGRAM_CHAT_ID</code> ekleyin.</li>
-        </ol>
-      </div>
+      <section class="panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+          <h2 style="margin:0;font-size:0.92rem;">Detaylı Yerleştirme Listesi</h2>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <select id="sort-by" class="control" style="width:auto;" aria-label="Sıralama">
+              <option value="score-asc">Taban Puan (Artan)</option>
+              <option value="score-desc">Taban Puan (Azalan)</option>
+              <option value="quota-desc">Kontenjan (Çoktan Aza)</option>
+              <option value="period-desc">Dönem (Yeniden Eskiye)</option>
+              <option value="city-asc">İl Adı (A–Z)</option>
+            </select>
+            <button id="export-csv" class="btn">CSV İndir</button>
+          </div>
+        </div>
+        <div id="records-table" class="table-wrap"></div>
+      </section>
+    </main>
+
+    <!-- SEKME 2: GÜNCEL İLANLAR -->
+    <section id="view-ilanlar" class="hidden">
+      <div id="jobs-stack" class="cards-stack"></div>
     </section>
 
-    <section id="rehber-panel" class="hidden space-y-3">
-      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3 text-xs">
-        <h2 class="text-sm font-semibold">Sizin Kriterlerinize Özel Nitelik Kodları</h2>
-        <div class="space-y-2">
-          <div class="p-3 rounded-xl border border-[var(--card-border)] bg-[var(--background)]">
-            <div class="font-semibold text-[var(--foreground)]">4001 — Herhangi Bir Lisans Programı</div>
-            <p class="text-[var(--muted-foreground)] mt-1 leading-relaxed">
-              İlköğretim Matematik Öğretmenliği diplomanızla 4001 kodlu tüm memur, VHKİ, bilgisayar işletmeni ve zabıta/itfaiye kadrolarına KPSS P3 puanıyla başvurabilirsiniz.
-            </p>
+    <!-- SEKME 3: TELEGRAM & REHBER -->
+    <section id="view-telegram" class="hidden">
+      <div class="panel" style="display:flex;flex-direction:column;gap:12px;">
+        <h2 style="margin:0;font-size:0.98rem;">7/24 Telegram Bildirim Sistemi (@Atamalik_bot)</h2>
+        <p style="margin:0;font-size:0.82rem;color:var(--text-muted);">
+          Botunuz GitHub Actions bulut sunucularında her gün Türkiye saatiyle <strong>10:00 ve 17:00</strong>'de otomatik çalışır. Bilgisayarınız kapalı olsa bile telefonunuza yeni uygun ilan açıldığında bildirim gelir.
+        </p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;">
+          <div style="padding:12px;border:1px solid var(--border);border-radius:10px;background:var(--surface-alt);font-size:0.8rem;">
+            <strong>4001 Nitelik Kodu</strong>
+            <p style="margin:4px 0 0;color:var(--text-muted);">İlköğretim Matematik Öğretmenliği dahil herhangi bir lisans mezununun KPSS P3 ile başvurabildiği kadrolardır.</p>
           </div>
-          <div class="p-3 rounded-xl border border-[var(--card-border)] bg-[var(--background)]">
-            <div class="font-semibold text-[var(--foreground)]">6225 — Bilgisayar Sertifikası / Üniversite Dersi</div>
-            <p class="text-[var(--muted-foreground)] mt-1 leading-relaxed">
-              Üniversitede bilgisayar dersi almış olmanız (transkript ile), ÖSYM merkezi atamalarında (KPSS 2026/2) 6225 nitelik kodu için MEB onaylı sertifika yerine geçer.
-            </p>
-          </div>
-          <div class="p-3 rounded-xl border border-[var(--card-border)] bg-[var(--background)]">
-            <div class="font-semibold text-[var(--foreground)]">Elenen Büyük İlanlar (Bilgi Amaçlı)</div>
-            <p class="text-[var(--muted-foreground)] mt-1 leading-relaxed">
-              İçişleri (1.170), DKMP (406), Karayolları (14), Bursa BB (90) ve Gaziosmanpaşa (36) ilanları bölüm şartı (İİBF/Mühendislik/Lise P94) nedeniyle İlköğretim Matematik Öğretmenliği'ni kapsamamaktadır.
-            </p>
+          <div style="padding:12px;border:1px solid var(--border);border-radius:10px;background:var(--surface-alt);font-size:0.8rem;">
+            <strong>6225 Nitelik Kodu</strong>
+            <p style="margin:4px 0 0;color:var(--text-muted);">Üniversitede bilgisayar dersi almış olmanız (transkript ile) ÖSYM merkezi atamalarında 6225 sertifika şartı yerine geçer.</p>
           </div>
         </div>
       </div>
     </section>
   </div>
 
-  <nav class="sm:hidden fixed bottom-0 inset-x-0 bg-[var(--card)] border-t border-[var(--border)] px-2 py-1.5 flex items-center justify-around z-50">
-    <button data-tab="ilanlar" class="nav-btn flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl text-[var(--primary)]">
-      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2" />
-      </svg>
-      <span class="text-xs font-medium">İlanlar</span>
+  <nav class="mobile-nav" aria-label="Mobil Menü">
+    <button data-tab="harita" class="active">
+      <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" /></svg>
+      <span>Harita</span>
     </button>
-    <button data-tab="takip" class="nav-btn flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl text-[var(--muted-foreground)]">
-      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-      </svg>
-      <span class="text-xs font-medium">Takip</span>
+    <button data-tab="ilanlar">
+      <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2" /></svg>
+      <span>İlanlar</span>
     </button>
-    <button data-tab="telegram" class="nav-btn flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl text-[var(--muted-foreground)]">
-      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
-      </svg>
-      <span class="text-xs font-medium">Bildirim</span>
-    </button>
-    <button data-tab="rehber" class="nav-btn flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl text-[var(--muted-foreground)]">
-      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-      </svg>
-      <span class="text-xs font-medium">Rehber</span>
+    <button data-tab="telegram">
+      <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" /></svg>
+      <span>Bot</span>
     </button>
   </nav>
 
-  <script>
-    const TODAY = new Date("2026-12-09T12:00:00+03:00");
-    const ILANLAR = [
-      {
-        id: "hsk-vhki-2026",
-        kurum: "Hakimler ve Savcılar Kurulu (HSK)",
-        pozisyon: "7 Veri Hazırlama ve Kontrol İşletmeni (VHKİ)",
-        minPuan: 70,
-        kpssLabel: "2026 KPSS P3 ≥ 70",
-        baslangic: "2026-12-14",
-        bitis: "2026-12-18",
-        yontem: "Online (Kariyer Kapısı)",
-        url: "https://kariyerkapisi.gov.tr/isealim",
-        notlar: [
-          "İlanda 'sertifika veya kurs bitirme belgesi' yazdığı için üniversite bilgisayar dersi transkriptinin kabulünü kurumdan teyit etmeniz önerilir.",
-          "3 dakikada yanlışsız en az 90 kelime klavye uygulama sınavı (09.01.2027) ve sözlü sınav vardır (01.01.1991 sonrası doğumlular)."
-        ],
-        evraklar: [
-          "Diploma / Mezuniyet Belgesi (e-Devlet)",
-          "Bilgisayar Dersi Transkripti veya MEB Sertifika",
-          "Barkodlu SGK Hizmet Dökümü",
-          "Barkodlu Nüfus Kayıt Örneği"
-        ]
-      },
-      {
-        id: "eyyubiye-zabita-2026",
-        kurum: "Eyyübiye Belediye Başkanlığı (Şanlıurfa)",
-        pozisyon: "9 Zabıta Memuru (6 Erkek, 3 Kadın)",
-        minPuan: 60,
-        kpssLabel: "2026 KPSS P3 ≥ 60",
-        baslangic: "2026-12-07",
-        bitis: "2026-12-10",
-        yontem: "Şahsen (Şanlıurfa)",
-        url: "https://kamuilan.sbb.gov.tr/",
-        notlar: [
-          "YARIN SON GÜN (10 Aralık 2026)! Herhangi bir lisans mezunu başvurabilir.",
-          "En az B sınıfı ehliyet, 30 yaş altı ve zabıta boy-kilo şartı (E: 1,67 m / K: 1,60 m) aranır."
-        ],
-        evraklar: [
-          "Başvuru Formu",
-          "Kimlik Fotokopisi & Diploma",
-          "Doğrulama Kodlu 2026 KPSS Sonuç Belgesi",
-          "B Sınıfı Ehliyet & Fotoğraf"
-        ]
-      },
-      {
-        id: "eleskirt-itfaiye-2026",
-        kurum: "Eleşkirt Belediye Başkanlığı (Ağrı)",
-        pozisyon: "1 İtfaiye Eri (Erkek)",
-        minPuan: 70,
-        kpssLabel: "2026 KPSS P3 ≥ 70",
-        baslangic: "2026-12-09",
-        bitis: "2026-12-11",
-        yontem: "Şahsen (Ağrı)",
-        url: "https://kamuilan.sbb.gov.tr/",
-        notlar: [
-          "Herhangi bir lisans mezunu erkek adaylar başvurabilir.",
-          "En az B sınıfı ehliyet, 30 yaş altı ve itfaiye boy-kilo şartı vardır."
-        ],
-        evraklar: [
-          "Başvuru Formu & Dilekçe",
-          "Diploma / Barkodlu Mezuniyet Belgesi",
-          "Doğrulama Kodlu KPSS Sonuç Belgesi",
-          "B Sınıfı Ehliyet Fotokopisi"
-        ]
-      },
-      {
-        id: "ytb-alan-uzmani-2026",
-        kurum: "Yurtdışı Türkler ve Akraba Topluluklar Bşk. (YTB)",
-        pozisyon: "11 Sözleşmeli Alan Uzmanı (Ankara)",
-        minPuan: 0,
-        kpssLabel: "KPSS Şartsız (YDS B + Tecrübe)",
-        baslangic: "2026-12-02",
-        bitis: "2026-12-25",
-        yontem: "Online (Kariyer Kapısı)",
-        url: "https://kariyerkapisi.gov.tr/IlanDetay?i=69b5a525-b69a-4bc9-ae9e-a92c05fc3e9c",
-        notlar: [
-          "Herhangi bir lisans mezunu başvurabilir, KPSS istenmiyor.",
-          "YDS en az B düzeyi yabancı dil ve ilgili alanlarda 2–3 yıl tecrübe şartı var."
-        ],
-        evraklar: [
-          "YDS B Düzeyi Belgesi",
-          "Barkodlu SGK Hizmet Dökümü & Çalışma Belgesi",
-          "El Yazısı Türkçe Özgeçmiş"
-        ]
-      }
-    ];
-
-    const STORE_KEY = "kpss_app_v2";
-    let state = JSON.parse(localStorage.getItem(STORE_KEY) || '{"applied":[],"fav":[],"checks":{},"notes":{},"p3":"","tgToken":"","tgChat":""}');
-    let activeTab = "ilanlar";
-    let search = "";
-
-    function save() {
-      localStorage.setItem(STORE_KEY, JSON.stringify(state));
-      document.getElementById("stat-applied").textContent = state.applied.length;
-    }
-
-    function daysLeft(dateStr) {
-      const target = new Date(dateStr + "T23:59:59+03:00");
-      return Math.ceil((target - TODAY) / 86400000);
-    }
-
-    function toggleList(key, id) {
-      const idx = state[key].indexOf(id);
-      if (idx === -1) state[key].push(id);
-      else state[key].splice(idx, 1);
-      save();
-      render();
-    }
-
-    function toggleCheck(id, idx) {
-      if (!state.checks[id]) state.checks[id] = [];
-      const pos = state.checks[id].indexOf(idx);
-      if (pos === -1) state.checks[id].push(idx);
-      else state.checks[id].splice(pos, 1);
-      save();
-      render();
-    }
-
-    function updateNote(id, val) {
-      state.notes[id] = val;
-      save();
-    }
-
-    function switchTab(tab) {
-      activeTab = tab;
-      document.querySelectorAll(".nav-btn").forEach((b) => {
-        const isAct = b.dataset.tab === tab;
-        if (b.closest("nav")) {
-          b.className = `nav-btn flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl ${isAct ? "text-[var(--primary)]" : "text-[var(--muted-foreground)]"}`;
-        } else {
-          b.className = `nav-btn px-3 py-1.5 rounded-xl text-xs font-medium border border-[var(--border)] ${isAct ? "bg-[var(--primary)] text-[var(--primary-foreground)]" : "bg-[var(--card)]"}`;
-        }
-      });
-      render();
-    }
-
-    function render() {
-      const listEl = document.getElementById("ilan-list");
-      const tgEl = document.getElementById("telegram-panel");
-      const rehberEl = document.getElementById("rehber-panel");
-      const searchBar = document.getElementById("search-bar");
-
-      listEl.classList.add("hidden");
-      tgEl.classList.add("hidden");
-      rehberEl.classList.add("hidden");
-      searchBar.classList.add("hidden");
-
-      if (activeTab === "telegram") { tgEl.classList.remove("hidden"); return; }
-      if (activeTab === "rehber") { rehberEl.classList.remove("hidden"); return; }
-
-      listEl.classList.remove("hidden");
-      searchBar.classList.remove("hidden");
-
-      const myScore = parseFloat(state.p3);
-      const items = ILANLAR.filter((item) => {
-        if (activeTab === "takip" && !state.applied.includes(item.id) && !state.fav.includes(item.id)) return false;
-        if (search) {
-          const hay = (item.kurum + " " + item.pozisyon + " " + item.notlar.join(" ")).toLowerCase();
-          if (!hay.includes(search.toLowerCase())) return false;
-        }
-        return true;
-      });
-
-      if (!items.length) {
-        listEl.innerHTML = `<div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 text-center text-xs text-[var(--muted-foreground)]">Bu görünümde ilan yok.</div>`;
-        return;
-      }
-
-      listEl.innerHTML = items.map((item) => {
-        const left = daysLeft(item.bitis);
-        const isApplied = state.applied.includes(item.id);
-        const isFav = state.fav.includes(item.id);
-        const checked = state.checks[item.id] || [];
-        const pct = Math.round((checked.length / item.evraklar.length) * 100);
-        const noteVal = (state.notes[item.id] || "").replace(/"/g, "&quot;");
-
-        let scoreBadge = "";
-        if (!isNaN(myScore) && item.minPuan > 0) {
-          scoreBadge = myScore >= item.minPuan
-            ? `<span class="px-2 py-0.5 rounded-full text-xs font-medium bg-[var(--success)]/15 text-[var(--success)]">Puanın Yeterli</span>`
-            : `<span class="px-2 py-0.5 rounded-full text-xs font-medium bg-[var(--error)]/15 text-[var(--error)]">Puan Altında</span>`;
-        }
-
-        const timeBadge = left <= 1
-          ? `<span class="px-2 py-0.5 rounded-full text-xs font-medium bg-[var(--error)]/15 text-[var(--error)]">Son ${Math.max(left,0)} gün!</span>`
-          : `<span class="px-2 py-0.5 rounded-full text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)]">${left} gün kaldı</span>`;
-
-        return `
-          <article class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3 shadow-sm">
-            <div class="flex items-start justify-between gap-2">
-              <div class="space-y-1">
-                <div class="flex flex-wrap items-center gap-1.5">
-                  ${timeBadge}
-                  ${scoreBadge}
-                </div>
-                <h3 class="text-sm font-bold text-[var(--foreground)]">${item.kurum}</h3>
-                <p class="text-xs font-medium text-[var(--primary)]">${item.pozisyon}</p>
-              </div>
-              <div class="flex items-center gap-1.5 shrink-0">
-                <button onclick="toggleList('fav','${item.id}')" title="Favori" class="p-2 rounded-xl border border-[var(--border)] ${isFav ? 'bg-[var(--warning)]/20 text-[var(--warning)]' : 'bg-[var(--background)] text-[var(--muted-foreground)]'}">
-                  <svg class="w-4 h-4" fill="${isFav ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
-                  </svg>
-                </button>
-                <button onclick="toggleList('applied','${item.id}')" class="px-2.5 py-2 rounded-xl text-xs font-medium border border-[var(--border)] ${isApplied ? 'bg-[var(--success)]/20 text-[var(--success)]' : 'bg-[var(--background)] text-[var(--muted-foreground)]'}">
-                  ${isApplied ? '✓ Başvurdum' : 'Başvur'}
-                </button>
-              </div>
-            </div>
-
-            <div class="grid grid-cols-2 gap-2 text-xs">
-              <div class="p-2 rounded-xl bg-[var(--background)] border border-[var(--card-border)]">
-                <span class="text-[var(--muted-foreground)]">KPSS:</span> <strong class="text-[var(--foreground)]">${item.kpssLabel}</strong>
-              </div>
-              <div class="p-2 rounded-xl bg-[var(--background)] border border-[var(--card-border)]">
-                <span class="text-[var(--muted-foreground)]">Yöntem:</span> <strong class="text-[var(--foreground)]">${item.yontem}</strong>
-              </div>
-            </div>
-
-            <ul class="space-y-1 text-xs text-[var(--muted-foreground)] list-disc list-inside">
-              ${item.notlar.map((n) => `<li>${n}</li>`).join("")}
-            </ul>
-
-            <details class="text-xs border-t border-[var(--card-border)] pt-2.5">
-              <summary class="cursor-pointer font-medium text-[var(--foreground)] flex items-center justify-between select-none">
-                <span>Evrak Hazırlığı (${checked.length}/${item.evraklar.length})</span>
-                <span class="text-[var(--primary)] font-mono">${pct}%</span>
-              </summary>
-              <div class="mt-2 space-y-2">
-                <div class="w-full h-1.5 rounded-full bg-[var(--secondary)] overflow-hidden">
-                  <div class="h-full bg-[var(--primary)] transition-all" style="width:${pct}%"></div>
-                </div>
-                <ul class="space-y-1.5">
-                  ${item.evraklar.map((ev, i) => `
-                    <li class="flex items-center gap-2 text-[var(--muted-foreground)]">
-                      <input type="checkbox" ${checked.includes(i) ? "checked" : ""} onchange="toggleCheck('${item.id}', ${i})" class="accent-[var(--primary)]" />
-                      <span class="${checked.includes(i) ? 'line-through opacity-70' : ''}">${ev}</span>
-                    </li>`).join("")}
-                </ul>
-                <input
-                  type="text"
-                  value="${noteVal}"
-                  onchange="updateNote('${item.id}', this.value)"
-                  placeholder="Kişisel not ekle (ör. transkript alındı)..."
-                  class="w-full px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs text-[var(--foreground)]"
-                />
-              </div>
-            </details>
-
-            <div class="flex items-center justify-between pt-1">
-              <span class="text-xs text-[var(--muted-foreground)]">Son gün: ${item.bitis}</span>
-              <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)]">
-                <span>Başvuruya Git</span>
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                </svg>
-              </a>
-            </div>
-          </article>
-        `;
-      }).join("");
-    }
-
-    document.querySelectorAll(".nav-btn").forEach((b) => b.addEventListener("click", () => switchTab(b.dataset.tab)));
-    document.getElementById("search-input").addEventListener("input", (e) => { search = e.target.value; render(); });
-
-    const p3Input = document.getElementById("kpss-score-input");
-    p3Input.value = state.p3 || "";
-    p3Input.addEventListener("input", (e) => { state.p3 = e.target.value; save(); render(); });
-
-    document.getElementById("tg-token").value = state.tgToken || "";
-    document.getElementById("tg-chat").value = state.tgChat || "";
-
-    document.getElementById("tg-save-btn").addEventListener("click", () => {
-      state.tgToken = document.getElementById("tg-token").value.trim();
-      state.tgChat = document.getElementById("tg-chat").value.trim();
-      save();
-      const st = document.getElementById("tg-status");
-      st.textContent = "Telegram bilgileri tarayıcıya kaydedildi.";
-      st.classList.remove("hidden");
-    });
-
-    document.getElementById("tg-test-btn").addEventListener("click", async () => {
-      const token = document.getElementById("tg-token").value.trim();
-      const chat = document.getElementById("tg-chat").value.trim();
-      const st = document.getElementById("tg-status");
-      st.classList.remove("hidden");
-      if (!token || !chat) { st.textContent = "Lütfen önce Bot Token ve Chat ID girin."; return; }
-      st.textContent = "Gönderiliyor...";
-      const text = "📢 KPSS Takip Özeti (9 Aralık 2026)\n• HSK 7 VHKİ (14-18 Ara, P3≥70)\n• Eyyübiye 9 Zabıta (SON GÜN 10 Ara, P3≥60)\n• Eleşkirt 1 İtfaiye Eri (11 Ara, P3≥70)";
-      try {
-        const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ chat_id: chat, text })
-        });
-        st.textContent = res.ok ? "✅ Mesaj Telegram'a gönderildi!" : "❌ Telegram hatası: Token veya Chat ID'yi kontrol edin.";
-      } catch (err) {
-        st.textContent = "⚠️ Tarayıcı güvenlik kısıtı nedeniyle gönderilemedi; 7/24 bildirim için GitHub Actions kurulumunu kullanın.";
-      }
-    });
-
-    save();
-    render();
-  </script>
+  <script src="./app.js"></script>
 </body>
 </html>
