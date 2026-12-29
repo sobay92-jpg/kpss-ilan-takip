@@ -1,5 +1,20 @@
 [
   {
+    "id": "auto-41532946",
+    "duzey": "Tümü",
+    "kurum": "ilan.memurlar.net",
+    "baslik": "Sağlık Bakanlığı 8.939 İşçi Alacak",
+    "durum": "open",
+    "durumLabel": "Yeni Duyuru",
+    "tarihLabel": "Tespit: 2026-12-29",
+    "hedefTarih": "2026-12-29",
+    "minPuan": 70,
+    "puanBandi": "İlan Detayına Bakınız",
+    "nitelik": "KPSS P3 / P93 / P94",
+    "aciklama": "Otomatik günlük tarama ile yakalanan güncel alım duyurusu.",
+    "url": "https://ilan.memurlar.net/ilan/87316/saglik-bakanligi-8-939-i-sci-alacak.html"
+  },
+  {
     "id": "auto-11951271",
     "duzey": "Tümü",
     "kurum": "ilan.memurlar.net",
@@ -475,26 +490,5 @@
     "tarihLabel": "Şubat 2027 (Beklenen)",
     "aciklama": "Mülakatsız merkezi sözleşmeli alımda büyükşehirlerde taban puanlar 68–76 bandına kadar inebilmektedir.",
     "url": "https://ais.osym.gov.tr/"
-  },
-  {
-    "id": "up-adalet-2027",
-    "duzey": "Tümü",
-    "kurum": "Adalet Bakanlığı & CTE (4/B Sözleşmeli)",
-    "baslik": "Zabıt Katibi, Mübaşir & İnfaz Koruma Memuru",
-    "durum": "planned",
-    "durumLabel": "Planlanan Dönem",
-    "baslangicTarih": "2027-02-15",
-    "bitisTarih": "2027-03-01",
-    "hedefTarih": "2027-02-15",
-    "tahminiKontenjan": "15.000+ Kadro (81 İl)",
-    "mulakat": "Klavye (Katip) + Sözlü Sınav",
-    "basvuruYeri": "e-Devlet / Kariyer Kapısı",
-    "minPuan": 70,
-    "puanBandi": "70 – 79 (P3, P93 & P94)",
-    "nitelik": "4001 / 3001 / 2001 (KPSS ≥ 70) + Bilgisayar Sertifikası veya Transkripti",
-    "gerekliEvraklar": "Diploma, Bilgisayar Belgesi, KPSS Belgesi",
-    "tarihLabel": "Şubat – Mart 2027 (Beklenen)",
-    "aciklama": "Büyükşehirlerde (İstanbul, İzmir, Ankara, Bursa) taban puanlar 70–75 bandına kadar düşer.",
-    "url": "https://pgm.adalet.gov.tr/"
   }
 ]
