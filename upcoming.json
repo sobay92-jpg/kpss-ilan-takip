@@ -1,11 +1,26 @@
 [
   {
+    "id": "auto-50255002",
+    "duzey": "Tümü",
+    "kurum": "ilan.memurlar.net",
+    "baslik": "Sağlık Bakanlığı 29.061 Sözleşmeli Personel Alacak",
+    "durum": "open",
+    "durumLabel": "Yeni Duyuru",
+    "tarihLabel": "Tespit: 2026-12-30",
+    "hedefTarih": "2026-12-30",
+    "minPuan": 70,
+    "puanBandi": "İlan Detayına Bakınız",
+    "nitelik": "KPSS P3 / P93 / P94",
+    "aciklama": "Otomatik günlük tarama ile yakalanan güncel alım duyurusu.",
+    "url": "https://ilan.memurlar.net/ilan/87424/saglik-bakanligi-29-061-sozlesmeli-personel-alacak.html"
+  },
+  {
     "id": "auto-41532946",
     "duzey": "Tümü",
     "kurum": "ilan.memurlar.net",
     "baslik": "Sağlık Bakanlığı 8.939 İşçi Alacak",
-    "durum": "open",
-    "durumLabel": "Yeni Duyuru",
+    "durum": "planned",
+    "durumLabel": "Sonraki Dönem Bekleniyor",
     "tarihLabel": "Tespit: 2026-12-29",
     "hedefTarih": "2026-12-29",
     "minPuan": 70,
@@ -468,27 +483,6 @@
     "gerekliEvraklar": "ÖSYM AİS üzerinden 30 tercih",
     "tarihLabel": "24 – 31 Aralık 2026 (Beklenen)",
     "aciklama": "Bakanlıklar, Üniversiteler, DHMİ ve İl Özel İdarelerine KPSS P94 puan üstünlüğüyle mülakatsız yerleştirme.",
-    "url": "https://ais.osym.gov.tr/"
-  },
-  {
-    "id": "up-saglik-onlisans-2027",
-    "duzey": "Önlisans",
-    "kurum": "Sağlık Bakanlığı (4/B Sözleşmeli)",
-    "baslik": "Tıbbi Sekreter, Sağlık Teknikeri & Büro Personeli",
-    "durum": "planned",
-    "durumLabel": "Planlanan Dönem",
-    "baslangicTarih": "2027-02-01",
-    "bitisTarih": "2027-02-08",
-    "hedefTarih": "2027-02-01",
-    "tahminiKontenjan": "20.000+ Kadro (81 İl)",
-    "mulakat": "Mülakatsız (KPSS Puanı)",
-    "basvuruYeri": "ÖSYM AİS (KPSS-2027/SĞL)",
-    "minPuan": 68,
-    "puanBandi": "68 – 84 P93",
-    "nitelik": "Tıbbi Dokümantasyon ve Sekreterlik, Anestezi, İlk ve Acil Yardım, 3001",
-    "gerekliEvraklar": "ÖSYM AİS üzerinden tercih (yerleşme sonrası diploma & sağlık raporu)",
-    "tarihLabel": "Şubat 2027 (Beklenen)",
-    "aciklama": "Mülakatsız merkezi sözleşmeli alımda büyükşehirlerde taban puanlar 68–76 bandına kadar inebilmektedir.",
     "url": "https://ais.osym.gov.tr/"
   }
 ]
