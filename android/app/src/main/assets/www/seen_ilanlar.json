@@ -303,5 +303,50 @@
     "title": "01:10 Mudanya Üniversitesi Öğretim Üyesi ve Elemanı Alım İlanı",
     "source": "ilan.memurlar.net",
     "first_seen": "2026-12-10T23:41:15.466358+00:00"
+  },
+  "mn:https://www.memurlar.net/ilan/87478/izmir-demokrasi-universitesi-8-sozlesmeli-personel-alim-ilani.html": {
+    "title": "İzmir Demokrasi Üniversitesi 8 Sözleşmeli Personel Alım İlanı (Son: 14 Ocak 2027)",
+    "source": "Memurlar.Net / İzmir",
+    "first_seen": "2026-12-31T15:40:00+00:00"
+  },
+  "mn:https://www.memurlar.net/ilan/87555/inonu-universitesi-5-sozlesmeli-personel-alim-ilani.html": {
+    "title": "İnönü Üniversitesi 5 Sözleşmeli Personel Alım İlanı (Son: 14 Ocak 2027)",
+    "source": "Memurlar.Net / Malatya",
+    "first_seen": "2026-12-31T15:40:00+00:00"
+  },
+  "mn:https://www.memurlar.net/ilan/87481/gaziantep-islam-bilim-ve-teknoloji-universitesi-3-sozlesmeli-personel-alim-ilani.html": {
+    "title": "Gaziantep İslam Bilim ve Teknoloji Üniversitesi 3 Sözleşmeli Personel (Son: 14 Ocak 2027)",
+    "source": "Memurlar.Net / Gaziantep",
+    "first_seen": "2026-12-31T15:40:00+00:00"
+  },
+  "kk:https://kariyerkapisi.gov.tr/IlanDetay?i=f1658061-583e-4ea2-afbd-03bf72ae4ed2": {
+    "title": "Uşak Üniversitesi Sözleşmeli Personel (4001 Büro Personeli P3 ≥ 70 — Son: 10 Ocak 2027)",
+    "source": "Kariyer Kapısı / Uşak",
+    "first_seen": "2026-12-31T15:40:00+00:00"
+  },
+  "kk:https://kariyerkapisi.gov.tr/IlanDetay?i=e2d24671-a4dc-414a-9e13-b3d048d1c770": {
+    "title": "Devlet Hava Meydanları İşletmesi (DHMİ) Personel Alımı (P93 — Son: 6 Ocak 2027)",
+    "source": "Kariyer Kapısı / Türkiye",
+    "first_seen": "2026-12-31T15:40:00+00:00"
+  },
+  "mn:https://www.memurlar.net/ilan/87396/gebze-teknik-universitesi-6-sozlesmeli-personel-alacak.html": {
+    "title": "Gebze Teknik Üniversitesi 6 Sözleşmeli Personel Alacak (Son: 12 Ocak 2027)",
+    "source": "Memurlar.Net / Kocaeli",
+    "first_seen": "2026-12-31T15:40:00+00:00"
+  },
+  "mn:https://www.memurlar.net/ilan/87404/recep-tayyip-erdogan-universitesi-1-sozlesmeli-personel-alacak.html": {
+    "title": "Recep Tayyip Erdoğan Üniversitesi 1 Sözleşmeli Personel (Son: 12 Ocak 2027)",
+    "source": "Memurlar.Net / Rize",
+    "first_seen": "2026-12-31T15:40:00+00:00"
+  },
+  "mn:https://www.memurlar.net/ilan": {
+    "title": "Sağlık Bakanlığı 29.061 Sözleşmeli Personel Alacak (Son: 7 Ocak 2027)",
+    "source": "Memurlar.Net / 81 İl",
+    "first_seen": "2026-12-31T15:40:00+00:00"
+  },
+  "kk:https://kariyerkapisi.gov.tr/isealim": {
+    "title": "Ticaret Bakanlığı 245 Personel & Ankara Hacı Bayram Veli Üni. 13 Sözleşmeli (Son: 7 Ocak 2027)",
+    "source": "Kariyer Kapısı / Türkiye",
+    "first_seen": "2026-12-31T15:40:00+00:00"
   }
 }
